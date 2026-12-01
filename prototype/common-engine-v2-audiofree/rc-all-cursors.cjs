@@ -4,9 +4,10 @@ const {legacySnapshot,LEGACY_KEY}=require('./legacy-save.cjs');
 const {createRunner}=require('./runner.cjs');const {createSaveStore}=require('./save.cjs');
 function legacy(storage){const c={window:null,localStorage:storage,GameConfig:{initialStoryId:'S005',autoSaveStepInterval:0},addEventListener(){}};c.window=c;vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../engine/managers/save-manager.js'),'utf8'),c);return c.SaveManager;}
 (async()=>{
-const rows=[],assets=[];
+const rows=[],assets=[];let battleSteps=0;
 for(const id of ['S005','S006','S007']){
  const pack=require('./stories/'+id+'/story.json'),map=require('./stories/'+id+'/legacy-cursors.json');
+ battleSteps+=Object.values(pack.scenes).flatMap(s=>s.steps).filter(s=>s.type==='battle').length;
  for(const [position,cursor]of map.cursors.entries()){
   const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
   const manager=legacy(storage);manager.setPlayerName('RC fixture');manager.addItem('retained',2);manager.setProgress(id,position);const original=storage.getItem(LEGACY_KEY);
@@ -25,6 +26,6 @@ for(const id of ['S005','S006','S007']){
   assets.push({id,scene,index,asset,width,height,status:width===1560&&height===720?'PASS':'REVIEW_REQUIRED'});
  }
 }
-const result={baseline:'a870dd1ddf49c4513cf5b438f73b879befa67a0f',cursors:rows,assets,battleStepsInMigratedStories:0,limits:['Cursor conversion/reload/rollback verified; not all gameplay suffixes from every cursor','Safe Area subject placement requires independent visual review','No new Judge expectations invented']};
+const result={baseline:'a870dd1ddf49c4513cf5b438f73b879befa67a0f',cursors:rows,assets,battleStepsInMigratedStories:battleSteps,limits:['Cursor conversion/reload/rollback verified; not all gameplay suffixes from every cursor','Safe Area subject placement requires independent visual review','No new Judge expectations invented']};
 fs.writeFileSync(process.argv[2]||'/tmp/v2-rc-coverage.json',JSON.stringify(result,null,2));console.log('ALL_CURSOR_PASS',rows.length,'GRAPHIC_REFERENCES',assets.length);
 })().catch(e=>{console.error(e);process.exitCode=1;});
