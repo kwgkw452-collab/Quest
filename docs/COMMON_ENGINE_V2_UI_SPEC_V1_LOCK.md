@@ -1,3 +1,20 @@
+# Current governing addendum — 2026-12-02 (QA61-01)
+
+This addendum supersedes conflicting V1.0 sections 2/4/5/7/8 below. Authority: Issue58 and independent Pico approval a870dd1ddf49c4513cf5b438f73b879befa67a0f. The original approval text is preserved below as historical, not current requirements.
+
+- Ordinary Story dialogue, including translation support: 108px / two rows.
+- Communication normal (Support0): 108px / two rows.
+- Communication Support1/2/3 and recognition feedback: 140px / three rows.
+- White Goal always visible; yellow Support directly beneath/near Goal; left-aligned buttons in one horizontal row.
+- Support progression 1→2→3→3; new question resets. Support1 contains at least one English word from the approved authored hint; no invented generic prompt.
+- Accepted Communication proceeds directly to the next authored dialogue, with no 「成功しました」 interstitial.
+- Future reserved conversation, if separately enabled, must follow this current Communication geometry, not the historical feedback-only140px rule.
+- Hint/Goal internal overflow is not permitted; font metrics must fit the fixed region. Audio/Voice remain frozen.
+
+<!-- CURRENT_UI_LOCK_END -->
+
+## Historical V1 approval record (superseded where conflicting)
+
 # Eigo DE Quest — Common Engine V2 Unified UI Specification V1.0
 
 **Status:** Director-approved UI contract (2026-11-28), specification-only branch.
