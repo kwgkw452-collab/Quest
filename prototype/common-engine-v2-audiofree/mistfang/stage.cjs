@@ -1,12 +1,12 @@
 'use strict';
 // Mistfang is an isolated vocabulary-only battle; this module does not change the shared runner.
-const WORDS=Object.freeze(['snow','snowy','mist','misty','storm','stormy','thunder','lightning','fine','frosty']);
-const MILESTONES=Object.freeze([0,3,6,WORDS.length]);
+const WORDS=Object.freeze(['sun','sunny','rain','rainy','cloud','cloudy','snow','snowy','wind','windy','fog','foggy','mist','misty','storm','stormy','thunder','lightning','rainbow','shower','ice','frost','hot','cold','warm','cool','fine','clear','wet','dry','humid','weather','frosty','chilly']);
+const MILESTONES=Object.freeze([0,11,22,WORDS.length]);
 function stageForCorrect(correct){
  if(!Number.isInteger(correct)||correct<0||correct>WORDS.length)throw Error('INVALID_MISTFANG_PROGRESS');
  if(correct===WORDS.length)return 3;
- if(correct>=6)return 2;
- if(correct>=3)return 1;
+ if(correct>=22)return 2;
+ if(correct>=11)return 1;
  return 0;
 }
 function pack(){
