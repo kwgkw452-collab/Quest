@@ -76,7 +76,7 @@ try:
                     page.get_by_role('button',name='次へ',exact=True).click()
                 else:
                     raise AssertionError((story,turn,'no supported action',buttons,state))
-                page.wait_for_function('(n)=>document.querySelector("#log").textContent.split("\\n").filter(Boolean).length>n',old_len,timeout=12000)
+                page.wait_for_function('(n)=>document.querySelector("#log").textContent.split("\\n").filter(Boolean).length>n',arg=old_len,timeout=12000)
                 # If a successful Communication answer auto advances, allow the next line to render.
                 page.wait_for_function("""()=>document.querySelector('#actions button') ||
                   document.querySelector('#log').textContent.includes('"type":"end"')""",timeout=12000)
