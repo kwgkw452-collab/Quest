@@ -95,3 +95,5 @@ test('schema rejects a malformed exact-rejection rule',()=>{
 });
 
 require('./pico-support-v2.test.cjs');
+
+require("./rc-validation.test.cjs");
