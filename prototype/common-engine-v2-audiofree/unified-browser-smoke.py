@@ -81,3 +81,5 @@ print('UNIFIED_UI_PASS: 3 migrated Stories x 4 sizes, 108/140 scaled heights, le
 import runpy
 runpy.run_path(str(Path(__file__).with_name('pico-support-v2-browser.py')),run_name='__main__')
 runpy.run_path(str(Path(__file__).with_name('pico-support-battle-browser.py')),run_name='__main__')
+
+runpy.run_path(str(Path(__file__).with_name("legacy-monster-browser.py")),run_name="__main__")
