@@ -1,4 +1,4 @@
-"""Mistfang 10-word, four-stage isolated Chromium smoke test with mock SpeechRecognition."""
+"""Mistfang 34-word, four-stage isolated Chromium smoke test with mock SpeechRecognition."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -7,8 +7,8 @@ from contextlib import contextmanager
 import os
 
 ROOT = Path(__file__).resolve().parents[3]
-WORDS = ['snow','snowy','mist','misty','storm','stormy','thunder','lightning','fine','frosty']
-STAGES = [0,0,0,1,1,1,2,2,2,2,3]
+WORDS = ['sun','sunny','rain','rainy','cloud','cloudy','snow','snowy','wind','windy','fog','foggy','mist','misty','storm','stormy','thunder','lightning','rainbow','shower','ice','frost','hot','cold','warm','cool','fine','clear','wet','dry','humid','weather','frosty','chilly']
+STAGES = [3 if n == 34 else 2 if n >= 22 else 1 if n >= 11 else 0 for n in range(35)]
 
 @contextmanager
 def server():
@@ -26,7 +26,7 @@ with server() as port,sync_playwright() as p:
     chrome=next((which(n) for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if which(n)),None)
     browser=p.chromium.launch(headless=True,executable_path=chrome,args=['--no-sandbox']) if chrome else p.chromium.launch(headless=True)
     ctx=browser.new_context(viewport={'width':780,'height':540})
-    ctx.add_init_script("""window.__mistfangAnswers=['banana','snow','snowy','mist','misty','storm','stormy','thunder','lightning','fine','frosty'];
+    ctx.add_init_script("""window.__mistfangAnswers=['banana','sun','sunny','rain','rainy','cloud','cloudy','snow','snowy','wind','windy','fog','foggy','mist','misty','storm','stormy','thunder','lightning','rainbow','shower','ice','frost','hot','cold','warm','cool','fine','clear','wet','dry','humid','weather','frosty','chilly'];
 window.SpeechRecognition=class {
  start(){
    const value=window.__mistfangAnswers.shift();
@@ -54,5 +54,5 @@ window.SpeechRecognition=class {
     assert page.get_by_role('button',name='英単語を話す').is_disabled()
     assert not errors,errors
     assert page.locator('#graphic').evaluate("(img)=>img.getAttribute('src')").endswith('mistfang_stage_3.png')
-    print('MISTFANG BROWSER PASS: 10 correct + 1 incorrect, all four 1560x720 graphics, complete')
+    print('MISTFANG BROWSER PASS: 34 correct + 1 incorrect, all four 1560x720 graphics, complete')
     browser.close()
