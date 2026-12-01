@@ -1,6 +1,7 @@
 """Real m002 data and unchanged legacy manager in V2 isolated bridge."""
 import functools,http.server,threading,json
 from pathlib import Path
+from shutil import which
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'docs/qa/v2-monster-bridge';OUT.mkdir(exist_ok=True,parents=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -8,7 +9,12 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)));threading.Thread(target=s.serve_forever,daemon=True).start()
 try:
  with sync_playwright() as p:
-  b=p.chromium.launch();page=b.new_page();audio=[];page.on('request',lambda r:audio.append(r.url) if '/audio/' in r.url else None);page.add_init_script("localStorage.setItem('eigo-de-quest:save:v2','PROTECTED');window.SpeechRecognition=class{start(){window.rec=this;}abort(){}};")
+  try:b=p.chromium.launch()
+  except Exception:
+   chrome=next((which(n) for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if which(n)),None)
+   if not chrome:raise RuntimeError('Chromium unavailable')
+   b=p.chromium.launch(executable_path=chrome,args=['--no-sandbox'])
+  page=b.new_page();audio=[];page.on('request',lambda r:audio.append(r.url) if '/audio/' in r.url else None);page.add_init_script("localStorage.setItem('eigo-de-quest:save:v2','PROTECTED');window.SpeechRecognition=class{start(){window.rec=this;}abort(){}};")
   page.goto(f'http://127.0.0.1:{s.server_port}/prototype/common-engine-v2-audiofree/legacy-monster-demo.html?monster=m002')
   frame=page.frame_locator('iframe')
   def next_dialog():
