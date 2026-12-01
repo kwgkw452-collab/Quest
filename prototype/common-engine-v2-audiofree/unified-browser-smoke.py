@@ -83,3 +83,6 @@ runpy.run_path(str(Path(__file__).with_name('pico-support-v2-browser.py')),run_n
 runpy.run_path(str(Path(__file__).with_name('pico-support-battle-browser.py')),run_name='__main__')
 
 runpy.run_path(str(Path(__file__).with_name("legacy-monster-browser.py")),run_name="__main__")
+
+# Director V2 gate: three actual Stories reach their endings with the same UI/runner.
+runpy.run_path(str(Path(__file__).with_name('full-story-browser.py')),run_name='__main__')
