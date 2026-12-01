@@ -1,19 +1,19 @@
 (function(){'use strict';
 // Isolated QA harness: uses the existing QuestV2 vocabulary engine, no engine/Audio changes.
-const words=['snow','snowy','mist','misty','storm','stormy','thunder','lightning','fine','frosty'];
-const stageAt=n=>n===10?3:n>=6?2:n>=3?1:0;
+const words=['sun','sunny','rain','rainy','cloud','cloudy','snow','snowy','wind','windy','fog','foggy','mist','misty','storm','stormy','thunder','lightning','rainbow','shower','ice','frost','hot','cold','warm','cool','fine','clear','wet','dry','humid','weather','frosty','chilly'];
+const stageAt=n=>n===34?3:n>=22?2:n>=11?1:0;
 const assets=[0,1,2,3].map(i=>'./assets/mistfang_stage_'+i+'.png');
 const message=document.getElementById('message'),graphic=document.getElementById('graphic'),stage=document.getElementById('stage'),debug=document.getElementById('debug'),speak=document.getElementById('speak');
 let runner=null,completed=false,generation=0;
 function draw(index){const stageNumber=stageAt(index);stage.textContent='Mistfang / 段階 '+(stageNumber+1)+' / 4';graphic.src=assets[stageNumber];graphic.dataset.stage=String(stageNumber);graphic.onerror=()=>{message.textContent='GRAPHIC_MISSING: '+assets[stageNumber]+' （画像のGitHub登録待ち）';};}
 async function start(){generation++;completed=false;speak.disabled=true;const serial=generation;
  const model={schemaVersion:1,id:'S889',title:'Mistfang QA candidate',entry:'battle',sceneOrder:['battle','ending'],saveKeys:{},challenges:{},
- battles:{mistfang:{words:words.map((word,i)=>({prompt:'天気に関する英単語を言おう ('+(i+1)+' / 10)',answers:[word]}))}},
+ battles:{mistfang:{words:words.map((word,i)=>({prompt:'天気に関する英単語を言おう ('+(i+1)+' / '+words.length+')',answers:[word]}))}},
  scenes:{battle:{steps:[{type:'battle',id:'mistfang'},{type:'goto',to:'ending'}]},ending:{steps:[{type:'line',text:'The mist is gone!'},{type:'end'}]}}};
  const speech=window.QuestV2.createBrowserSpeech({env:window});
  runner=window.QuestV2.createRunner(model,{recognize:speech.recognize,cancelSpeech:speech.cancel});
  await runner.advance();if(serial!==generation)return;
- draw(0);message.textContent='10語を順番に発話してください。';speak.disabled=!speech.isSupported();
+ draw(0);message.textContent='34語を順番に発話してください。';speak.disabled=!speech.isSupported();
  if(!speech.isSupported())message.textContent='マイク非対応。PCのChrome/Edgeで検証してください。';
 }
 async function talk(){if(!runner||completed)return;const serial=generation;speak.disabled=true;
