@@ -1,11 +1,11 @@
-# Mistfang vocabulary battle — integration candidate
+# Mistfang Vocabulary Battle — 34-word Director LOCK (2026-12-02)
 
-Branch-only isolated QA entry: `prototype/common-engine-v2-audiofree/mistfang/index.html`.
-Uses the unmodified common V2 runner and vocabulary battle, with **10 sequential vocabulary answers**: snow, snowy, mist, misty, storm, stormy, thunder, lightning, fine, frosty.
-Progress thresholds: 0–2, 3–5, 6–9, 10 correct answers show stages 0, 1, 2, 3 respectively. Wrong answers do not progress.
-Image sources: four Library individual PNGs have been resized to **1560×720** and committed as binary images under `assets/`. Their exact dimensions are verified by `stage.test.cjs` and Chromium by `browser-smoke.py`. The HTML explicitly shows `GRAPHIC_MISSING` if any asset is removed. Original Library assets remain unchanged.
+Isolated QA entry: `prototype/common-engine-v2-audiofree/mistfang/index.html`. Vocabulary-only battle, no Story Communication mixing. The **34 approved words** are:
 
-**Graphic QA HOLD:** The V3 collage's final panel includes the signpost `Long River Village`, while the highest-resolution individual ending PNG used for `mistfang_stage_3.png` does not visibly contain that sign. Do not certify ending-graphic fidelity or Director graphic PASS until this discrepancy is independently resolved using the approved source; do not manufacture a replacement or alter the original art.
+`sun, sunny, rain, rainy, cloud, cloudy, snow, snowy, wind, windy, fog, foggy, mist, misty, storm, stormy, thunder, lightning, rainbow, shower, ice, frost, hot, cold, warm, cool, fine, clear, wet, dry, humid, weather, frosty, chilly`
 
-The preview is not Production, has no Sound/Voice playback, and runs browser SpeechRecognition directly. Chrome/Edge device permissions are required for real-mic testing. No Story, Judge, Audio, Voice, Production, or PR #40 is changed. 2-row safe area 108px and 3-row safe area 140px apply to the source art; for this battle the 140px bottom overlay is reserved, in portrait the dialogue is below the artwork.
-Independent QA and iPhone device acceptance remain pending.
+This expands the prior 10-word candidate. `foggy` and `wet` were already in the adopted 32; nonstandard `wetty` is not a target; `frosty` and `chilly` are added. All 34 words must be correctly spoken **once each in the configured sequence** to clear this isolated preview (not a requirement for the eventual authored full battle). Invalid answers leave progress unchanged.
+
+Visual stages: 0–10 correct = stage 1, 11–21 = stage 2, 22–33 = stage 3, 34 = stage 4 (milestones [0,11,22,34]). The four existing Library-derived PNGs remain unchanged and are checked as 1560×720. The V3 final composite shows a `Long River Village` signpost, but checked-in individual final PNG does not; **Graphic final QA remains HOLD**. Do not silently alter art.
+
+The preview uses the existing QuestV2 runner and browser SpeechRecognition, and has no sound/voice playback or Production launch wiring. The tests cover stage boundaries, wrong speech, all 34 correct, completion, PNG dimensions, and Chromium graphic decode with simulated speech. This is not production/real-microphone/independent-QA certification. S001–S004, common V2 code, Audio, Judge, and Production are untouched.
