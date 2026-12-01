@@ -1,11 +1,9 @@
-# Mistfang Vocabulary Battle — 34-word Director LOCK (2026-12-02)
+# Mistfang Vocabulary Battle
 
-Isolated QA entry: `prototype/common-engine-v2-audiofree/mistfang/index.html`. Vocabulary-only battle, no Story Communication mixing. The **34 approved words** are:
+QA entry: `prototype/common-engine-v2-audiofree/mistfang/index.html`. The preview uses the existing QuestV2 runner and browser SpeechRecognition.
 
-`sun, sunny, rain, rainy, cloud, cloudy, snow, snowy, wind, windy, fog, foggy, mist, misty, storm, stormy, thunder, lightning, rainbow, shower, ice, frost, hot, cold, warm, cool, fine, clear, wet, dry, humid, weather, frosty, chilly`
+The 34-word Director vocabulary list and existing milestones are retained. Correct attempts 0–10, 11–21, 22–33 and 34 select stages 1–4 respectively. Incorrect attempts retain the current stage. On completion, the existing runner advances through the ending to its end event.
 
-This expands the prior 10-word candidate. `foggy` and `wet` were already in the adopted 32; nonstandard `wetty` is not a target; `frosty` and `chilly` are added. All 34 words must be correctly spoken **once each in the configured sequence** to clear this isolated preview (not a requirement for the eventual authored full battle). Invalid answers leave progress unchanged.
+Stages 1–3 retain the PNGs from the previous PR head. Stage 4 uses the Director's 2026-12-02 `image(1).webp` with the “Long River Village” sign. Its source SHA-256 is `04f81dc8a559e8c361406f35c5143496680dcb3dbdcf5c80627fb88f86b5ee1e`. It was scaled proportionally from 1846×852 to 1560×720 and encoded as PNG. The wide view reserves the bottom 108 art pixels for Dialogue. The narrow view displays Dialogue below the full image.
 
-Visual stages: 0–10 correct = stage 1, 11–21 = stage 2, 22–33 = stage 3, 34 = stage 4 (milestones [0,11,22,34]). The four existing Library-derived PNGs remain unchanged and are checked as 1560×720. The V3 final composite shows a `Long River Village` signpost, but checked-in individual final PNG does not; **Graphic final QA remains HOLD**. Do not silently alter art.
-
-The preview uses the existing QuestV2 runner and browser SpeechRecognition, and has no sound/voice playback or Production launch wiring. The tests cover stage boundaries, wrong speech, all 34 correct, completion, PNG dimensions, and Chromium graphic decode with simulated speech. This is not production/real-microphone/independent-QA certification. S001–S004, common V2 code, Audio, Judge, and Production are untouched.
+Chromium uses simulated recognition and checks a wrong answer, all 34 correct answers, every stage's decoded graphic, the Dialogue boundary and the end event. Screenshots are attached to the Actions run. Physical speech recognition, independent QA and Director's Production approval remain pending.

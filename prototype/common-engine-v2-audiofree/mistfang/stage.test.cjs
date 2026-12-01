@@ -34,5 +34,6 @@ test('all four checked-in PNG assets are exactly 1560 by 720',()=>{
   assert.equal(header.toString('ascii',12,16),'IHDR');
   assert.equal(header.readUInt32BE(16),1560);
   assert.equal(header.readUInt32BE(20),720);
+  if(i===3)assert.equal(require('node:crypto').createHash('sha256').update(header).digest('hex'),'e517870f5607de34c3a892f72fd7aa079f16b55b1d7be482134e3abf933abf6c');
  }
 });
