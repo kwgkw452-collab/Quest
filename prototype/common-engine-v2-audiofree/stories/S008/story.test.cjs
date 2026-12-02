@@ -15,7 +15,9 @@ const catalog = require('../catalog.json');
 
 test('S008 catalog, V2 schema and original graphic bytes', () => {
   assert.deepEqual(validate(pack), []);
-  assert.equal(catalog.stories.find(s => s.id === pack.id).path, './S008/story.json');
+  const entry = catalog.stories.find(s => s.id === pack.id);
+  assert.equal(entry.path, './S008/story.json');
+  assert.equal(entry.legacySave, false);
   assert.equal(Object.keys(corpus.graphics).length, 19);
   for (const [name, sha] of Object.entries(corpus.graphics)) {
     const bytes = readFileSync(resolve(__dirname, '../../../../images/008', name));

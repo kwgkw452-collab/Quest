@@ -19,7 +19,8 @@
     {
       "id": "S008",
       "path": "./S008/story.json",
-      "status": "QA_CANDIDATE"
+      "status": "QA_CANDIDATE",
+      "legacySave": false
     }
   ]
 }

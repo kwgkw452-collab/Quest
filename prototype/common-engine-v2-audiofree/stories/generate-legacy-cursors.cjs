@@ -42,6 +42,8 @@ function mapStory(id){
 }
 const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog.json'),'utf8'));
 for(const entry of catalog.stories){
+ // V2-native Stories do not have a Production cursor map.
+ if(entry.legacySave===false)continue;
  const result=JSON.stringify(mapStory(entry.id),null,2)+'\n';
  const dest=path.join(__dirname,entry.id,'legacy-cursors.json');
  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(dest,'utf8'),result);
