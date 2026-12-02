@@ -15,6 +15,11 @@
       "id": "S007",
       "path": "./S007/story.json",
       "status": "EXPERIMENTAL_NOT_APPROVED"
+    },
+    {
+      "id": "S008",
+      "path": "./S008/story.json",
+      "status": "QA_CANDIDATE"
     }
   ]
 }
