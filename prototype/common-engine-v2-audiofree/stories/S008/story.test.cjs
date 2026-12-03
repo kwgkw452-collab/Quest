@@ -84,3 +84,22 @@ test('S008 restores midway using its own store without modifying existing or leg
   assert.equal(data.get('quest.v2.test.S007'),'existing');
   assert.equal(data.get('eigo-de-quest:save:v2'),'legacy');
 });
+
+test('S008 uses the Director-approved English title and seven bilingual lines', () => {
+  assert.equal(pack.title, "Long River Village & The Dream Monster");
+  const approved = [
+    ["scene03", 3, "He can make any dream come true.", "そのモンスターは、どんな夢でもかなえられるの。"],
+    ["scene03", 9, "This river is beautiful!", "この川はきれいね！"],
+    ["scene06", 3, "He helped me. I found my way home.", "彼が助けてくれたよ。家に帰る道が分かったんだ。"],
+    ["scene12", 3, "You are the dream monster. People say so.", "あなたが夢をかなえるモンスターなのね。みんながそう言っているわ。"],
+    ["scene14", 16, "You are the dream monster!", "あなたが夢をかなえるモンスターなのよ！"],
+    ["scene14", 18, "I'm very happy.", "とてもうれしいよ。"],
+    ["scene16", 5, "He said, “The river looks strange.”", "その人は「川の様子がおかしい」と言っていた。"]
+  ];
+  for (const [scene, index, text, supportText] of approved) {
+    const line = pack.scenes[scene].steps[index];
+    assert.equal(line.type, 'line');
+    assert.equal(line.text, text, scene);
+    assert.equal(line.supportText, supportText, scene);
+  }
+});

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "S008",
-  "title": "Long River Village & The Monster Who Makes Dreams Come True",
+  "title": "Long River Village & The Dream Monster",
   "entry": "scene01",
   "sceneOrder": [
     "scene01",
@@ -107,8 +107,8 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "A monster who can make any dream come true.",
-          "supportText": "どんな夢でもかなえられるモンスターよ。"
+          "text": "He can make any dream come true.",
+          "supportText": "そのモンスターは、どんな夢でもかなえられるの。"
         },
         {
           "type": "line",
@@ -143,8 +143,8 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "What a beautiful river!",
-          "supportText": "なんてきれいな川！"
+          "text": "This river is beautiful!",
+          "supportText": "この川はきれいね！"
         },
         {
           "type": "goto",
@@ -261,8 +261,8 @@
         {
           "type": "line",
           "speaker": "Fisherman",
-          "text": "He showed me the way home.",
-          "supportText": "彼が家に帰る道を教えてくれたよ。"
+          "text": "He helped me. I found my way home.",
+          "supportText": "彼が助けてくれたよ。家に帰る道が分かったんだ。"
         },
         {
           "type": "line",
@@ -519,8 +519,8 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "The people call you the dream monster.",
-          "supportText": "村の人たちは、あなたを夢をかなえるモンスターと呼んでいるわ。"
+          "text": "You are the dream monster. People say so.",
+          "supportText": "あなたが夢をかなえるモンスターなのね。みんながそう言っているわ。"
         },
         {
           "type": "line",
@@ -697,8 +697,8 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "That's why they call you the dream monster.",
-          "supportText": "だから、みんなはあなたを夢をかなえるモンスターと呼ぶのよ。"
+          "text": "You are the dream monster!",
+          "supportText": "あなたが夢をかなえるモンスターなのよ！"
         },
         {
           "type": "line",
@@ -709,8 +709,8 @@
         {
           "type": "line",
           "speaker": "Dream Monster",
-          "text": "I'm happy to hear that.",
-          "supportText": "そう聞いてうれしいよ。"
+          "text": "I'm very happy.",
+          "supportText": "とてもうれしいよ。"
         },
         {
           "type": "challenge",
@@ -815,8 +815,8 @@
         {
           "type": "line",
           "speaker": "Villager",
-          "text": "He said the river looked strange.",
-          "supportText": "その人は川の様子が変だったと言っていた。"
+          "text": "He said, “The river looks strange.”",
+          "supportText": "その人は「川の様子がおかしい」と言っていた。"
         },
         {
           "type": "line",
