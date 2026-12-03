@@ -81,6 +81,7 @@ def main(browser, base):
     seen, expected_assets, actual_assets = set(), [], []
     events, next_count, questions, lines = 0, 0, 0, 0
     asset = None
+    resumed_mid_story = False
     for scene, step in expected:
         kind = step['type']
         if kind == 'scene':
@@ -112,8 +113,23 @@ def main(browser, base):
             lines += 1
             expect(page.locator('#text')).to_contain_text(step['text'])
             events += 1
-            page.get_by_role('button', name='次へ', exact=True).click()
-            next_count += 1
+            if scene == 'scene10' and not resumed_mid_story:
+                checkpoint = page.evaluate('key => JSON.parse(localStorage.getItem(key))', SAVE)
+                assert checkpoint['scene'] == scene
+                next_line = PACK['scenes'][scene]['steps'][checkpoint['index']]
+                assert next_line['type'] == 'line' and next_line['text'] != step['text']
+                capture(page, 's008-scene10-before-reload')
+                page.reload()
+                expect(page.locator('#text')).to_contain_text(next_line['text'])
+                expect(page.locator('#backdrop')).to_have_attribute('aria-label', asset)
+                assert page.evaluate('key => JSON.parse(localStorage.getItem(key)).index', SAVE) == checkpoint['index'] + 1
+                capture(page, 's008-scene10-resumed')
+                events = 0
+                resumed_mid_story = True
+                print('S008 SAVE: restored the next line and backdrop after reload in scene10')
+            else:
+                page.get_by_role('button', name='次へ', exact=True).click()
+                next_count += 1
             continue
 
         questions += 1
@@ -140,7 +156,8 @@ def main(browser, base):
         assert wait_event(page, 'accepted', events)['type'] == 'accepted'
         events += 1
 
-    assert (lines, next_count, questions, len(seen)) == (92, 92, 10, 19)
+    assert (lines, next_count, questions, len(seen)) == (92, 91, 10, 19)
+    assert resumed_mid_story
     assert actual_assets == expected_assets, (actual_assets, expected_assets)
     assert page.evaluate("localStorage.getItem('quest.v2.test.S007')") == original_save
     expect(page.locator('#text')).to_have_text('このStoryをクリアしました。')
