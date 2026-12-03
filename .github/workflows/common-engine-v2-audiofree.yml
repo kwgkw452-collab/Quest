@@ -66,7 +66,7 @@ jobs:
         env:
           S008_SCREENSHOTS: ${{ runner.temp }}/s008-evidence
         run: python prototype/common-engine-v2-audiofree/stories/S008/browser-smoke.py
-      - name: Verify Mistfang saves at 0, 11, 22 and 34 words in Chromium
+      - name: Verify Mistfang saves and cross-tab contention in Chromium
         env:
           MISTFANG_SCREENSHOTS: ${{ runner.temp }}/s008-evidence
         run: python prototype/common-engine-v2-audiofree/mistfang/browser-smoke.py

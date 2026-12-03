@@ -1,7 +1,11 @@
 (function () {
   'use strict';
 
-  const saveKey = 'quest.v2.mistfang.progress.v1';
+  const legacySaveKey = 'quest.v2.mistfang.progress.v1';
+  const saveKey = 'quest.v2.mistfang.progress.v2';
+  const locks = window.navigator.locks;
+  const lockName = saveKey;
+  const sessionOnly = 'この環境では進行を保存できません。';
   const words = ['sun','sunny','rain','rainy','cloud','cloudy','snow','snowy','wind','windy','fog','foggy','mist','misty','storm','stormy','thunder','lightning','rainbow','shower','ice','frost','hot','cold','warm','cool','fine','clear','wet','dry','humid','weather','frosty','chilly'];
   const stageAt = count => count === words.length ? 3 : count >= 22 ? 2 : count >= 11 ? 1 : 0;
   const assets = [0, 1, 2, 3].map(index => './assets/mistfang_stage_' + index + '.png');
@@ -11,28 +15,61 @@
   const debug = document.getElementById('debug');
   const speak = document.getElementById('speak');
   const nextStory = document.getElementById('continue-s008');
-  let runner, speech, resumeCount, completed;
+  let runner, speech, resumeCount, sharedGeneration, completed, persistent;
   let generation = 0;
 
-  function progressAt(count) {
+  function progressAt(count, token) {
     return {
-      version: 1,
+      version: 2,
+      generation: token,
       correctWords: words.slice(0, count),
       stage: stageAt(count),
       purified: count === words.length
     };
   }
 
-  function readProgress() {
+  function decode(raw, version) {
     try {
-      const saved = JSON.parse(window.localStorage.getItem(saveKey));
-      if (!saved || saved.version !== 1 || !Array.isArray(saved.correctWords)) return 0;
+      const saved = JSON.parse(raw);
+      if (!saved || saved.version !== version || !Array.isArray(saved.correctWords)) return null;
+      if (version === 2 && (typeof saved.generation !== 'string' || !saved.generation)) return null;
       const count = saved.correctWords.length;
-      if (count > words.length || saved.correctWords.some((word, index) => word !== words[index])) return 0;
-      const expected = progressAt(count);
-      return saved.stage === expected.stage && saved.purified === expected.purified ? count : 0;
+      if (count > words.length || saved.correctWords.some((word, index) => word !== words[index])) return null;
+      const expected = progressAt(count, saved.generation);
+      return saved.stage === expected.stage && saved.purified === expected.purified ? expected : null;
     } catch {
-      return 0;
+      return null;
+    }
+  }
+
+  function readProgress() {
+    return decode(window.localStorage.getItem(saveKey), 2) ?? progressAt(0, null);
+  }
+
+  function writeProgress(count, token = window.crypto.randomUUID()) {
+    const progress = progressAt(count, token);
+    window.localStorage.setItem(saveKey, JSON.stringify(progress));
+    return progress;
+  }
+
+  function openProgress(restart) {
+    if (restart) return writeProgress(0);
+    if (window.localStorage.getItem(saveKey) !== null) return readProgress();
+
+    // Initialize under the same lock used by answers and resets. Older builds
+    // may still write the legacy key, so it is consulted only on first migration.
+    const legacy = decode(window.localStorage.getItem(legacySaveKey), 1);
+    return writeProgress(legacy?.correctWords.length ?? 0);
+  }
+
+  function readWithoutLock() {
+    try {
+      if (window.localStorage.getItem(saveKey) === null) {
+        return decode(window.localStorage.getItem(legacySaveKey), 1) ?? progressAt(0, null);
+      }
+      return readProgress();
+    } catch {
+      return progressAt(0, null);
     }
   }
 
@@ -56,25 +93,32 @@
     speak.disabled = true;
   }
 
-  async function start(restart = false) {
-    if (restart) {
-      try {
-        window.localStorage.removeItem(saveKey);
-      } catch {
-        message.textContent = 'Mistfangの保存データを消去できませんでした。';
-        return;
-      }
-    }
+  async function start(restart = false, snapshot) {
     const serial = ++generation;
     speak.disabled = true;
     nextStory.hidden = true;
     speech?.cancel();
     runner = null;
-    resumeCount = readProgress();
+    persistent = Boolean(locks?.request);
+    let progress = snapshot;
+    if (!progress) {
+      try {
+        progress = persistent
+          ? await locks.request(lockName, () => serial === generation && openProgress(restart))
+          : restart ? progressAt(0, null) : readWithoutLock();
+      } catch {
+        persistent = false;
+        progress = readWithoutLock();
+      }
+    }
+    if (serial !== generation) return;
+    resumeCount = progress.correctWords.length;
+    sharedGeneration = progress.generation;
     completed = false;
     draw(resumeCount);
     if (resumeCount === words.length) {
       showCompletion('restored');
+      if (!persistent) message.textContent += ' ' + sessionOnly;
       return;
     }
 
@@ -105,6 +149,7 @@
     message.textContent = !supported ? 'マイク非対応。PCのChrome/Edgeで検証してください。'
       : resumeCount ? resumeCount + ' / ' + words.length + ' 語の保存地点から再開します。'
       : '34語を順番に発話してください。';
+    if (!persistent) message.textContent += ' ' + sessionOnly;
   }
 
   async function talk() {
@@ -116,12 +161,28 @@
       const event = await activeRunner.talk();
       if (serial !== generation) return;
       const index = resumeCount + event.view.index;
-      let saved = true;
+      let saved = persistent;
       if (event.type === 'accepted' || event.type === 'complete') {
-        try {
-          window.localStorage.setItem(saveKey, JSON.stringify(progressAt(index)));
-        } catch {
-          saved = false;
+        if (persistent) {
+          try {
+            const result = await locks.request(lockName, () => {
+              if (serial !== generation) return null;
+              const current = readProgress();
+              if (current.generation !== sharedGeneration || current.correctWords.length !== index - 1) {
+                return { conflict: true, progress: current };
+              }
+              return { conflict: false, progress: writeProgress(index, current.generation ?? undefined) };
+            });
+            if (serial !== generation) return;
+            if (result.conflict) {
+              await start(false, result.progress);
+              return;
+            }
+            sharedGeneration = result.progress.generation;
+          } catch {
+            if (serial !== generation) return;
+            saved = false;
+          }
         }
         draw(index);
       }
@@ -136,7 +197,7 @@
         message.textContent = event.type === 'accepted' ? '正解！ 次の単語へ。'
           : event.type === 'rejected' ? 'もう一度挑戦しよう。' : '認識できませんでした。もう一度どうぞ。';
       }
-      if (!saved) message.textContent += ' この端末に進行を保存できませんでした。';
+      if (!saved) message.textContent += ' ' + sessionOnly;
     } catch (error) {
       if (serial === generation) message.textContent = String(error);
     } finally {
