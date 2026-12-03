@@ -217,6 +217,19 @@ with server() as port,sync_playwright() as p:
     reload_and_revisit(0)
     capture('mistfang-multitab-reset-preserved')
     print('MISTFANG MULTITAB: queued reset wins over prior-generation recognition; no progress resurrection')
+    # A zero-to-zero reset must also reject a pending first answer.
+    stale.evaluate("window.qaAnswer = 'sun'; window.qaHoldAnswer = true; window.qaDeliver = null")
+    stale.locator('#speak').click()
+    stale.wait_for_function('() => typeof window.qaDeliver === "function"')
+    reset_save = raw_save()
+    page.locator('#restart').click()
+    page.wait_for_function("([key, raw]) => localStorage.getItem(key) !== raw", arg=[save_key, reset_save])
+    verify_progress(0)
+    reset_save = raw_save()
+    stale.evaluate('window.qaDeliver()')
+    verify_progress(0, stale)
+    assert raw_save() == reset_save
+    print('MISTFANG MULTITAB: pending first answer cannot cross a zero-to-zero reset')
     for key, value in other_saves.items():
         assert page.evaluate("key => localStorage.getItem(key)", key) == value, key
     # A legacy client can still write v1, but cannot modify the migrated v2 generation.
