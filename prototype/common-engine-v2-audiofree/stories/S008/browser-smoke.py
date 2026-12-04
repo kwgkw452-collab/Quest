@@ -112,6 +112,18 @@ def main(browser, base):
         if kind == 'line':
             lines += 1
             expect(page.locator('#text')).to_contain_text(step['text'])
+            frame_checks = {
+                ('scene09', 'I am hungry.'): '08',
+                ('scene09', 'Can you cook for me?'): '08',
+                ('scene09', 'I can help you.'): '08',
+                ('scene09', 'Here you are.'): '09',
+                ('scene14', 'I love these pictures!'): '16',
+                ('scene15', 'Here is a very big rice ball.'): '16',
+            }
+            graphic = frame_checks.get((scene, step['text']))
+            if graphic:
+                expect(backdrop).to_have_attribute('aria-label', f'images/008/s008_g{graphic}.png')
+                capture(page, f'{scene}-line-{lines}-g{graphic}')
             events += 1
             if scene == 'scene10' and not resumed_mid_story:
                 checkpoint = page.evaluate('key => JSON.parse(localStorage.getItem(key))', SAVE)
@@ -151,12 +163,29 @@ def main(browser, base):
                 page.get_by_role('button', name='話す', exact=True).click()
                 assert wait_event(page, decision, events)['type'] == decision
                 events += 1
-        page.evaluate('text => window.qaTranscript = text', challenge['modelEn'])
+        answer = challenge['modelEn']
+        if event['id'] == 'S008_Q05':
+            expect(backdrop).to_have_attribute('aria-label', 'images/008/s008_g10.png')
+            for stage in (1, 2, 3, 3):
+                page.get_by_role('button', name='ピコサポート', exact=True).click()
+                assert wait_event(page, 'hint', events)['view']['supportStage'] == stage
+                events += 1
+            for transcript, decision in [('Can you cook for me?', 'rejected'), ('The dish is good.', 'unknown'), ('Is the chair excellent?', 'unknown')]:
+                page.evaluate('text => window.qaTranscript = text', transcript)
+                page.get_by_role('button', name='話す', exact=True).click()
+                assert wait_event(page, decision, events)['type'] == decision
+                events += 1
+            answer = 'Is an dish excellent?'
+            capture(page, 'scene09-q05-g10')
+        elif event['id'] == 'S008_Q09':
+            expect(backdrop).to_have_attribute('aria-label', 'images/008/s008_g17.png')
+            capture(page, 'scene15-q09-g17')
+        page.evaluate('text => window.qaTranscript = text', answer)
         page.get_by_role('button', name='話す', exact=True).click()
         assert wait_event(page, 'accepted', events)['type'] == 'accepted'
         events += 1
 
-    assert (lines, next_count, questions, len(seen)) == (92, 91, 10, 19)
+    assert (lines, next_count, questions, len(seen)) == (106, 105, 10, 19)
     assert resumed_mid_story
     assert actual_assets == expected_assets, (actual_assets, expected_assets)
     assert page.evaluate("localStorage.getItem('quest.v2.test.S007')") == original_save
@@ -169,8 +198,21 @@ def main(browser, base):
     expect(page.locator('#text')).to_contain_text(second_line)
     expect(page.locator('#backdrop')).to_have_attribute('aria-label', expected_assets[0])
     assert page.evaluate('key => JSON.parse(localStorage.getItem(key))', SAVE) != checkpoint
+    old_q05_save = {'schemaVersion': 1, 'storyId': 'S008', 'scene': 'scene09',
+                    'index': 4, 'status': 'READY', 'flags': {}}
+    page.evaluate('([key, data]) => localStorage.setItem(key, JSON.stringify(data))', [SAVE, old_q05_save])
+    page.reload()
+    expect(page.locator('#text')).to_contain_text('I can help you.')
+    expect(page.locator('#backdrop')).to_have_attribute('aria-label', 'images/008/s008_g08.png')
+    page.get_by_role('button', name='次へ', exact=True).click()
+    expect(page.locator('#text')).to_contain_text('Here you are.')
+    expect(page.locator('#backdrop')).to_have_attribute('aria-label', 'images/008/s008_g09.png')
+    page.get_by_role('button', name='次へ', exact=True).click()
+    expect(page.locator('#text')).to_have_text('この料理はおいしいですか？')
+    expect(page.locator('#backdrop')).to_have_attribute('aria-label', 'images/008/s008_g10.png')
+    print('S008 SAVE: old Q5 checkpoint resumes and reaches the new Q5 with G10')
     assert not errors, errors
-    print('S008 Chromium: 16 scenes, 92 lines, 19 PNGs, flashback/restoration, 10 ACCEPT, REJECT, UNKNOWN, Pico 1/2/3/3, 108/140 layout, save reload and S007 save isolation')
+    print('S008 Chromium: 16 scenes, 106 lines, 19 PNGs, flashback/restoration, 10 ACCEPT, REJECT, UNKNOWN, Pico 1/2/3/3, 108/140 layout, save reload and S007 save isolation')
 
 
 if __name__ == '__main__':

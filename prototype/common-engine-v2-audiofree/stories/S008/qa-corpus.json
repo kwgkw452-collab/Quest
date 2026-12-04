@@ -1,5 +1,5 @@
 {
-  "approval": "Studio alternatives and rule candidates, pending formal approval",
+  "approval": "Previous Studio alternatives remain pending. S008 article handling and Q5 follow Director play review V2.",
   "questions": [
     {
       "id": "S008_Q01",
@@ -18,6 +18,9 @@
         "excludeExact": [
           "Where is the hotel?",
           "I am the monster."
+        ],
+        "fullPatterns": [
+          "(?:where(?: is|'s) (?:(?:a|an|the) )?monster)"
         ]
       },
       "approval": {
@@ -26,7 +29,10 @@
       },
       "acceptCandidates": [
         "Where is the monster?",
-        "Where's the monster?"
+        "Where's the monster?",
+        "Where is monster?",
+        "Where is a monster?",
+        "Where's an monster?"
       ],
       "rejectCandidates": [
         "Where is the hotel?",
@@ -201,45 +207,74 @@
     },
     {
       "id": "S008_Q05",
-      "goalJa": "私に料理を作ってくれますか？",
-      "modelEn": "Can you cook for me?",
+      "goalJa": "この料理はおいしいですか？",
+      "modelEn": "Is it delicious?",
       "hints": [
-        "料理をお願いするときは cook を使おう。",
-        "Can you cook ...? に「私に」の for me を続けよう。",
-        "Can you cook for me?（私に料理を作ってくれますか？）"
+        "「おいしい」は delicious や good だよ。料理を指す it も使えるよ。",
+        "「それはおいしいですか」は Is it ...? で聞けるよ。",
+        "Is it delicious? / Is this dish good?（この料理はおいしいですか？）"
       ],
       "rule": {
         "accept": [
-          "Can you cook for me?",
-          "Please cook for me."
+          "Is it delicious?"
         ],
         "excludeExact": [
-          "Can I cook for you?",
-          "Do not cook for me."
+          "Can you cook for me?",
+          "Please cook for me.",
+          "Is it not delicious?",
+          "Do you not like it?"
+        ],
+        "fullPatterns": [
+          "(?:is (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|does (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) taste (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|do you like (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking))|do you think (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) is (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good))"
         ]
       },
       "approval": {
         "goalAndModel": "DIRECTOR_LOCK",
-        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+        "alternativesAndRule": "DIRECTOR_PLAY_REVIEW_V2_PM_IMPLEMENTATION"
       },
       "acceptCandidates": [
-        "Can you cook for me?",
-        "Please cook for me."
+        "Is it delicious?",
+        "Is this yummy?",
+        "Is the food good?",
+        "Is food good?",
+        "Is an dish delicious?",
+        "Is a meal tasty?",
+        "Is this dish wonderful?",
+        "Is the cooking excellent?",
+        "Is it great?",
+        "Is this fantastic?",
+        "Is it amazing?",
+        "Is the dish nice?",
+        "Is the meal very good?",
+        "Does it taste good?",
+        "Does the dish taste delicious?",
+        "Do you like it?",
+        "Do you like the food?",
+        "Do you think this meal is tasty?"
       ],
       "rejectCandidates": [
-        "Can I cook for you?",
-        "Do not cook for me."
+        "Can you cook for me?",
+        "Please cook for me.",
+        "Is it not delicious?",
+        "Do you not like it?"
       ],
       "unknownCandidates": [
-        "cook",
-        "Food, please.",
+        "This is delicious.",
+        "It is good.",
+        "Is the weather good?",
+        "Is the music wonderful?",
+        "Does the chair taste good?",
+        "Do you like Meg?",
+        "Is it bad?",
+        "Isn't it good?",
+        "Does it not taste good?",
+        "Do you dislike the food?",
+        "Is this food good but the chair is better?",
         "",
-        "banana",
-        "I do not can you cook for me",
-        "Can you cook for me but I do not mean it"
+        "banana"
       ],
-      "context": "料理をためらうBernieへ主人公本人のためにお願い。",
-      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "context": "料理が完成し、主人公が旅人に味を聞く。",
+      "candidateReason": "料理を指す主語・目的語と肯定的な味の質問を文全体で判定する。",
       "picoSequence": [
         1,
         2,
@@ -264,6 +299,9 @@
         "excludeExact": [
           "Where is the monster?",
           "Are you the fisherman?"
+        ],
+        "fullPatterns": [
+          "(?:are you (?:(?:a|an|the) )?monster)"
         ]
       },
       "approval": {
@@ -271,7 +309,10 @@
         "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
       },
       "acceptCandidates": [
-        "Are you the monster?"
+        "Are you the monster?",
+        "Are you monster?",
+        "Are you a monster?",
+        "Are you an monster?"
       ],
       "rejectCandidates": [
         "Where is the monster?",
@@ -386,7 +427,9 @@
         "",
         "banana",
         "I do not we learned a lot",
-        "We learned a lot but I do not mean it"
+        "We learned a lot but I do not mean it",
+        "We learned lot.",
+        "We learned the lot."
       ],
       "context": "みんなで学んだことを述べる。",
       "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
@@ -415,6 +458,9 @@
         "excludeExact": [
           "Thank you for the picture.",
           "Give me food."
+        ],
+        "fullPatterns": [
+          "(?:thank you for (?:(?:a|an|the) )?food|thanks for (?:(?:a|an|the) )?food)"
         ]
       },
       "approval": {
@@ -423,7 +469,10 @@
       },
       "acceptCandidates": [
         "Thank you for the food.",
-        "Thanks for the food."
+        "Thanks for the food.",
+        "Thank you for food.",
+        "Thanks for a food.",
+        "Thank you for an food!"
       ],
       "rejectCandidates": [
         "Thank you for the picture.",

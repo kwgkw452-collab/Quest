@@ -27,7 +27,7 @@ test('S008 catalog, V2 schema and original graphic bytes', () => {
   }
 });
 
-test('S008 approved goals and 104 Studio candidate verdicts', () => {
+test('S008 approved goals and 140 scoped candidate verdicts', () => {
   let count = 0;
   for (const q of corpus.questions) {
     const current = pack.challenges[q.id];
@@ -40,7 +40,7 @@ test('S008 approved goals and 104 Studio candidate verdicts', () => {
     }
   }
   assert.equal(corpus.questions.length, 10);
-  assert.equal(count, 104);
+  assert.equal(count, 140);
 });
 
 test('S008 follows all 16 scenes, recall/restoration, Pico and completion', async () => {
@@ -65,7 +65,7 @@ test('S008 follows all 16 scenes, recall/restoration, Pico and completion', asyn
     if (event.type === 'end') break;
   }
   assert.deepEqual(visited, pack.sceneOrder);
-  assert.equal(lineCount, 92);
+  assert.equal(lineCount, 106);
   assert.equal(questionCount, 10);
   assert.deepEqual(graphics.map(name => name.match(/g(\d+)\.png$/)[1]), '01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 07 08 15 16 09 10 16 17 18 19'.split(' '));
   assert.equal(runner.state().status, 'ENDED');
@@ -92,8 +92,8 @@ test('S008 uses the Director-approved English title and seven bilingual lines', 
     ["scene03", 9, "This river is beautiful!", "この川はきれいね！"],
     ["scene06", 3, "He helped me. I found my way home.", "彼が助けてくれたよ。家に帰る道が分かったんだ。"],
     ["scene12", 3, "You are the dream monster. People say so.", "あなたが夢をかなえるモンスターなのね。みんながそう言っているわ。"],
-    ["scene14", 16, "You are the dream monster!", "あなたが夢をかなえるモンスターなのよ！"],
-    ["scene14", 18, "I'm very happy.", "とてもうれしいよ。"],
+    ["scene14", 27, "You are the dream monster!", "あなたが夢をかなえるモンスターなのよ！"],
+    ["scene14", 29, "I'm very happy.", "とてもうれしいよ。"],
     ["scene16", 5, "He said, “The river looks strange.”", "その人は「川の様子がおかしい」と言っていた。"]
   ];
   for (const [scene, index, text, supportText] of approved) {
@@ -101,5 +101,19 @@ test('S008 uses the Director-approved English title and seven bilingual lines', 
     assert.equal(line.type, 'line');
     assert.equal(line.text, text, scene);
     assert.equal(line.supportText, supportText, scene);
+  }
+});
+
+test('S008 old Q5 save cursors can reach the revised question without migration', async () => {
+  for (const index of [3, 4, 8]) {
+    const runner = createRunner(pack, {
+      initialSnapshot: {schemaVersion: 1, storyId: 'S008', scene: 'scene09', index, status: 'READY', flags: {}},
+      recognize: async () => ({status: 'final', text: 'Is an dish excellent?'})
+    });
+    let event = await runner.advance();
+    while (event.type === 'line') event = await runner.advance();
+    assert.equal(event.id, 'S008_Q05');
+    assert.equal((await runner.talk()).type, 'accepted');
+    assert.equal((await runner.advance()).text, "Yes! It's very good!");
   }
 });

@@ -176,6 +176,12 @@
         },
         {
           "type": "line",
+          "speaker": "Meg",
+          "text": "I want to take wonderful pictures around the world.",
+          "supportText": "世界中ですてきな写真を撮りたいな。"
+        },
+        {
+          "type": "line",
           "speaker": "Kong",
           "text": "Food!",
           "supportText": "食べ物！"
@@ -219,8 +225,14 @@
         {
           "type": "line",
           "speaker": "Old Villager",
-          "text": "Look at my chair. It is good now.",
-          "supportText": "椅子を見てごらん。もう大丈夫だよ。"
+          "text": "Look at my chair.",
+          "supportText": "私の椅子を見て。"
+        },
+        {
+          "type": "line",
+          "speaker": "Old Villager",
+          "text": "The monster fixed it.",
+          "supportText": "あのモンスターが直してくれたんだ。"
         },
         {
           "type": "line",
@@ -353,10 +365,6 @@
     "scene09": {
       "steps": [
         {
-          "type": "scene",
-          "asset": "images/008/s008_g09.png"
-        },
-        {
           "type": "line",
           "speaker": "Traveler",
           "text": "I am hungry.",
@@ -364,19 +372,21 @@
         },
         {
           "type": "line",
-          "speaker": "Bernie",
-          "text": "I have some food. But...",
-          "supportText": "食べ物はあるよ。でも……。"
+          "speaker": "Traveler",
+          "text": "I have some food.",
+          "supportText": "食べ物を少し持っています。"
         },
         {
-          "type": "challenge",
-          "id": "S008_Q05"
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "Can you cook for me?",
+          "supportText": "私に料理を作ってくれますか？"
         },
         {
           "type": "line",
           "speaker": "Bernie",
-          "text": "For you? All right. I can try.",
-          "supportText": "君に？ うん、やってみるよ。"
+          "text": "Well... All right. I can try.",
+          "supportText": "うーん……いいですよ。やってみます。"
         },
         {
           "type": "line",
@@ -386,7 +396,7 @@
         },
         {
           "type": "scene",
-          "asset": "images/008/s008_g10.png"
+          "asset": "images/008/s008_g09.png"
         },
         {
           "type": "line",
@@ -395,10 +405,18 @@
           "supportText": "どうぞ。"
         },
         {
+          "type": "scene",
+          "asset": "images/008/s008_g10.png"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q05"
+        },
+        {
           "type": "line",
           "speaker": "Traveler",
-          "text": "This is very good!",
-          "supportText": "とてもおいしいです！"
+          "text": "Yes! It's very good!",
+          "supportText": "はい！ とてもおいしいです！"
         },
         {
           "type": "line",
@@ -525,8 +543,8 @@
         {
           "type": "line",
           "speaker": "Dream Monster",
-          "text": "Oh! I didn't know that.",
-          "supportText": "おや！ それは知らなかった。"
+          "text": "Oh! I don't know that.",
+          "supportText": "えっ！ そのことは知らないよ。"
         },
         {
           "type": "line",
@@ -690,6 +708,72 @@
         },
         {
           "type": "line",
+          "speaker": "Dream Monster",
+          "text": "What is your dream, Meg?",
+          "supportText": "メグ、君の夢は何だい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I want to take wonderful pictures around the world.",
+          "supportText": "世界中ですてきな写真を撮りたいな。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "What pictures did you take today?",
+          "supportText": "今日はどんな写真を撮ったんだい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Pictures of the river, the village and my friends.",
+          "supportText": "川と村、それから友だちの写真よ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Can I see them?",
+          "supportText": "見せてもらえるかな？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Of course!",
+          "supportText": "もちろん！"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Wow! These are wonderful pictures!",
+          "supportText": "わあ！ すてきな写真だね！"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "You don't need a special event.",
+          "supportText": "特別な出来事がなくてもいいんだよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Wonderful things are all around you.",
+          "supportText": "すてきなものは身の回りにたくさんあるんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Oh... You're right!",
+          "supportText": "あっ……本当ね！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I love these pictures!",
+          "supportText": "この写真、大好き！"
+        },
+        {
+          "type": "line",
           "speaker": "Meg",
           "text": "You helped many people, too.",
           "supportText": "あなたもたくさんの人を助けたのよ。"
@@ -731,10 +815,6 @@
     "scene15": {
       "steps": [
         {
-          "type": "scene",
-          "asset": "images/008/s008_g17.png"
-        },
-        {
           "type": "line",
           "speaker": "Kong",
           "text": "How about my dream?",
@@ -755,8 +835,12 @@
         {
           "type": "line",
           "speaker": "Dream Monster",
-          "text": "Here is a big rice ball.",
-          "supportText": "大きなおにぎりだよ。"
+          "text": "Here is a very big rice ball.",
+          "supportText": "ほら、とても大きなおにぎりだよ。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g17.png"
         },
         {
           "type": "challenge",
@@ -865,6 +949,9 @@
         "excludeExact": [
           "Where is the hotel?",
           "I am the monster."
+        ],
+        "fullPatterns": [
+          "(?:where(?: is|'s) (?:(?:a|an|the) )?monster)"
         ]
       }
     },
@@ -927,21 +1014,25 @@
       }
     },
     "S008_Q05": {
-      "goalJa": "私に料理を作ってくれますか？",
-      "modelEn": "Can you cook for me?",
+      "goalJa": "この料理はおいしいですか？",
+      "modelEn": "Is it delicious?",
       "hints": [
-        "料理をお願いするときは cook を使おう。",
-        "Can you cook ...? に「私に」の for me を続けよう。",
-        "Can you cook for me?（私に料理を作ってくれますか？）"
+        "「おいしい」は delicious や good だよ。料理を指す it も使えるよ。",
+        "「それはおいしいですか」は Is it ...? で聞けるよ。",
+        "Is it delicious? / Is this dish good?（この料理はおいしいですか？）"
       ],
       "rule": {
         "accept": [
-          "Can you cook for me?",
-          "Please cook for me."
+          "Is it delicious?"
         ],
         "excludeExact": [
-          "Can I cook for you?",
-          "Do not cook for me."
+          "Can you cook for me?",
+          "Please cook for me.",
+          "Is it not delicious?",
+          "Do you not like it?"
+        ],
+        "fullPatterns": [
+          "(?:is (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|does (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) taste (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|do you like (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking))|do you think (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) is (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good))"
         ]
       }
     },
@@ -960,6 +1051,9 @@
         "excludeExact": [
           "Where is the monster?",
           "Are you the fisherman?"
+        ],
+        "fullPatterns": [
+          "(?:are you (?:(?:a|an|the) )?monster)"
         ]
       }
     },
@@ -1019,6 +1113,9 @@
         "excludeExact": [
           "Thank you for the picture.",
           "Give me food."
+        ],
+        "fullPatterns": [
+          "(?:thank you for (?:(?:a|an|the) )?food|thanks for (?:(?:a|an|the) )?food)"
         ]
       }
     },
