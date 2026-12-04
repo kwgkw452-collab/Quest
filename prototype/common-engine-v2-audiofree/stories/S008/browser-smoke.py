@@ -160,7 +160,7 @@ def main(browser, base):
                 capture(page, f'q01-support-{viewport_width}')
             for transcript, decision in [('Where is the hotel?', 'rejected'), ('banana', 'unknown')]:
                 page.evaluate('text => window.qaTranscript = text', transcript)
-                page.get_by_role('button', name='話す', exact=True).click()
+                page.get_by_role('button', name='発話する', exact=True).click()
                 assert wait_event(page, decision, events)['type'] == decision
                 events += 1
         answer = challenge['modelEn']
@@ -172,7 +172,7 @@ def main(browser, base):
                 events += 1
             for transcript, decision in [('Can you cook for me?', 'rejected'), ('The dish is good.', 'unknown'), ('Is the chair excellent?', 'unknown')]:
                 page.evaluate('text => window.qaTranscript = text', transcript)
-                page.get_by_role('button', name='話す', exact=True).click()
+                page.get_by_role('button', name='発話する', exact=True).click()
                 assert wait_event(page, decision, events)['type'] == decision
                 events += 1
             answer = 'Is an dish excellent?'
@@ -181,7 +181,7 @@ def main(browser, base):
             expect(backdrop).to_have_attribute('aria-label', 'images/008/s008_g17.png')
             capture(page, 'scene15-q09-g17')
         page.evaluate('text => window.qaTranscript = text', answer)
-        page.get_by_role('button', name='話す', exact=True).click()
+        page.get_by_role('button', name='発話する', exact=True).click()
         assert wait_event(page, 'accepted', events)['type'] == 'accepted'
         events += 1
 

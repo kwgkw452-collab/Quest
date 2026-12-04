@@ -42,10 +42,10 @@ window.SpeechRecognition=class {{
     page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/unified.html?story={story}')
     page.get_by_role('button',name='次へ',exact=True).wait_for(timeout=15000)
     for _ in range(160):
-     if page.get_by_role('button',name='話す',exact=True).count():break
+     if page.get_by_role('button',name='発話する',exact=True).count():break
      page.get_by_role('button',name='次へ',exact=True).click()
     else:raise AssertionError(story+' never reached challenge')
-    page.get_by_role('button',name='話す',exact=True).click()
+    page.get_by_role('button',name='発話する',exact=True).click()
     page.wait_for_function("(text)=>document.querySelector('#text')?.textContent===text",arg=expected_line,timeout=10000)
     assert page.locator('#actions button').all_text_contents()==['次へ','ピコサポート'],(story,width,'original next dialogue missing')
     assert '成功しました！' not in page.locator('#text').inner_text(),(story,width,'invented success interstitial')

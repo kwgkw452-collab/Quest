@@ -54,14 +54,14 @@ window.SpeechRecognition=class {{
             options=page.locator("#actions button").all_text_contents()
             if "次へ" in options:
                 target="次へ"
-            elif "話す" in options:
+            elif "発話する" in options:
                 if not hints:
                     count=len(page.locator("#log").text_content().splitlines())
                     page.get_by_role("button", name="ピコサポート").click()
                     page.wait_for_function("(count)=>document.querySelector('#log').textContent.split('\\n').filter(Boolean).length>count", arg=count)
                     assert "ピコ：" in page.locator("#support").inner_text()
                     hints+=1
-                target="話す"
+                target="発話する"
             else:
                 raise AssertionError("UNEXPECTED_CONTROLS: " + str(options))
             count=len(page.locator("#log").text_content().splitlines())
@@ -99,7 +99,7 @@ window.SpeechRecognition=class {{
         assert refreshed['scene']=='scene01' and refreshed['flags']=={},"MANUAL_RESTART_DID_NOT_CLEAR_PREVIOUS_PROGRESS"
         for step in range(45):
             options=page.locator('#actions button').all_text_contents()
-            if '話す' in options:
+            if '発話する' in options:
                 break
             assert '次へ' in options,('UNEXPECTED_RETURN_TEST_SCREEN',options)
             page.get_by_role('button',name='次へ').click()
@@ -108,7 +108,7 @@ window.SpeechRecognition=class {{
         page.get_by_role('button',name='冒険に戻る').click()
         page.get_by_role('button',name='冒険を再開').wait_for(timeout=10000)
         page.get_by_role('button',name='冒険を再開').click()
-        page.wait_for_function("()=>document.querySelector('#actions')?.textContent.includes('話す')||document.querySelector('#actions')?.textContent.includes('次へ')",timeout=15000)
+        page.wait_for_function("()=>document.querySelector('#actions')?.textContent.includes('発話する')||document.querySelector('#actions')?.textContent.includes('次へ')",timeout=15000)
         assert 'RETURNED' not in page.locator('#status').inner_text(),'RETURN_RESTART_CANNOT_CONTINUE'
         assert not errors, errors
         print("S007 RETURN PASS: comeback from a question offers working Story restart")

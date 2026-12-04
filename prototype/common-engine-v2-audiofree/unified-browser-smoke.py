@@ -51,11 +51,11 @@ try:
     assert page.locator('#support').inner_text()==''
     for _ in range(130):
      controls=page.locator('#actions button').all_text_contents()
-     if '話す' in controls:break
+     if '発話する' in controls:break
      assert '次へ' in controls,(story,width,controls)
      page.get_by_role('button',name='次へ').click()
     else:raise AssertionError(story+' challenge not reached')
-    assert page.locator('#actions button').all_text_contents()==['話す','ピコサポート','冒険に戻る']
+    assert page.locator('#actions button').all_text_contents()==['ピコサポート','発話する']
     check(108)
     page.get_by_role('button',name='ピコサポート').click()
     assert 'How would you say this in English?' not in page.locator('#support').inner_text()
@@ -68,7 +68,7 @@ try:
         document.querySelector('#dialogue').classList.contains('threeRow');
     }"""), (story,width,'Pico Support must occupy second visible row of three')
     check(140)
-    page.get_by_role('button',name='話す').click()
+    page.get_by_role('button',name='発話する').click()
     page.wait_for_function("()=>document.querySelector('#support')?.textContent.includes('と聞こえたよ')",timeout=10000)
     check(140)
     page.close()

@@ -55,7 +55,7 @@ window.SpeechRecognition=class {{
      checked_translation=True
      buttons=page.locator('#actions button').all_text_contents()
     if '次へ' in buttons:action='次へ'
-    elif '話す' in buttons:action='話す'
+    elif '発話する' in buttons:action='発話する'
     elif '次の文' in buttons:action='次の文'
     elif '読み終えた' in buttons:action='読み終えた'
     else:raise AssertionError(story_id+' Unexpected buttons '+str(buttons))
@@ -101,11 +101,11 @@ window.SpeechRecognition=class {
   race.get_by_role('button',name='次へ').wait_for(timeout=15000)
   for _ in range(80):
    choices=race.locator('#actions button').all_text_contents()
-   if '話す' in choices:break
+   if '発話する' in choices:break
    assert '次へ' in choices,choices
    race.get_by_role('button',name='次へ').click()
   else:raise AssertionError('S005 did not reach first microphone question')
-  race.get_by_role('button',name='話す').click()
+  race.get_by_role('button',name='発話する').click()
   race.locator('#story-select').select_option('S006')
   race.wait_for_function("()=>document.querySelector('#status')?.textContent.includes('Scene: scene01 / READY')")
   race.wait_for_timeout(1400)
@@ -192,12 +192,12 @@ window.SpeechRecognition=class {
   mic.get_by_role('button',name='次へ').wait_for(timeout=15000)
   for _ in range(80):
    choices=mic.locator('#actions button').all_text_contents()
-   if '話す' in choices:break
+   if '発話する' in choices:break
    assert '次へ' in choices,choices
    mic.get_by_role('button',name='次へ').click()
   else:raise AssertionError('S005 did not reach speech test challenge')
   mic.evaluate("""() => {
-    const button=[...document.querySelectorAll('#actions button')].find(b=>b.textContent==='話す');
+    const button=[...document.querySelectorAll('#actions button')].find(b=>b.textContent==='発話する');
     button.click();
     button.click();
   }""")
@@ -269,26 +269,26 @@ window.finishRecognition=(text)=>{
   image=goal_page.request.get(image_url)
   assert image.status==200 and image.body().startswith(b'\x89PNG'),image_url
   for _ in range(80):
-   if goal_page.get_by_role('button',name='話す',exact=True).count():break
+   if goal_page.get_by_role('button',name='発話する',exact=True).count():break
    goal_page.get_by_role('button',name='次へ',exact=True).click()
   else:raise AssertionError('S005 first question not reached')
   goal=goal_page.locator('#text').inner_text()
   assert goal=='いいえ、予約していません。',goal
 
   def begin_attempt():
-   goal_page.get_by_role('button',name='話す',exact=True).click()
+   goal_page.get_by_role('button',name='発話する',exact=True).click()
    assert goal_page.locator('#text').inner_text()==goal
    assert '聞き取り中…' in goal_page.locator('#support').inner_text()
    assert goal_page.locator('#actions input, #actions textarea').count()==0
 
   begin_attempt()
   goal_page.evaluate("window.finishRecognition('purple bananas')")
-  goal_page.get_by_role('button',name='話す',exact=True).wait_for()
+  goal_page.get_by_role('button',name='発話する',exact=True).wait_for()
   assert goal_page.locator('#text').inner_text()==goal
   assert 'もう一度' in goal_page.locator('#support').inner_text()
   begin_attempt()
   goal_page.clock.fast_forward(12500)
-  goal_page.get_by_role('button',name='話す',exact=True).wait_for()
+  goal_page.get_by_role('button',name='発話する',exact=True).wait_for()
   assert goal_page.locator('#text').inner_text()==goal
   assert '聞き取り時間' in goal_page.locator('#support').inner_text()
   begin_attempt()

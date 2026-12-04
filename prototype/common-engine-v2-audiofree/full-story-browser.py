@@ -69,7 +69,7 @@ try:
                     break
                 buttons = page.locator('#actions button').all_text_contents()
                 old_len = len(events)
-                if '話す' in buttons:
+                if '発話する' in buttons:
                     assert state.get('type') in ('challenge','hint','rejected','no-speech'),(story,turn,state,buttons)
                     question_id = next(e['id'] for e in reversed(events) if e.get('type')=='challenge')
                     assert question_id not in seen,(story,'question repeated',question_id)
@@ -81,7 +81,7 @@ try:
                         assert page.locator('#support').text_content()=='ピコ：'+challenge['hints'][level-1], (story,question_id,'Support',level)
                         assert page.locator('#text').text_content()==challenge['goalJa'], (story,question_id,'Goal lost')
                     answer = challenge['modelEn']
-                    page.get_by_role('button',name='話す',exact=True).click()
+                    page.get_by_role('button',name='発話する',exact=True).click()
                     page.wait_for_function('()=>!!window.__activeSpeech',timeout=8000)
                     page.evaluate("""answer=>{
                       const r=window.__activeSpeech;window.__activeSpeech=null;
