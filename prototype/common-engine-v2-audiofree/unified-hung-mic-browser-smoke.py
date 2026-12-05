@@ -41,24 +41,24 @@ window.SpeechRecognition=class {
    button=lambda name:page.get_by_role('button',name=name,exact=True)
    button('次へ').wait_for(timeout=15000)
    for _ in range(160):
-    if button('発話する').count(): break
+    if button('話す').count(): break
     button('次へ').click()
    else:raise AssertionError(story+' did not reach question')
    def controls(listening=False, three_rows=False):
-    expect(page.locator('#actions button')).to_have_text(['ピコサポート','発話する'])
+    expect(page.locator('#actions button')).to_have_text(['話す','ピコサポート'])
     expect(page.locator('#text')).to_have_text(goal)
     expect(page.locator('#dialogue')).to_have_class('threeRow' if three_rows else 'twoRow')
-    assert button('発話する').is_disabled()==listening
+    assert button('話す').is_disabled()==listening
     assert button('ピコサポート').is_enabled()
     assert button('冒険に戻る').is_visible()
     assert page.locator('#actions').get_by_role('button',name='冒険に戻る').count()==0
     assert button('聞き取りをやめる').count()==0
 
    controls()
-   button('発話する').click()
+   button('話す').click()
    controls(listening=True)
    expect(page.locator('#support')).to_have_text('聞き取り中…')
-   button('発話する').evaluate('b => b.click()')
+   button('話す').evaluate('b => b.click()')
    assert page.evaluate('window.__micStarted')==1
    page.evaluate("rec.onresult({results:[Object.assign([{transcript:'xyzzy'}], {isFinal:false})]})")
    controls(listening=True)
@@ -74,7 +74,7 @@ window.SpeechRecognition=class {
     ("rec.onerror({error:'network'})", 'うまく聞き取れなかったピコ'),
     (None, '聞き取り時間を超えたピコ'),
    ):
-    button('発話する').click()
+    button('話す').click()
     if event:
      page.evaluate(event)
     else:
@@ -82,7 +82,7 @@ window.SpeechRecognition=class {
     expect(page.locator('#support')).to_contain_text(feedback)
     controls(three_rows=True)
 
-   button('発話する').click()
+   button('話す').click()
    page.evaluate('window.oldResult = rec.onresult; window.oldEnd = rec.onend')
    button('ピコサポート').click()
    page.evaluate("oldResult({results:[[{transcript:'stale'}]]}); oldEnd()")
@@ -92,7 +92,7 @@ window.SpeechRecognition=class {
     button('ピコサポート').click()
     expect(page.locator('#support')).to_have_text('ピコ：'+hint[target-1])
     controls(three_rows=True)
-   button('発話する').click()
+   button('話す').click()
    controls(listening=True, three_rows=True)
    aborted_before_return=page.evaluate('window.__micAborted')
    button('冒険に戻る').click()

@@ -44,7 +44,7 @@ window.SpeechRecognition=class { start(){window.rec=this;window.__recognizers.pu
 ''')
       page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/unified.html?story={sid}')
       button=lambda name:page.get_by_role('button',name=name,exact=True)
-      button('発話する').wait_for()
+      button('話す').wait_for()
       def geom():
        return page.evaluate('''()=>{
         const d=document.querySelector('#dialogue'),g=document.querySelector('.game'),t=document.querySelector('#text'),s=document.querySelector('#support'),a=document.querySelector('#actions');
@@ -66,8 +66,8 @@ window.SpeechRecognition=class { start(){window.rec=this;window.__recognizers.pu
         assert v['rows'][0]['bottom']<=v['rows'][1]['top']+1 and v['rows'][1]['bottom']<=v['rows'][2]['top']+1,(step['id'],width,'row overlap',v)
        return v
       initial=check(108)
-      button('発話する').click();assert page.locator('#actions button').all_text_contents()==['ピコサポート','発話する']
-      assert button('発話する').is_disabled()
+      button('話す').click();assert page.locator('#actions button').all_text_contents()==['話す','ピコサポート']
+      assert button('話す').is_disabled()
       page.evaluate("()=>window.rec.onresult({results:[[{transcript:'xyzzy'}]]})")
       page.wait_for_function("document.querySelector('#support').textContent.includes('xyzzy と聞こえたよ')")
       feedback=check(140)
@@ -76,8 +76,8 @@ window.SpeechRecognition=class { start(){window.rec=this;window.__recognizers.pu
        button('ピコサポート').click();stages.append(check(140,'ピコ：'+q['hints'][stage-1]))
       if step['id']=='s005.communication.10':page.locator('.game').screenshot(path=str(OUT/f'S005-Q10-stage3-{width}.png'))
       # Retry while support is open, then Pico while recognition hangs; support stays at3.
-      button('発話する').click();button('ピコサポート').click();check(140,'ピコ：'+q['hints'][2])
-      button('発話する').click()
+      button('話す').click();button('ピコサポート').click();check(140,'ピコ：'+q['hints'][2])
+      button('話す').click()
       page.evaluate("(answer)=>{const r=window.rec;r.onresult({results:[[{transcript:answer}]]});r.onend?.()}",q['modelEn'])
       page.wait_for_function("document.querySelector('#log').textContent.includes('\"type\":\"accepted\"')")
       page.wait_for_function("""()=>{const events=document.querySelector('#log').textContent.trim().split('\\n');return events.length>1&&!events.at(-1).includes('"type":"accepted"');}""")

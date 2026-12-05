@@ -34,9 +34,9 @@ function paintQuestion(v){
  setText(v.goalJa,v.displayText);
  view.support.scrollTop=0;
  clearButtons();
- addButton('ピコサポート',()=>{interruptSpeech();paint(runner.support());});
- const talk=addButton('発話する',()=>void speech());
+ const talk=addButton('話す',()=>void speech());
  talk.disabled=v.state==='LISTENING';
+ addButton('ピコサポート',()=>{interruptSpeech();paint(runner.support());});
  view.questionReturn.hidden=false;
 }
 function paintDialogueLine(event){

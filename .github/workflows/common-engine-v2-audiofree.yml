@@ -62,6 +62,18 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk
       - name: Install Python browser testing library (use runner preinstalled Chrome)
         run: python -m pip install playwright==1.56.0
+      - name: Compare certified and before/after dialogue heights in Chromium
+        env:
+          PICO_HEIGHT_EVIDENCE: ${{ runner.temp }}/pico-height
+        run: |
+          git fetch --depth=1 origin c8ec26ecdc9a91961b2d9c7077a44928ad701299 91f6a9ceb5d797806c609ccf43d8039cfaa14878 f3dd742182c22ebbdf9f6a51d9fc4cb776752de3
+          python prototype/common-engine-v2-audiofree/pico-height-comparison.py
+      - name: Upload before and after dialogue evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pico-dialogue-height-comparison
+          path: ${{ runner.temp }}/pico-height/
       - name: Run S008 and reload a mid-story save in Chromium
         env:
           S008_SCREENSHOTS: ${{ runner.temp }}/s008-evidence
