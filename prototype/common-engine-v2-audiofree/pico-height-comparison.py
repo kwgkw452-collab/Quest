@@ -45,11 +45,14 @@ def measure(page, state, story, version, width, out):
 
 def record(browser, url, story, version, files, width, out):
     page = browser.new_page(viewport={'width': width, 'height': 844})
+    def responder(payload, mime):
+        def serve(route):
+            route.fulfill(body=payload, content_type=mime)
+        return serve
+
     if files:
         for filename, content in files.items():
-            def serve(route, payload=content, mime=ASSETS[filename]):
-                route.fulfill(body=payload, content_type=mime)
-            page.route(f'**/{CLIENT}/{filename}*', serve)
+            page.route(f'**/{CLIENT}/{filename}*', responder(content, ASSETS[filename]))
     page.add_init_script('window.SpeechRecognition=class{start(){window.rec=this} abort(){}}')
     page.goto(url + '?story=' + story)
     button = lambda name: page.get_by_role('button', name=name, exact=True)
@@ -92,6 +95,11 @@ def record(browser, url, story, version, files, width, out):
     return states
 
 
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_args):
+        pass
+
+
 def main():
     out = Path(os.environ['PICO_HEIGHT_EVIDENCE'])
     out.mkdir(parents=True, exist_ok=True)
@@ -99,7 +107,7 @@ def main():
                           for name in ASSETS}
                 for version, sha in VERSIONS.items() if sha}
     report = {}
-    with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=ROOT)) as server, sync_playwright() as p:
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=ROOT)) as server, sync_playwright() as p:
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         try:
