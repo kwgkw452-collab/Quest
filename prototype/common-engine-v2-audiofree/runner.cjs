@@ -41,3 +41,5 @@ function createRunner(pack,{recognize,judge,cancelSpeech,storage,onEvent,initial
 }
 module.exports={createRunner};
 
+
+// LOCK negative fixture: this change must be rejected.
