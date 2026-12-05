@@ -1,27 +1,22 @@
 'use strict';
 const test=require('node:test');const assert=require('node:assert/strict');
-const {WORDS,MILESTONES,GRAPHICS,stageForCorrect,pack}=require('./stage.cjs');
+const {WORDS,GRAPHICS,stageForCorrect,pack,isProgress}=require('./stage.cjs');
 const {validate}=require('../schema.cjs');
-const {createRunner}=require('../runner.cjs');
-test('Mistfang is 34 English vocabulary items and 4 graphics milestones',()=>{
- assert.deepEqual(WORDS,['sun','sunny','rain','rainy','cloud','cloudy','snow','snowy','wind','windy','fog','foggy','mist','misty','storm','stormy','thunder','lightning','rainbow','shower','ice','frost','hot','cold','warm','cool','fine','clear','wet','dry','humid','weather','frosty','chilly']);
- assert.deepEqual(MILESTONES,[0,11,22,34]);assert.equal(GRAPHICS.length,4);
- assert.deepEqual(Array.from({length:35},(_,i)=>stageForCorrect(i)),Array.from({length:35},(_,i)=>i===34?3:i>=22?2:i>=11?1:0));
- assert.throws(()=>stageForCorrect(-1));assert.throws(()=>stageForCorrect(35));
-});
-test('existing V2 vocabulary engine advances all 34 prompts, ends and rejects wrong word',async()=>{
- const p=pack();assert.deepEqual(validate(p),[]);
- let wordIndex=0;let wrong=true;
- const recognize=async()=>({status:'final',text:wrong?'banana':WORDS[wordIndex++]});
- const runner=createRunner(p,{recognize,cancelSpeech(){}});
- let e=await runner.advance();assert.equal(e.type,'battle');
- e=await runner.talk();assert.equal(e.type,'rejected');assert.equal(runner.state().battle.index,0);wrong=false;
- for(let i=0;i<WORDS.length;i++){
-  e=await runner.talk();assert.equal(e.type,i===WORDS.length-1?'complete':'accepted');assert.equal(e.view.index,i+1);
- }
- assert.equal(runner.state().status,'READY');
- e=await runner.advance();assert.equal(e.type,'line');
- e=await runner.advance();assert.equal(e.type,'end');
+test('34 accepted words are available in each of three slots', () => {
+ assert.equal(WORDS.length, 34);
+ assert.equal(new Set(WORDS).size, 34);
+ assert.equal(GRAPHICS.length, 4);
+ assert.deepEqual([0, 1, 2, 3].map(stageForCorrect), [0, 1, 2, 3]);
+ assert.throws(() => stageForCorrect(4));
+ const model = pack();
+ assert.deepEqual(validate(model), []);
+ const slots = model.battles.mistfang.words;
+ assert.equal(slots.length, 3);
+ for (const slot of slots) assert.deepEqual(slot.answers, WORDS);
+ assert.equal(pack(2).battles.mistfang.words.length, 1);
+ assert.ok(isProgress(['chilly', 'sunny', 'foggy']));
+ assert.ok(!isProgress(['rain', 'rain']));
+ assert.ok(!isProgress(['banana']));
 });
 
 test('all four checked-in PNG assets are exactly 1560 by 720',()=>{

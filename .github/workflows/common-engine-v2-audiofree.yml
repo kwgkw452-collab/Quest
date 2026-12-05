@@ -70,6 +70,10 @@ jobs:
         env:
           MISTFANG_SCREENSHOTS: ${{ runner.temp }}/s008-evidence
         run: python prototype/common-engine-v2-audiofree/mistfang/browser-smoke.py
+      - name: Play S007 through the Mistfang game and arrive at S008
+        env:
+          MISTFANG_SCREENSHOTS: ${{ runner.temp }}/s008-evidence
+        run: python prototype/common-engine-v2-audiofree/mistfang/journey-browser.py
       - name: Upload S008 and Mistfang Chromium screenshots
         if: always()
         uses: actions/upload-artifact@v4

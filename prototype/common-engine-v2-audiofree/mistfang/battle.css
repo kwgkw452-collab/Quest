@@ -1,0 +1,10 @@
+#graphic { display: block; width: 100%; height: 100%; object-fit: contain; }
+#actions [hidden] { display: none; }
+#graphic.clearing { animation: mist-clears 650ms ease-out; }
+@keyframes mist-clears {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #graphic.clearing { animation: none; }
+}
