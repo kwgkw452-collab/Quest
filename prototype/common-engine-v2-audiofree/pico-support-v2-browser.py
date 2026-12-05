@@ -66,14 +66,9 @@ window.SpeechRecognition=class { start(){window.rec=this;window.__recognizers.pu
         assert v['rows'][0]['bottom']<=v['rows'][1]['top']+1 and v['rows'][1]['bottom']<=v['rows'][2]['top']+1,(step['id'],width,'row overlap',v)
        return v
       initial=check(108)
-      button('話す').click();assert page.locator('#actions button').all_text_contents()==['聞き取りをやめる','ピコサポート','冒険に戻る']
-      # The old callback is retained on purpose to simulate a browser invoking it after abort.
-      page.evaluate('()=>{window.__lateResult=window.rec.onresult;window.__lateEnd=window.rec.onend;}')
-      button('聞き取りをやめる').click();check(108)
-      page.evaluate("()=>{window.__lateResult({results:[[{transcript:'stale old phrase'}]]});window.__lateEnd()}")
-      check(108);assert button('話す').is_visible()
-      button('話す').click()
-      page.evaluate("()=>{const r=window.rec;r.onresult({results:[[{transcript:'xyzzy'}]]});r.onend()}")
+      button('話す').click();assert page.locator('#actions button').all_text_contents()==['話す','ピコサポート']
+      assert button('話す').is_disabled()
+      page.evaluate("()=>window.rec.onresult({results:[[{transcript:'xyzzy'}]]})")
       page.wait_for_function("document.querySelector('#support').textContent.includes('xyzzy と聞こえたよ')")
       feedback=check(140)
       stages=[]
@@ -83,9 +78,9 @@ window.SpeechRecognition=class { start(){window.rec=this;window.__recognizers.pu
       # Retry while support is open, then Pico while recognition hangs; support stays at3.
       button('話す').click();button('ピコサポート').click();check(140,'ピコ：'+q['hints'][2])
       button('話す').click()
-      page.evaluate("(answer)=>{const r=window.rec;r.onresult({results:[[{transcript:answer}]]});r.onend()}",q['modelEn'])
+      page.evaluate("(answer)=>{const r=window.rec;r.onresult({results:[[{transcript:answer}]]});r.onend?.()}",q['modelEn'])
       page.wait_for_function("document.querySelector('#log').textContent.includes('\"type\":\"accepted\"')")
-      page.wait_for_function("()=>!document.querySelector('#actions').textContent.includes('聞き取りをやめる')")
+      page.wait_for_function("""()=>{const events=document.querySelector('#log').textContent.trim().split('\\n');return events.length>1&&!events.at(-1).includes('"type":"accepted"');}""")
       events=[json.loads(x) for x in page.locator('#log').text_content().splitlines() if x.strip()]
       accepted=next(i for i,e in enumerate(events) if e.get('type')=='accepted')
       assert len(events)>accepted+1,(step['id'],'did not auto advance')
@@ -105,4 +100,4 @@ finally:
  server.shutdown();server.server_close()
  (OUT/'matrix.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
 assert len(rows)==128,len(rows)
-print('PICO_MATRIX_PASS: 32 questions x 4 widths; wrong->Support 1/2/3/3, stop, retry, stale callbacks, exact authored text, no overflow, next-step/reset')
+print('PICO_MATRIX_PASS: 32 questions x 4 widths; wrong->Support 1/2/3/3, retry, result without end, exact authored text, no overflow, next-step/reset')

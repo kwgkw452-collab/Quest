@@ -1,10 +1,10 @@
 (function(){'use strict';
 const api=window.QuestV2;
-const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
+const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),questionReturn:document.getElementById('question-return'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
 let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0;
 const showStatus=s=>{view.status.textContent=s;};
 const setText=(main,secondary='')=>{view.text.textContent=main;view.support.textContent=secondary;};
-const clearButtons=()=>view.actions.replaceChildren();
+const clearButtons=()=>{view.actions.replaceChildren();view.questionReturn.hidden=true;};
 const addButton=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',action);view.actions.append(b);return b;};
 const report=e=>{view.log.textContent+=JSON.stringify(e)+'\n';view.log.scrollTop=view.log.scrollHeight;};
 const error=e=>{report({error:String(e)});setText('エラー：'+String(e?.message||e));clearButtons();addButton('保存地点から再試行',()=>void reset(true));};
@@ -25,21 +25,19 @@ function lastBackdropBeforeCursor(pack,snapshot){
  }
  return backdrop;
 }
-const questionActions={
- talk:['話す',()=>void speech()],
- stop:['聞き取りをやめる',()=>{interruptSpeech();paintQuestion(runner.state().question);}],
- support:['ピコサポート',()=>{interruptSpeech();paint(runner.support());}],
- return:['冒険に戻る',()=>{interruptSpeech();paint(runner.returnToAdventure());}],
-};
+function returnFromQuestion(){
+ interruptSpeech();
+ paint(runner.returnToAdventure());
+}
 function paintQuestion(v){
  view.dialogue.className=v.layoutMode;
  setText(v.goalJa,v.displayText);
  view.support.scrollTop=0;
  clearButtons();
- for(const action of v.actions){
-  const [label,handle]=questionActions[action];
-  addButton(label,()=>{try{handle();}catch(e){error(e);}});
- }
+ const talk=addButton('話す',()=>void speech());
+ talk.disabled=v.state==='LISTENING';
+ addButton('ピコサポート',()=>{interruptSpeech();paint(runner.support());});
+ view.questionReturn.hidden=false;
 }
 function paintDialogueLine(event){
  const english=(event.speaker?event.speaker+'：':'')+event.text;
@@ -156,7 +154,7 @@ async function reset(resume){
     savedSnapshot=api.legacySnapshot(storage,data,mapping);
    }
   }
-  runner=api.createRunner(data,{recognize:recognizer.recognize,cancelSpeech:recognizer.cancel,storage:store,onEvent:(event)=>{if(epoch!==sessionEpoch)return;if(event.type==='scene'&&event.asset){lastSceneAsset=event.asset;setBackdrop(event.asset);}},initialSnapshot:savedSnapshot});
+  runner=api.createRunner(data,{recognize:options=>recognizer.recognize({...options,settleOnTerminalEvent:runner.state().status==='QUESTION'}),cancelSpeech:recognizer.cancel,storage:store,onEvent:(event)=>{if(epoch!==sessionEpoch)return;if(event.type==='scene'&&event.asset){lastSceneAsset=event.asset;setBackdrop(event.asset);}},initialSnapshot:savedSnapshot});
   if(!resume)store.clear();
   view.log.textContent='';view.backdrop.style.backgroundImage='';lastSceneAsset=null;documentCursor=0;documentLanguage='en';
   const restored=lastBackdropBeforeCursor(data,savedSnapshot);
@@ -174,6 +172,7 @@ async function start(){
   const requested=new URLSearchParams(location.search).get('story');
   if(catalog.some(x=>x.id===requested))view.select.value=requested;
   view.select.addEventListener('change',()=>void reset(true));
+  view.questionReturn.onclick=returnFromQuestion;
   document.getElementById('restart').onclick=()=>void reset(false);
   document.getElementById('resume').onclick=()=>void reset(true);
   await reset(true);

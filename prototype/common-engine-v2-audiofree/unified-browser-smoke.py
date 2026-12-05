@@ -55,7 +55,7 @@ try:
      assert '次へ' in controls,(story,width,controls)
      page.get_by_role('button',name='次へ').click()
     else:raise AssertionError(story+' challenge not reached')
-    assert page.locator('#actions button').all_text_contents()==['話す','ピコサポート','冒険に戻る']
+    assert page.locator('#actions button').all_text_contents()==['話す','ピコサポート']
     check(108)
     page.get_by_role('button',name='ピコサポート').click()
     assert 'How would you say this in English?' not in page.locator('#support').inner_text()

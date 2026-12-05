@@ -1,6 +1,6 @@
 """Regression: Pico Support remains usable while mobile SpeechRecognition never ends.
 Mocks a recognizer whose start() never fires result/end and abort() does nothing,
-checks no lost questions, 0/1/2/3 Support levels and adventure return on S005-S007.
+checks speech event transitions, Support levels and adventure return on S005-S008.
 This does not claim actual iPhone hardware testing.
 """
 import functools
@@ -9,7 +9,7 @@ import json
 import threading
 from pathlib import Path
 from shutil import which
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -23,7 +23,7 @@ try:
    chrome=next((which(x) for x in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if which(x)),None)
    if not chrome:raise RuntimeError('Chromium unavailable')
    browser=pw.chromium.launch(headless=True,executable_path=chrome,args=['--no-sandbox'])
-  for story in ('S005','S006','S007'):
+  for story in ('S005','S006','S007','S008'):
    data=json.loads((HERE/'stories'/story/'story.json').read_text(encoding='utf8'))
    first=next(s['id'] for scene in data['sceneOrder'] for s in data['scenes'][scene]['steps'] if s['type']=='challenge')
    hint=data['challenges'][first]['hints']
@@ -32,10 +32,11 @@ try:
    page.add_init_script(script="""
 window.__micStarted=0;window.__micAborted=0;
 window.SpeechRecognition=class {
- start(){ window.__micStarted++; } // deliberately NO onresult/onend
+ start(){ window.__micStarted++; window.rec=this; } // events are dispatched explicitly
  abort(){ window.__micAborted++; } // deliberately NO onend
 };
 """)
+   page.clock.install()
    page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/unified.html?story={story}')
    button=lambda name:page.get_by_role('button',name=name,exact=True)
    button('次へ').wait_for(timeout=15000)
@@ -43,32 +44,65 @@ window.SpeechRecognition=class {
     if button('話す').count(): break
     button('次へ').click()
    else:raise AssertionError(story+' did not reach question')
-   assert page.locator('#text').inner_text()==goal
+   def controls(listening=False, three_rows=False):
+    expect(page.locator('#actions button')).to_have_text(['話す','ピコサポート'])
+    expect(page.locator('#text')).to_have_text(goal)
+    expect(page.locator('#dialogue')).to_have_class('threeRow' if three_rows else 'twoRow')
+    assert button('話す').is_disabled()==listening
+    assert button('ピコサポート').is_enabled()
+    assert button('冒険に戻る').is_visible()
+    assert page.locator('#actions').get_by_role('button',name='冒険に戻る').count()==0
+    assert button('聞き取りをやめる').count()==0
+
+   controls()
    button('話す').click()
-   page.wait_for_function('()=>window.__micStarted===1')
-   assert page.locator('#actions button').all_text_contents()==['聞き取りをやめる','ピコサポート','冒険に戻る']
-   assert page.locator('#text').inner_text()==goal
-   button('ピコサポート').click()
-   assert page.locator('#actions button').all_text_contents()==['話す','ピコサポート','冒険に戻る']
-   assert page.locator('#text').inner_text()==goal
-   assert hint[0] in page.locator('#support').inner_text()
-   assert page.locator('#dialogue').evaluate("el=>el.classList.contains('threeRow')"),story+' Support 1 must use 3-row mode'
+   controls(listening=True)
+   expect(page.locator('#support')).to_have_text('聞き取り中…')
+   button('話す').evaluate('b => b.click()')
+   assert page.evaluate('window.__micStarted')==1
+   page.evaluate("rec.onresult({results:[Object.assign([{transcript:'xyzzy'}], {isFinal:false})]})")
+   controls(listening=True)
+   page.evaluate("rec.onresult({results:[[{transcript:'xyzzy'}]]})")
+   expect(page.locator('#support')).to_contain_text('xyzzy と聞こえたよ')
+   controls(three_rows=True)
    assert page.evaluate('window.__micAborted')==1
-   assert not any('成功しました' in t for t in page.locator('#actions button').all_text_contents())
+
+   for event, feedback in (
+    ('rec.onend()', 'うまく聞き取れなかったピコ'),
+    ("rec.onerror({error:'no-speech'})", 'うまく聞き取れなかったピコ'),
+    ("rec.onerror({error:'not-allowed'})", 'マイクの許可'),
+    ("rec.onerror({error:'network'})", 'うまく聞き取れなかったピコ'),
+    (None, '聞き取り時間を超えたピコ'),
+   ):
+    button('話す').click()
+    if event:
+     page.evaluate(event)
+    else:
+     page.clock.run_for(12001)
+    expect(page.locator('#support')).to_contain_text(feedback)
+    controls(three_rows=True)
+
+   button('話す').click()
+   page.evaluate('window.oldResult = rec.onresult; window.oldEnd = rec.onend')
+   button('ピコサポート').click()
+   page.evaluate("oldResult({results:[[{transcript:'stale'}]]}); oldEnd()")
+   controls(three_rows=True)
+   expect(page.locator('#support')).to_have_text('ピコ：'+hint[0])
    for target in (2,3,3):
     button('ピコサポート').click()
-    assert hint[target-1] in page.locator('#support').inner_text()
-    assert page.locator('#dialogue').evaluate("el=>el.classList.contains('threeRow')"),story+' Support '+str(target)+' must stay 3-row'
+    expect(page.locator('#support')).to_have_text('ピコ：'+hint[target-1])
+    controls(three_rows=True)
    button('話す').click()
-   page.wait_for_function('()=>window.__micStarted===2')
-   assert button('冒険に戻る').is_visible()
+   controls(listening=True, three_rows=True)
+   aborted_before_return=page.evaluate('window.__micAborted')
    button('冒険に戻る').click()
-   assert page.locator('#text').inner_text()=='冒険に戻りました。'
-   assert page.evaluate('window.__micAborted')==2
-   assert button('冒険を再開').is_visible()
-   assert not page.locator('#log').text_content().count('NOT_READY')
+   expect(page.locator('#text')).to_have_text('冒険に戻りました。')
+   expect(button('冒険を再開')).to_be_visible()
+   assert button('冒険に戻る').count()==0
+   assert page.evaluate('window.__micAborted')==aborted_before_return+1
+   assert 'NOT_READY' not in page.locator('#log').text_content()
    page.close()
-   print(story+' HUNG_MIC_PICO_SUPPORT_AND_RETURN_PASS',flush=True)
+   print(story+' PICO_SPEECH_STATES_PASS',flush=True)
   browser.close()
 finally:
  server.shutdown()

@@ -24,7 +24,7 @@ try:
   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/unified.html')
   b=lambda name:page.get_by_role('button',name=name,exact=True)
   def say(text):
-   page.evaluate("(text)=>{const r=window.rec;r.onresult({results:[[{transcript:text}]]});r.onend()}",text)
+   page.evaluate("(text)=>{const r=window.rec;r.onresult({results:[[{transcript:text}]]});r.onend?.()}",text)
   b('次へ').click();b('話す').click();say('hello');b('英単語を話す').wait_for()
   page.evaluate("()=>{const b=[...document.querySelectorAll('#actions button')].find(x=>x.textContent==='英単語を話す');b.click();b.click();}")
   assert page.evaluate('window.__starts')==2,'duplicate Battle recognition started'
