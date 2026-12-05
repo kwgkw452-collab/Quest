@@ -1,4 +1,4 @@
-"""Mistfang 34-word, four-stage isolated Chromium smoke test with mock SpeechRecognition."""
+"""Mistfang three-answer, four-stage isolated Chromium smoke test with mock SpeechRecognition."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -10,8 +10,8 @@ import os
 SCREENSHOTS = os.environ.get('MISTFANG_SCREENSHOTS')
 
 ROOT = Path(__file__).resolve().parents[3]
-WORDS = ['sun','sunny','rain','rainy','cloud','cloudy','snow','snowy','wind','windy','fog','foggy','mist','misty','storm','stormy','thunder','lightning','rainbow','shower','ice','frost','hot','cold','warm','cool','fine','clear','wet','dry','humid','weather','frosty','chilly']
-STAGES = [3 if n == 34 else 2 if n >= 22 else 1 if n >= 11 else 0 for n in range(35)]
+WORDS = ['snow', 'rain', 'wind']
+STAGES = [0, 1, 2, 3]
 
 @contextmanager
 def server():
@@ -40,7 +40,7 @@ with server() as port,sync_playwright() as p:
     };""")
     page=ctx.new_page();errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
     battle_url = f'http://127.0.0.1:{port}/prototype/common-engine-v2-audiofree/mistfang/index.html'
-    save_key = 'quest.v2.mistfang.progress.v2'
+    save_key = 'quest.v2.mistfang.progress.v3'
     other_saves = {
         'quest.v2.test.S007': 'S007 save sentinel',
         'eigo-de-quest:save:v2': '{"progress":{"currentStoryId":"S007"}}',
@@ -89,7 +89,7 @@ with server() as port,sync_playwright() as p:
         saved = json.loads(raw_save())
         assert saved.pop('generation')
         assert saved == {
-            'version': 2, 'correctWords': WORDS[:count],
+            'version': 3, 'correctWords': WORDS[:count],
             'stage': STAGES[count], 'purified': count == len(WORDS),
         }
 
@@ -112,29 +112,30 @@ with server() as port,sync_playwright() as p:
     verify_progress(0, stale)
     capture('stage-1')
     try_word('banana', 'rejected', 0)
+    try_word('', 'no-speech', 0)
     assert raw_save() == initial_save
     for count, word in enumerate(WORDS, 1):
         try_word(word, 'complete' if count == len(WORDS) else 'accepted', count)
         assert_saved(count)
-        if count in (11, 22, 34):
+        if count in (1, 2, 3):
             reload_and_revisit(count)
             capture(f'stage-{STAGES[count]+1}')
-            print(f'MISTFANG SAVE: {count}/34 words reloaded and revisited', flush=True)
-        if count == 11:
+            print(f'MISTFANG SAVE: {count}/3 words reloaded and revisited', flush=True)
+        if count == 1:
             stored = raw_save()
-            try_word(word, 'rejected', count)
+            try_word(word.upper() + '!', 'duplicate', count)
             assert raw_save() == stored
     complete_save = raw_save()
     stale.evaluate("window.qaAnswer = 'sun'")
     stale.locator('#speak').click()
-    verify_progress(34, stale)
+    verify_progress(3, stale)
     assert raw_save() == complete_save
-    reload_and_revisit(34)
+    reload_and_revisit(3)
     capture('mistfang-multitab-completion-preserved')
-    print('MISTFANG MULTITAB: stale 0-word tab cannot replace 34-word completion')
+    print('MISTFANG MULTITAB: stale 0-word tab cannot replace three-word completion')
     assert '霧が晴れました' in page.locator('#message').inner_text()
     page.set_viewport_size({'width':390,'height':844})
-    verify_progress(34)
+    verify_progress(3)
     capture('stage-4-mobile')
     page.locator('#continue-s008').click()
     page.wait_for_url('**/unified.html?story=S008')
@@ -144,7 +145,7 @@ with server() as port,sync_playwright() as p:
     page.wait_for_function('key => !!localStorage.getItem(key)', arg=s008_key)
     other_saves[s008_key] = page.evaluate('key => localStorage.getItem(key)', s008_key)
     page.goto(battle_url)
-    verify_progress(34)
+    verify_progress(3)
     page.locator('#restart').click()
     verify_progress(0)
     assert_saved(0)
@@ -153,8 +154,8 @@ with server() as port,sync_playwright() as p:
 
     for damaged in (
         '{',
-        json.dumps({'version': 2, 'generation': 'fixture', 'correctWords': ['sun'] * 34, 'stage': 3, 'purified': True}),
-        json.dumps({'version': 2, 'generation': 'fixture', 'correctWords': WORDS[:11], 'stage': 3, 'purified': True}),
+        json.dumps({'version': 3, 'generation': 'fixture', 'correctWords': ['sun'] * 3, 'stage': 3, 'purified': True}),
+        json.dumps({'version': 3, 'generation': 'fixture', 'correctWords': WORDS[:1], 'stage': 3, 'purified': True}),
     ):
         page.evaluate("([key,value]) => localStorage.setItem(key,value)", [save_key, damaged])
         page.reload()
@@ -165,7 +166,7 @@ with server() as port,sync_playwright() as p:
     stale.reload()
     verify_progress(1, stale)
     for tab in (page, stale):
-        tab.evaluate("window.qaAnswer = 'sunny'; window.qaHoldAnswer = true")
+        tab.evaluate("window.qaAnswer = 'rain'; window.qaHoldAnswer = true")
         tab.locator('#speak').click()
         tab.wait_for_function('() => typeof window.qaDeliver === "function"')
 
@@ -191,7 +192,7 @@ with server() as port,sync_playwright() as p:
     print('MISTFANG MULTITAB: two queued correct answers advance once in the same generation')
 
     # Queue reset before a delayed speech result; both operations must wait for the lock.
-    stale.evaluate("window.qaAnswer = 'rain'; window.qaHoldAnswer = true; window.qaDeliver = null")
+    stale.evaluate("window.qaAnswer = 'wind'; window.qaHoldAnswer = true; window.qaDeliver = null")
     stale.locator('#speak').click()
     stale.wait_for_function('() => typeof window.qaDeliver === "function"')
     generation_before_reset = json.loads(raw_save())['generation']
@@ -232,10 +233,10 @@ with server() as port,sync_playwright() as p:
     print('MISTFANG MULTITAB: pending first answer cannot cross a zero-to-zero reset')
     for key, value in other_saves.items():
         assert page.evaluate("key => localStorage.getItem(key)", key) == value, key
-    # A legacy client can still write v1, but cannot modify the migrated v2 generation.
-    legacy_key = 'quest.v2.mistfang.progress.v1'
+    # Completed old 34-word saves cannot grant progress in the new game.
+    legacy_key = 'quest.v2.mistfang.progress.v2'
     legacy_save = json.dumps({
-        'version': 1, 'correctWords': WORDS[:11], 'stage': 1, 'purified': False,
+        'version': 2, 'generation': 'old', 'correctWords': ['sun', 'sunny', 'rain'], 'stage': 1, 'purified': False,
     })
     migration_context = browser.new_context()
     migration_context.add_init_script('window.SpeechRecognition = class {};')
@@ -247,7 +248,8 @@ with server() as port,sync_playwright() as p:
         localStorage.setItem(oldKey, value);
     }""", [save_key, legacy_key, legacy_save])
     migrated.reload()
-    verify_progress(11, migrated)
+    verify_progress(0, migrated)
+    assert '旧34語方式' in migrated.locator('#message').inner_text()
     assert migrated.evaluate('key => localStorage.getItem(key)', legacy_key) == legacy_save
     migrated.locator('#restart').click()
     verify_progress(0, migrated)
@@ -263,7 +265,7 @@ with server() as port,sync_playwright() as p:
     migrated.locator('#restart').click()
     verify_progress(0, migrated)
     assert migrated.evaluate('key => localStorage.getItem(key)', save_key) == reset_save
-    print('MISTFANG SAVE: v1 migration, legacy writer isolation and no-Web-Locks storage isolation')
+    print('MISTFANG SAVE: old mode reset, legacy writer isolation and no-Web-Locks storage isolation')
     assert not errors, errors
-    print('MISTFANG BROWSER PASS: 0/11/22/34, wrong/duplicate speech, corrupt saves, S008 link, explicit restart, unrelated saves unchanged')
+    print('MISTFANG BROWSER PASS: 0/1/2/3, wrong/duplicate speech, corrupt saves, S008 link, explicit restart, unrelated saves unchanged')
     browser.close()

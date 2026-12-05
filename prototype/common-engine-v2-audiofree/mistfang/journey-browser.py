@@ -4,7 +4,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
-import re
 from shutil import which
 from threading import Thread
 
@@ -15,7 +14,7 @@ ROOT = HERE.parents[2]
 ENGINE = HERE.parent
 PLAYER = ENGINE.relative_to(ROOT).as_posix() + '/journey.html'
 STORY = json.loads((ENGINE / 'stories/S007/story.json').read_text())
-WORDS = re.findall(r"'([a-z]+)'", re.search(r'const words = \[(.*?)\]', (HERE / 'stage-browser.js').read_text()).group(1))
+WORDS = ['chilly', 'sunny', 'foggy']
 OUT = os.environ.get('MISTFANG_SCREENSHOTS')
 
 
@@ -65,7 +64,7 @@ def verify(page, base):
     for _ in range(3):
         button('次へ').click()
     button('挑戦する').click()
-    expect(page.locator('#text')).to_contain_text('1 / 34')
+    expect(page.locator('#text')).to_have_text('天候に関する英単語を3つ言おう　0 / 3')
 
     def submit(word):
         page.evaluate('word => window.qaAnswer = word', word)
@@ -73,20 +72,20 @@ def verify(page, base):
 
     submit('banana')
     expect(page.locator('#support')).to_contain_text('もう一度言ってみよう')
-    expect(page.locator('#text')).to_contain_text('1 / 34')
-    assert len(WORDS) == 34
+    expect(page.locator('#text')).to_contain_text('0 / 3')
+    assert len(WORDS) == 3
     for index, word in enumerate(WORDS, 1):
         submit(word)
-        if index < 34:
-            expect(page.locator('#text')).to_contain_text(f'{index + 1} / 34')
-        stage = 3 if index == 34 else 2 if index >= 22 else 1 if index >= 11 else 0
+        if index < 3:
+            expect(page.locator('#text')).to_contain_text(f'{index} / 3')
+        stage = index
         expect(page.locator('#graphic')).to_have_attribute('data-stage', str(stage))
-        if index in (11, 22, 34):
+        if index in (1, 2, 3):
             page.wait_for_function("() => document.querySelector('#graphic').naturalWidth === 1560")
             capture('stage-' + str(stage + 1))
-        if index in (11, 22):
+        if index in (1, 2):
             page.reload()
-            expect(page.locator('#text')).to_contain_text(f'{index + 1} / 34')
+            expect(page.locator('#text')).to_contain_text(f'{index} / 3')
     expect(page.locator('#text')).to_contain_text('The mist is gone!')
     expect(button('ロングリバー村へ進む')).to_be_hidden()
     button('次へ').click()
@@ -103,7 +102,7 @@ def verify(page, base):
     expect(page.locator('#text')).to_contain_text('Long River Village')
     capture('s008-arrival')
     assert not errors, errors
-    print('MISTFANG JOURNEY PASS: S007 full route → introduction → 34 words and saves → four stages → ending → S008')
+    print('MISTFANG JOURNEY PASS: S007 full route → introduction → three distinct weather words and saves → four stages → ending → S008')
 
 
 if __name__ == '__main__':
