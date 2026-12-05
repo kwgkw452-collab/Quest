@@ -1,0 +1,2581 @@
+{
+  "certifiedCommit": "c8ec26ecdc9a91961b2d9c7077a44928ad701299",
+  "catalog": "prototype/common-engine-v2-audiofree/stories/catalog.json",
+  "files": [
+    {
+      "path": ".github/workflows/common-engine-v2-audiofree.yml",
+      "mode": "100644",
+      "gitBlob": "ab97bbe6e848b48ba91d09569f9afb1967fd15ff"
+    },
+    {
+      "path": ".github/workflows/common-engine-v2-isolated.yml",
+      "mode": "100644",
+      "gitBlob": "7f2125c1c8111d1bcdadf5645d2673303281a6b5"
+    },
+    {
+      "path": "data/audio-mix-profile.js",
+      "mode": "100644",
+      "gitBlob": "4ed8f6f6689d126d7197800491e0617bb97659ea"
+    },
+    {
+      "path": "data/audio.js",
+      "mode": "100644",
+      "gitBlob": "238d950483ca8d3f20cdd103d6530cb7b8860b17"
+    },
+    {
+      "path": "data/backgrounds.js",
+      "mode": "100644",
+      "gitBlob": "a9c0a6c72cac241aa613dabdc40d99a59eb743ef"
+    },
+    {
+      "path": "data/bird-vocabulary-candidates.json",
+      "mode": "100644",
+      "gitBlob": "3c62be44651189b69f6d369c7c2ee7cbff51f1e1"
+    },
+    {
+      "path": "data/camps.js",
+      "mode": "100644",
+      "gitBlob": "2fb125681b9ad7a9c00d4806d8fc19309ac58e6b"
+    },
+    {
+      "path": "data/characters.js",
+      "mode": "100644",
+      "gitBlob": "3189602b435ab11dbc80c47ef05f55896b2c0e93"
+    },
+    {
+      "path": "data/communication-action-catalog.js",
+      "mode": "100644",
+      "gitBlob": "aeb9af0b5cebf9dd2f05de504069cbaeb8808c7b"
+    },
+    {
+      "path": "data/communication-concept-catalog.js",
+      "mode": "100644",
+      "gitBlob": "6b771b303dc98e97a9442eeafbc31ccd379f04ce"
+    },
+    {
+      "path": "data/communication-recognition-dictionaries.js",
+      "mode": "100644",
+      "gitBlob": "3400aae8a5f069aa3e41d9cd47d1a378ecb9e00e"
+    },
+    {
+      "path": "data/communication-task-specs.js",
+      "mode": "100644",
+      "gitBlob": "45bfe9516dab835589e0f6a106a9ad80ab0d945c"
+    },
+    {
+      "path": "data/communicative-judge-rules.js",
+      "mode": "100644",
+      "gitBlob": "eaf606c0c265be3ee02f83c17dd99a8bbec9ac79"
+    },
+    {
+      "path": "data/effects.js",
+      "mode": "100644",
+      "gitBlob": "d2671061e21d7655afab8d4b1cfb8d79a06539f1"
+    },
+    {
+      "path": "data/items.js",
+      "mode": "100644",
+      "gitBlob": "0e9a06567ec450cb6b104a630f2950217ca2a238"
+    },
+    {
+      "path": "data/local-judge-profiles.js",
+      "mode": "100644",
+      "gitBlob": "520317719db92492b67078f4e20ee02be59218bb"
+    },
+    {
+      "path": "data/lottery-pools.js",
+      "mode": "100644",
+      "gitBlob": "b3f77397c3ef09d3bd48bbdf3108dcbec605c710"
+    },
+    {
+      "path": "data/m004.js",
+      "mode": "100644",
+      "gitBlob": "550bd0dea1613aba4789378dd12e1ba218ed0bec"
+    },
+    {
+      "path": "data/m005.js",
+      "mode": "100644",
+      "gitBlob": "5b4e58e96ed91313f4c085796a17440f37cc07e4"
+    },
+    {
+      "path": "data/monster-library.json",
+      "mode": "100644",
+      "gitBlob": "fcd8e5eebc32008bfafd171c2962f40637bfd0dd"
+    },
+    {
+      "path": "data/monsters.js",
+      "mode": "100644",
+      "gitBlob": "27ce478818754e40f30934ffe9e4c9183dc7d0fb"
+    },
+    {
+      "path": "data/mornings.js",
+      "mode": "100644",
+      "gitBlob": "075e75eb5f822018ac253e7a1f3b325cf893e0a1"
+    },
+    {
+      "path": "data/pico-breaks.js",
+      "mode": "100644",
+      "gitBlob": "d2a130f1765d6e5f1609e7088664ae39303dae96"
+    },
+    {
+      "path": "data/pico-support-profiles.js",
+      "mode": "100644",
+      "gitBlob": "1007ea12239589c60a3927efdb48a14fbcbe0674"
+    },
+    {
+      "path": "data/poses.js",
+      "mode": "100644",
+      "gitBlob": "6f00429e64166cba1a3bd122f422afac3f64f28c"
+    },
+    {
+      "path": "data/questions.js",
+      "mode": "100644",
+      "gitBlob": "3f98b8ebe7aa2ea6a3b9cec1369a211059f4427b"
+    },
+    {
+      "path": "data/s005-communication.js",
+      "mode": "100644",
+      "gitBlob": "f67e05170d36f0dc3259ca53063ab27196e886f5"
+    },
+    {
+      "path": "data/s006-communication.js",
+      "mode": "100644",
+      "gitBlob": "63b7142ed9ea22382546adfb6122d2ca434310de"
+    },
+    {
+      "path": "data/s006-ending.js",
+      "mode": "100644",
+      "gitBlob": "8f18f098cd756c5a7d2436a2fc8c78ebc200d588"
+    },
+    {
+      "path": "data/s007-communication.js",
+      "mode": "100644",
+      "gitBlob": "c9e3475f521f7e830ef66098ff711d8f496c687a"
+    },
+    {
+      "path": "data/videos.js",
+      "mode": "100644",
+      "gitBlob": "c2c0ae2db8791a51fe553393874c277c72869080"
+    },
+    {
+      "path": "data/voice-profiles.js",
+      "mode": "100644",
+      "gitBlob": "1b98fd71bed9709d6bd0a33499eeaa7b37684caa"
+    },
+    {
+      "path": "data/word-dictionaries.js",
+      "mode": "100644",
+      "gitBlob": "0d0babcb1caa2e66e87d432004167d2ba1f657a4"
+    },
+    {
+      "path": "dev.html",
+      "mode": "100644",
+      "gitBlob": "8a7ea809faa43db71118517dc414a5e79d49d65b"
+    },
+    {
+      "path": "docs/ASSET_DATABASE.md",
+      "mode": "100644",
+      "gitBlob": "b99d80ee5d4fb96729c13474ddf21c6ce0f0f768"
+    },
+    {
+      "path": "docs/ASSET_MANAGER.md",
+      "mode": "100644",
+      "gitBlob": "79c26807b30ddfe2ba6e3ec66f1e25861b2bce5f"
+    },
+    {
+      "path": "docs/BIRDIE_M005_STAGING.md",
+      "mode": "100644",
+      "gitBlob": "55e68083abe7a3e68abbb121c90fea0e210dce3a"
+    },
+    {
+      "path": "docs/CAMP_ENGINE.md",
+      "mode": "100644",
+      "gitBlob": "81f56e9c555eef4a2ffd45c80abd970abc881247"
+    },
+    {
+      "path": "docs/CHARACTER_PARTY_V1.md",
+      "mode": "100644",
+      "gitBlob": "4da25f531140410a075daefee74bf83f48a4d839"
+    },
+    {
+      "path": "docs/CODEX_PICO_BREAK_TASK.md",
+      "mode": "100644",
+      "gitBlob": "d6538bddd58318a8aefaa38f0118912cb3571aaa"
+    },
+    {
+      "path": "docs/COMMON_ENGINE_V2_UI_SPEC_V1_LOCK.md",
+      "mode": "100644",
+      "gitBlob": "3bac9022aa06fb06d3c2273cddd044e3c6abd6ac"
+    },
+    {
+      "path": "docs/COMMUNICATIVE_JUDGE_FOUNDATION_V1.md",
+      "mode": "100644",
+      "gitBlob": "c9c49fd95b3520caff74b13f3cfa7ea5a2d86c4c"
+    },
+    {
+      "path": "docs/COPILOT_CHECK.md",
+      "mode": "100644",
+      "gitBlob": "d5dde2fb42158cd9b571407ba389c9f3e27ce031"
+    },
+    {
+      "path": "docs/COPILOT_CHECK_ENGINE.md",
+      "mode": "100644",
+      "gitBlob": "b38987952fe7fb7eccc0cee51d1aeff57ef0da5a"
+    },
+    {
+      "path": "docs/ENGINE_2_0_DESIGN.md",
+      "mode": "100644",
+      "gitBlob": "3b97250b7239adf1fdf6d07b19e767cf54bd5754"
+    },
+    {
+      "path": "docs/ENGINE_SPEC.md",
+      "mode": "100644",
+      "gitBlob": "7b56eb7b109a07f0d31ccc5c0fd25599aa3f6cd0"
+    },
+    {
+      "path": "docs/EVENT_SYSTEM.md",
+      "mode": "100644",
+      "gitBlob": "d446cc7eaf07a486b9e700026369b367b987132c"
+    },
+    {
+      "path": "docs/FOLDER_STRUCTURE.md",
+      "mode": "100644",
+      "gitBlob": "8720f342d4b0467e1bb818062ec3bf8ee9a9883c"
+    },
+    {
+      "path": "docs/LOTTERY_RANDOM_PROMPT_SYSTEM_V1.md",
+      "mode": "100644",
+      "gitBlob": "65f0e7bd1e1dbbf3290907943adc34333e83aa48"
+    },
+    {
+      "path": "docs/MONSTER_BATTLE_ENGINE.md",
+      "mode": "100644",
+      "gitBlob": "8a9d1ade540892e7c75759db6ef8bf6e53ff0c96"
+    },
+    {
+      "path": "docs/MONSTER_BATTLE_REVIEW.md",
+      "mode": "100644",
+      "gitBlob": "7de4c507970da5d90680f7320aa1411739b54fcc"
+    },
+    {
+      "path": "docs/MONSTER_DATABASE.md",
+      "mode": "100644",
+      "gitBlob": "42a499a4927b455b04b805f44fb453d0eb723637"
+    },
+    {
+      "path": "docs/MONSTER_LIBRARY.md",
+      "mode": "100644",
+      "gitBlob": "cabe8d05ac77b0421127d4a657b9cc7f331af6bd"
+    },
+    {
+      "path": "docs/MORNING_ENGINE.md",
+      "mode": "100644",
+      "gitBlob": "9c3bfce1365cd13fb5b6cd0df1ebdaff14038371"
+    },
+    {
+      "path": "docs/PICO_BREAK_ENGINE.md",
+      "mode": "100644",
+      "gitBlob": "7e730340c796ec86b927dbc49281ca34f0774849"
+    },
+    {
+      "path": "docs/PICO_BREAK_REVIEW.md",
+      "mode": "100644",
+      "gitBlob": "1c140ae108c533e3fca1d5a54bed20419ab3ad8e"
+    },
+    {
+      "path": "docs/QUESTION_MANAGER.md",
+      "mode": "100644",
+      "gitBlob": "860bf63d4423ecb52a820de572edc6bdaee74d2e"
+    },
+    {
+      "path": "docs/QUESTION_MANAGER_REVIEW.md",
+      "mode": "100644",
+      "gitBlob": "cb1defa45a25fdf2b183627593b702b3fcd0131a"
+    },
+    {
+      "path": "docs/S001_ALIGNMENT_CHANGELOG.md",
+      "mode": "100644",
+      "gitBlob": "69cd6f652974c7db4c0dbc35998945e2517c50c6"
+    },
+    {
+      "path": "docs/S005_CLEAN_REBUILD_V1.md",
+      "mode": "100644",
+      "gitBlob": "70710bf30f16e9fe7a078351364da316670504eb"
+    },
+    {
+      "path": "docs/S005_GRAPHIC_PROMPTS.json",
+      "mode": "100644",
+      "gitBlob": "bc2f76654fb0a4115c2f703aed20a47b12ccf655"
+    },
+    {
+      "path": "docs/SAVE_SYSTEM.md",
+      "mode": "100644",
+      "gitBlob": "2cc28f17738a57a3263b3dd63bd50eb89fda16e0"
+    },
+    {
+      "path": "docs/SPEECH_ENGINE.md",
+      "mode": "100644",
+      "gitBlob": "bfc3920c00bfaa60e4c962b632fc562702dcb5b1"
+    },
+    {
+      "path": "docs/VOICE_PRODUCTION_DATABASE_V1_1.md",
+      "mode": "100644",
+      "gitBlob": "222d7a2857b37c48acde41174ef4832d336e620b"
+    },
+    {
+      "path": "docs/VOICE_PRODUCTION_MANIFEST_SCHEMA.md",
+      "mode": "100644",
+      "gitBlob": "85f18bc15e5ac783e1413761fbe67fa80ce2fea7"
+    },
+    {
+      "path": "docs/common-engine/phase-1-design.md",
+      "mode": "100644",
+      "gitBlob": "d66866b03f29218eb9c94a56dd2cb3bc77d9d6c2"
+    },
+    {
+      "path": "docs/common-engine/v2-completion-candidate.md",
+      "mode": "100644",
+      "gitBlob": "697830a12e1875ac3bc4b45e02855009b476174a"
+    },
+    {
+      "path": "docs/common-engine/v2-hold-verification.md",
+      "mode": "100644",
+      "gitBlob": "1dabce258fd4b3d4233e37e2de85f8047cf41d11"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/IMPLEMENTATION.md",
+      "mode": "100644",
+      "gitBlob": "e9b514737585711d44e2d2402aef19adac360206"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/VALIDATION.md",
+      "mode": "100644",
+      "gitBlob": "469998bd09e77fbbe2a92b8cc1666d7ffeb4879d"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/Q10-1280.png",
+      "mode": "100644",
+      "gitBlob": "eb53062d3db5f395c80d1cc3203119f2fa60d2d5"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/Q10-320.png",
+      "mode": "100644",
+      "gitBlob": "439eff1db00163e97c8651517fb346c068715546"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/Q10-390.png",
+      "mode": "100644",
+      "gitBlob": "cf9ba568b991445e38e35d1a95f19927849add56"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/Q10-844.png",
+      "mode": "100644",
+      "gitBlob": "4ad42fab70d2d4d54e4e4fa7be4d54c7fbc044f1"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/REPORT.md",
+      "mode": "100644",
+      "gitBlob": "5987fc64631e6ef97c513fa6d6233058ab814c7c"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/matrix.log",
+      "mode": "100644",
+      "gitBlob": "d88f420fcf8e4280895e22279a2cdd3eb42c5ea3"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/matrix/S005-Q10-stage3-1280.png",
+      "mode": "100644",
+      "gitBlob": "eb53062d3db5f395c80d1cc3203119f2fa60d2d5"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/matrix/S005-Q10-stage3-320.png",
+      "mode": "100644",
+      "gitBlob": "bbed976c4f8798f06c6a26dc2691cdb6c547b721"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/matrix/S005-Q10-stage3-390.png",
+      "mode": "100644",
+      "gitBlob": "73a70058f9c8b1e24d3f11800a922665744f744b"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/matrix/S005-Q10-stage3-844.png",
+      "mode": "100644",
+      "gitBlob": "4ad42fab70d2d4d54e4e4fa7be4d54c7fbc044f1"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/matrix/matrix.json",
+      "mode": "100644",
+      "gitBlob": "ea356e3049571f9469c7a9e384fe40d24b25c3d5"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/matrix/pico-support-390-trace.zip",
+      "mode": "100644",
+      "gitBlob": "424eccfa352c31b739c85c106fd23eba156e953b"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/css-final/measurements.json",
+      "mode": "100644",
+      "gitBlob": "a5b6d836c4bc580032f1b3991ea67791a7504dcb"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/S005-Q10-stage3-1280.png",
+      "mode": "100644",
+      "gitBlob": "59e6d845c3d78f0712fbe581882137debb49d467"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/S005-Q10-stage3-320.png",
+      "mode": "100644",
+      "gitBlob": "13b371ec7d5197e754ee5d3cbb12dcb67b540b88"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/S005-Q10-stage3-390.png",
+      "mode": "100644",
+      "gitBlob": "ce3c8bc40bb36fbf5ed38647c0d2114a0fce78b5"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/S005-Q10-stage3-844.png",
+      "mode": "100644",
+      "gitBlob": "ed587833c2fedeb4b712c7ca8de7cc068ccb3dd7"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/SHA256SUMS.json",
+      "mode": "100644",
+      "gitBlob": "e8105afdeca3b24224f622b3a278ecb536050517"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/baseline-intentional-fail.log",
+      "mode": "100644",
+      "gitBlob": "a865a88638e3b0f9b771f1c9b703224a372af5a9"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/browser-smoke.py.log",
+      "mode": "100644",
+      "gitBlob": "40e04b970a74e92c54612f168b1c2236fead7237"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/chromium-matrix.log",
+      "mode": "100644",
+      "gitBlob": "ce772a395866edc4592b528a233f29b2c821edaa"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/existing-browser-results.json",
+      "mode": "100644",
+      "gitBlob": "82f936bde2130d4b166d616e59f9f5041f9e65b0"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/legacy-browser-smoke.py.log",
+      "mode": "100644",
+      "gitBlob": "17fdeccb7bef22abd328db56c3fbbe3d90c09e76"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/legacy-graphic-retest.log",
+      "mode": "100644",
+      "gitBlob": "17fdeccb7bef22abd328db56c3fbbe3d90c09e76"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/legacy-initial-failure.log",
+      "mode": "100644",
+      "gitBlob": "81c6ae51aa997631281c46bc49a9ef8d30715a1b"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/legacy-save-browser.py.log",
+      "mode": "100644",
+      "gitBlob": "323fcd3aa9ec495b208e61b56a81653221959508"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/matrix-128.json",
+      "mode": "100644",
+      "gitBlob": "28af4967509f2167067a5823f0297cd7e1b00853"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/node-regression.log",
+      "mode": "100644",
+      "gitBlob": "08f6f227e3c1a65b4a649f759d11c4c24fdbb06a"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/pico-support-390-trace.zip",
+      "mode": "100644",
+      "gitBlob": "ccbd5d89df31463c194a30edd9cdfa9d57747d62"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/protected-contract-hashes.json",
+      "mode": "100644",
+      "gitBlob": "eaf29ef080efa1be44d4c8a4bec036204e89223f"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/qa-node-32.json",
+      "mode": "100644",
+      "gitBlob": "79bf53162d850c91950c9a8989c48299408f2778"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/qa-pico01-after.log",
+      "mode": "100644",
+      "gitBlob": "b519a0b8d7dd29fe44e3646acfd9ca92ba613d9f"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/qa-pico01-before.log",
+      "mode": "100644",
+      "gitBlob": "f3d8bb09270a84c5831f600824a1593e6bbcdf29"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/qa38-browser-smoke.py.log",
+      "mode": "100644",
+      "gitBlob": "6b434807111bfa949e94e0ffe4656c6c6a155932"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/s007-browser-smoke.py.log",
+      "mode": "100644",
+      "gitBlob": "77d6be89063fe156ed84c547fc3bfe683dd7af64"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unchanged-bridges.log",
+      "mode": "100644",
+      "gitBlob": "6a28061e01b7184cc1bd23b6f245061306ae892c"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unchanged-contract-phase1.log",
+      "mode": "100644",
+      "gitBlob": "4d03312203cc9d7fb878fe0320309bc2d0130e9a"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unchanged-contract-phase2.log",
+      "mode": "100644",
+      "gitBlob": "71d3df50f94e169b7c0436912d5c1aa3cbee312f"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unified-battle.log",
+      "mode": "100644",
+      "gitBlob": "ef58be51051774d8f3efc0977acfd510bb17fe62"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unified-fullflow.log",
+      "mode": "100644",
+      "gitBlob": "381f29ebb6958f77b4268babbb3bb0a62cd30b5d"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unified-hung-mic-browser-smoke.py.log",
+      "mode": "100644",
+      "gitBlob": "ed385d100a2b563ef5dd99bb9df325a22f93ec81"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unified-s007-browser-smoke.py.log",
+      "mode": "100644",
+      "gitBlob": "77d6be89063fe156ed84c547fc3bfe683dd7af64"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/evidence/unified-success-browser-smoke.py.log",
+      "mode": "100644",
+      "gitBlob": "d37a11bbbed422c01c5e552ad91fbf753ed171c2"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/long-hint-negative-control.json",
+      "mode": "100644",
+      "gitBlob": "8f53a1d80343a6f0f7fb9f2259de9a7b71b65d13"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/measure.py",
+      "mode": "100644",
+      "gitBlob": "db57e9662fd2b3a350ee60b8cad0390bfdce4f5a"
+    },
+    {
+      "path": "docs/implementation/pico-support-v2/metrics.json",
+      "mode": "100644",
+      "gitBlob": "1a6b56f8773cb928789a137426e8357589611842"
+    },
+    {
+      "path": "docs/qa/v2-monster-bridge/REPORT.md",
+      "mode": "100644",
+      "gitBlob": "7f28a63aa699f575d1ce6515ed07725b374800b9"
+    },
+    {
+      "path": "docs/qa/v2-monster-bridge/browser-result.json",
+      "mode": "100644",
+      "gitBlob": "b7861ab8142370f10f8f970cd4676c9ca31e5a1e"
+    },
+    {
+      "path": "docs/qa/v2-monster-bridge/browser.log",
+      "mode": "100644",
+      "gitBlob": "22de2bd584717d29274badae899b6a7f54786f04"
+    },
+    {
+      "path": "docs/qa/v2-monster-bridge/m002-complete.png",
+      "mode": "100644",
+      "gitBlob": "247859ddf7b15d54d7940e642fe4ccb0ea4b1eda"
+    },
+    {
+      "path": "docs/qa/v2-monster-bridge/node.log",
+      "mode": "100644",
+      "gitBlob": "42fd961dc806e3094cabab13b357eab981fbe5a1"
+    },
+    {
+      "path": "docs/qa/v2-monster-bridge/unchanged.json",
+      "mode": "100644",
+      "gitBlob": "6775b1c63ec355c525aaea54f00a9a39683d76cb"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/REPORT.md",
+      "mode": "100644",
+      "gitBlob": "c5c012dcc6ee44fd9abe3d08ba6919f0b2a44adf"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/coverage.json",
+      "mode": "100644",
+      "gitBlob": "55c6f2b1dac7ad0d7b5e0b03bffc1e71603b2cd4"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/cursor-test.log",
+      "mode": "100644",
+      "gitBlob": "5ac202128f8468fad06887efc7b161769a9e72e2"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-00.png",
+      "mode": "100644",
+      "gitBlob": "f62682e8779f77bd62189d9f1400bef3cd4d59ec"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-01.png",
+      "mode": "100644",
+      "gitBlob": "561e4e0b3944e6d5927cb7a5a17988c3d1db4180"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-02.png",
+      "mode": "100644",
+      "gitBlob": "0b201c717226ea0ee5c114019dbb189dd573beee"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-03.png",
+      "mode": "100644",
+      "gitBlob": "ac3784c44e8f6c60749b9ee9c1770729e74cda80"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-04.png",
+      "mode": "100644",
+      "gitBlob": "3965304305d2eece0ce5899947b02ca69f1e12c2"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-05.png",
+      "mode": "100644",
+      "gitBlob": "094e31ad3c41b7f95f9a8c4a489230a8b585346a"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-06.png",
+      "mode": "100644",
+      "gitBlob": "dcac9b72a260212584ea758626021c816dd5151c"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-07.png",
+      "mode": "100644",
+      "gitBlob": "2a4896209e110f4ddcd165c05cb52d66bd543884"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-08.png",
+      "mode": "100644",
+      "gitBlob": "2a4896209e110f4ddcd165c05cb52d66bd543884"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-09.png",
+      "mode": "100644",
+      "gitBlob": "0bbd671de9ef219e56862c677a669787ee5e8c91"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-10.png",
+      "mode": "100644",
+      "gitBlob": "704630f8e92cd672feb0f2b77eb3b7eb7a5d4fe2"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-11.png",
+      "mode": "100644",
+      "gitBlob": "a44389ea138e16c2eeb3ae3716b28a78414616a6"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-12.png",
+      "mode": "100644",
+      "gitBlob": "7ccf013958e0f1a6e78f12582db3758f7a911cf2"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-13.png",
+      "mode": "100644",
+      "gitBlob": "7413feceb41204b7f4c17a70957eefbd35382820"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-14.png",
+      "mode": "100644",
+      "gitBlob": "72225e75fcf8e5facc0deae2fa9b6c7261d79dfd"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-15.png",
+      "mode": "100644",
+      "gitBlob": "250b7bc92b49d997d7beda914d412cc2e2e48fb6"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-16.png",
+      "mode": "100644",
+      "gitBlob": "3386ce7b2918855dd5586b803562fb4eaf9ee1c9"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-17.png",
+      "mode": "100644",
+      "gitBlob": "0e4b6283241719fa2d2380fee6b807ec81620b25"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-18.png",
+      "mode": "100644",
+      "gitBlob": "ca9cf272e53132f78f8d114d69a3cd6f236a176d"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-19.png",
+      "mode": "100644",
+      "gitBlob": "3479863b67e959dbfdfee49ac747263fd5e432b4"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-20.png",
+      "mode": "100644",
+      "gitBlob": "25a6b564c39f7309f5d0758aaf8cf277abc617da"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-21.png",
+      "mode": "100644",
+      "gitBlob": "3ed785568e7b64af67983a7b1cfe739574001e2e"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-22.png",
+      "mode": "100644",
+      "gitBlob": "808d38306b0b061902ecefcd74d07139ab3546d4"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-23.png",
+      "mode": "100644",
+      "gitBlob": "8fef75efd17454c8e3968ffdaea295859c8538ac"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-24.png",
+      "mode": "100644",
+      "gitBlob": "390ebd0aff10021d05162812a4d8fa8fedc189ba"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-25.png",
+      "mode": "100644",
+      "gitBlob": "a063301d8121bfe93e26727e4d99bebd8a285ef7"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-26.png",
+      "mode": "100644",
+      "gitBlob": "2091c650e89d528cd70161f2db891e766ad174a5"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-27.png",
+      "mode": "100644",
+      "gitBlob": "f727836f3d8b59d8e96e78d4953f1483bdf1b63f"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-28.png",
+      "mode": "100644",
+      "gitBlob": "537ec2abb689a826c30b3b4d600b62b0aad3ae85"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-29.png",
+      "mode": "100644",
+      "gitBlob": "8feeb6b1b9269465c5b88c3076b20693caf41413"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-30.png",
+      "mode": "100644",
+      "gitBlob": "e787838185bcbbdf81a2121d83c67e11d8af395a"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-31.png",
+      "mode": "100644",
+      "gitBlob": "871b2d7e942b9042d969fab2cc428b0e43a81d73"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-32.png",
+      "mode": "100644",
+      "gitBlob": "e27a6ab20405dc7881fbcc366b2457b621994e66"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-33.png",
+      "mode": "100644",
+      "gitBlob": "333b7fe93193b0d8b5d33419bb21c3832b90ae09"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-34.png",
+      "mode": "100644",
+      "gitBlob": "6a09ad352eb288c096d06a8b5d1d2e839dfdafe4"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-35.png",
+      "mode": "100644",
+      "gitBlob": "24a12843adb37c0ca10544e738490a8c9a932660"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-36.png",
+      "mode": "100644",
+      "gitBlob": "fb6dc10d756004cb89f053266c5c60cad9a93973"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-37.png",
+      "mode": "100644",
+      "gitBlob": "59219b1cc58a35a8a108e41bbb12539c0915433b"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-38.png",
+      "mode": "100644",
+      "gitBlob": "795a164564bf0f039e8578b1837835aa6962073a"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-39.png",
+      "mode": "100644",
+      "gitBlob": "3a272e109a6848496cddca7e3341888083425a47"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-40.png",
+      "mode": "100644",
+      "gitBlob": "ede13f34afdc78164dfb6afdfc38d2d079e26a90"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-41.png",
+      "mode": "100644",
+      "gitBlob": "b421d1235d2577220ea96bb97023ef77b071e133"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-42.png",
+      "mode": "100644",
+      "gitBlob": "bbe4417ac363f063621607036dcf7a059668c796"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-43.png",
+      "mode": "100644",
+      "gitBlob": "7e6078f3e7b2ef6fb31f7e72c079f95b8f78e3eb"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-44.png",
+      "mode": "100644",
+      "gitBlob": "94fd05670428d7b13ba74aba56ec637816b0c49a"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-45.png",
+      "mode": "100644",
+      "gitBlob": "8d8cdf1d089fc01f518caa8b21ba1ec45baa1b2a"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-46.png",
+      "mode": "100644",
+      "gitBlob": "820b67671f40a9fd72191fd408c6ee96949489b2"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphic-47.png",
+      "mode": "100644",
+      "gitBlob": "5126d025c12cfab795d30395c6d27d6e023d65b6"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphics.json",
+      "mode": "100644",
+      "gitBlob": "641b1b61deecb5440f8c6a6818b8f324c0f829ed"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/graphics.log",
+      "mode": "100644",
+      "gitBlob": "5f201dee167a861714924dc87d04592fd593c4a7"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/node.log",
+      "mode": "100644",
+      "gitBlob": "5bed8582f3e15d90caf689645820254ff8862ef4"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/real-monster-m002.log",
+      "mode": "100644",
+      "gitBlob": "a8fb3ebc9581c99cf94629dcb686daba5c953b7a"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/real-monster-manager.log",
+      "mode": "100644",
+      "gitBlob": "2f25bd814ff25c8e307a191cd8b1683ade6f1a3a"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/real-monster-template.log",
+      "mode": "100644",
+      "gitBlob": "4edf4d76d2679be6d7b37cb2f847aa2252d9ad7e"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/runtime-rc.log",
+      "mode": "100644",
+      "gitBlob": "e30f51e7f71d1bf13e9a4ffcd1ccbba40850d4bd"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/save-browser.json",
+      "mode": "100644",
+      "gitBlob": "3ea25f2201bb69fb387f0fea00d2db32e66287f2"
+    },
+    {
+      "path": "docs/qa/v2-rc-final/save-browser.log",
+      "mode": "100644",
+      "gitBlob": "78449a407201e0e0274e064c1dffe7e3eb679336"
+    },
+    {
+      "path": "docs/qa/v2-three-story-final/REPORT.md",
+      "mode": "100644",
+      "gitBlob": "0e0adcdb72c9cfa0adcbbd6745854058cfe5cb7a"
+    },
+    {
+      "path": "docs/qa/v2-three-story-final/browser.log",
+      "mode": "100644",
+      "gitBlob": "d6329008ba7ed94304283a6c5e10e89b502b2e5c"
+    },
+    {
+      "path": "docs/qa/v2-three-story-final/results.json",
+      "mode": "100644",
+      "gitBlob": "c26ac1a06c57c96c13538177b2f79915f4f8e73f"
+    },
+    {
+      "path": "docs/qa/v2-three-story-final/runtime-hashes.json",
+      "mode": "100644",
+      "gitBlob": "569c6d99cd70313e43b0523fd6bfa246606597d6"
+    },
+    {
+      "path": "engine/commands/story-commands.js",
+      "mode": "100644",
+      "gitBlob": "7fb778b8ecf5faae0de404fb97df4945f72aac43"
+    },
+    {
+      "path": "engine/config.js",
+      "mode": "100644",
+      "gitBlob": "4242bd64a1b02e69fb24d373b5bb9c59de4aa551"
+    },
+    {
+      "path": "engine/controllers/communication-task-progress-controller.js",
+      "mode": "100644",
+      "gitBlob": "d75c92b8981ae0dced5a24fe9795647e67ffb493"
+    },
+    {
+      "path": "engine/controllers/communicative-question-flow-controller.js",
+      "mode": "100644",
+      "gitBlob": "90a0f8ab155dd264db0e514fe1c707a0d59f31c5"
+    },
+    {
+      "path": "engine/controllers/pico-support-controller.js",
+      "mode": "100644",
+      "gitBlob": "0a38c9d22036ebff647b9dcdac3c27d61df0d9a7"
+    },
+    {
+      "path": "engine/controllers/s006-ending-controller.js",
+      "mode": "100644",
+      "gitBlob": "c5b8f18076f1ba0a43de2abb981ea63beca9e7c8"
+    },
+    {
+      "path": "engine/core/core.js",
+      "mode": "100644",
+      "gitBlob": "4488586ff25cfbee8c54c9d33264ee42407ac140"
+    },
+    {
+      "path": "engine/core/event-system.js",
+      "mode": "100644",
+      "gitBlob": "e741408e4749daa541c2d1cf53dbb81367e7c94e"
+    },
+    {
+      "path": "engine/core/scene-manager.js",
+      "mode": "100644",
+      "gitBlob": "1c746f8fd5612dbbe44d64c49306e06bfb66caef"
+    },
+    {
+      "path": "engine/core/story-compiler.js",
+      "mode": "100644",
+      "gitBlob": "f15a006df58be0e191663620f0ceea4c6c4e5963"
+    },
+    {
+      "path": "engine/core/story-engine.js",
+      "mode": "100644",
+      "gitBlob": "cd4f2915a9d0b1bb2bf05370cf998ed495ab2c13"
+    },
+    {
+      "path": "engine/core/story-events.js",
+      "mode": "100644",
+      "gitBlob": "7958bc1cb1a5a995246490f7312fe9c63629b177"
+    },
+    {
+      "path": "engine/core/story-registry.js",
+      "mode": "100644",
+      "gitBlob": "310824a57a768ab3af921542ad26134166f79193"
+    },
+    {
+      "path": "engine/managers/audio-manager.js",
+      "mode": "100644",
+      "gitBlob": "8a738625f74b5d7875b6fbfbc7bf3cd2a225a343"
+    },
+    {
+      "path": "engine/managers/camp-manager.js",
+      "mode": "100644",
+      "gitBlob": "daaf9474f59962c93ffbf09a89cae62b716c228b"
+    },
+    {
+      "path": "engine/managers/character-manager.js",
+      "mode": "100644",
+      "gitBlob": "4ae1a427dd3d0ef4a02f5d3c3da44491e7bf8ce3"
+    },
+    {
+      "path": "engine/managers/dialog-manager.js",
+      "mode": "100644",
+      "gitBlob": "4108919722e593e337cb50912773a136bc3587d7"
+    },
+    {
+      "path": "engine/managers/effect-manager.js",
+      "mode": "100644",
+      "gitBlob": "6f89fce14c1f32735d316ce2f4d82af1256d4132"
+    },
+    {
+      "path": "engine/managers/monster-battle-manager.js",
+      "mode": "100644",
+      "gitBlob": "1cbc20d6baf16fc6d1d822dffd293e158533c482"
+    },
+    {
+      "path": "engine/managers/monster-battle-presenter.js",
+      "mode": "100644",
+      "gitBlob": "b93fe4ffa8ba469bb33ce6338a724c35877b3ff0"
+    },
+    {
+      "path": "engine/managers/monster-manager.js",
+      "mode": "100644",
+      "gitBlob": "adc3fec79ec9eca862e04b2aaef0dff336dbf17f"
+    },
+    {
+      "path": "engine/managers/morning-manager.js",
+      "mode": "100644",
+      "gitBlob": "1f276c0cb8e0802c13425eab43e30d344592987a"
+    },
+    {
+      "path": "engine/managers/pico-break-manager.js",
+      "mode": "100644",
+      "gitBlob": "d63d50b62dd4d1c14e9d1245fef04fb8448a9ce5"
+    },
+    {
+      "path": "engine/managers/question-manager.js",
+      "mode": "100644",
+      "gitBlob": "a7f8ae1fbd41e767b7b6661cafb867479f89c1fe"
+    },
+    {
+      "path": "engine/managers/save-manager.js",
+      "mode": "100644",
+      "gitBlob": "46e5d3141925e12807ac048da151984487dc91a4"
+    },
+    {
+      "path": "engine/managers/video-manager.js",
+      "mode": "100644",
+      "gitBlob": "a333690d49ba0789f60076c6227658ff3145d3dd"
+    },
+    {
+      "path": "engine/presenters/communication-task-presenter.js",
+      "mode": "100644",
+      "gitBlob": "7e971d039c6f70d5c3ce278b74aea5ea623f03d4"
+    },
+    {
+      "path": "engine/presenters/communicative-question-presenter.js",
+      "mode": "100644",
+      "gitBlob": "3980b6f238bdf0f34ef788a29c301023cf26f576"
+    },
+    {
+      "path": "engine/services/asset-resolver.js",
+      "mode": "100644",
+      "gitBlob": "184038192372fe3b6a58eaba004f4f18dd953191"
+    },
+    {
+      "path": "engine/services/communication-judge-adapter.js",
+      "mode": "100644",
+      "gitBlob": "0dd6911779d9ead60ed5f0b7725e916a8d94036c"
+    },
+    {
+      "path": "engine/services/communication-judge-gateway.js",
+      "mode": "100644",
+      "gitBlob": "702dbccd8590fddbbbfb7533ece5e0cd0e646b6f"
+    },
+    {
+      "path": "engine/services/communicative-judge.js",
+      "mode": "100644",
+      "gitBlob": "66de53ecd3630f1eebd9552d446857814e7ec7c6"
+    },
+    {
+      "path": "engine/services/communicative-question-adapter.js",
+      "mode": "100644",
+      "gitBlob": "fa07f9984710b6b59cc45dd21fda4e931098a674"
+    },
+    {
+      "path": "engine/services/dialogue-voice-controller.js",
+      "mode": "100644",
+      "gitBlob": "e6c08cbcdf8e4674b767458fbc32eedab239acf8"
+    },
+    {
+      "path": "engine/services/legacy-speech-trace.js",
+      "mode": "100644",
+      "gitBlob": "caa33ca56cf7deb8994e67481dcac5345e90aca9"
+    },
+    {
+      "path": "engine/services/local-communication-judge-provider.js",
+      "mode": "100644",
+      "gitBlob": "28ddc6ddcdfd28aa8435d91c59f4abf3edc372df"
+    },
+    {
+      "path": "engine/services/local-communicative-judge.js",
+      "mode": "100644",
+      "gitBlob": "2de6e7f6d91d5778b2e9f40298f3e9e998479946"
+    },
+    {
+      "path": "engine/services/local-pico-support-provider.js",
+      "mode": "100644",
+      "gitBlob": "21d5e15d5725450c789c364f7a7a47b080fdaabe"
+    },
+    {
+      "path": "engine/services/lottery-engine.js",
+      "mode": "100644",
+      "gitBlob": "8072ec55acc9108a8550953eca1cfb056e10ffb1"
+    },
+    {
+      "path": "engine/services/m004-battle-extension.js",
+      "mode": "100644",
+      "gitBlob": "b402b8047aa549f42f1b85e90ab582d18ec1d0a3"
+    },
+    {
+      "path": "engine/services/monster-battle-data.js",
+      "mode": "100644",
+      "gitBlob": "07ae7aa986cc15ed4bb3590f5778cf92aa344a5d"
+    },
+    {
+      "path": "engine/services/opening.js",
+      "mode": "100644",
+      "gitBlob": "8a45ffd6bc3203ba338dd99d815437d496f39038"
+    },
+    {
+      "path": "engine/services/pico-break-catalog.js",
+      "mode": "100644",
+      "gitBlob": "4057e6bffaedb8c0660b49d5133e9e35bdee5ab7"
+    },
+    {
+      "path": "engine/services/pico-break-store.js",
+      "mode": "100644",
+      "gitBlob": "fd721ea1a4a95555682efee54159a22868d105d4"
+    },
+    {
+      "path": "engine/services/speech-engine.js",
+      "mode": "100644",
+      "gitBlob": "a628eb19c9d8cf07c691003fd6ecb8a040ba9637"
+    },
+    {
+      "path": "engine/services/speech-normalizer.js",
+      "mode": "100644",
+      "gitBlob": "2201e53a73be1a5894eb8a564ca3ed5679685ee0"
+    },
+    {
+      "path": "engine/services/speech-recognition-adapter.js",
+      "mode": "100644",
+      "gitBlob": "e9cefc56238609da7b277949ffd7c62dfc64bfea"
+    },
+    {
+      "path": "engine/services/speech-start-controller.js",
+      "mode": "100644",
+      "gitBlob": "c729047fda63131f86e66ac4f82ef97cff24ec82"
+    },
+    {
+      "path": "engine/services/speech.js",
+      "mode": "100644",
+      "gitBlob": "26301ab5040d3becd2f26ef1f9f2c1be6330b958"
+    },
+    {
+      "path": "engine/services/support-focus-resolver.js",
+      "mode": "100644",
+      "gitBlob": "c8b6ef16f516daf9819bed954ac211df722fc76b"
+    },
+    {
+      "path": "engine/stories/S000_TEMPLATE.js",
+      "mode": "100644",
+      "gitBlob": "0eb5254c54be98b11be81684d99afe1b953915ce"
+    },
+    {
+      "path": "engine/stories/S001.js",
+      "mode": "100644",
+      "gitBlob": "ee4ae43f75d971b87f2463180cca129caafb03e7"
+    },
+    {
+      "path": "engine/stories/S002.js",
+      "mode": "100644",
+      "gitBlob": "1d5dd872fbe94fc2b50f7e50dab6ec728b59ed9f"
+    },
+    {
+      "path": "engine/stories/S003.js",
+      "mode": "100644",
+      "gitBlob": "4e086522ae49f6b8fdf67a2683567f9cd79739d4"
+    },
+    {
+      "path": "engine/stories/S004.js",
+      "mode": "100644",
+      "gitBlob": "019eeb7d10ad94b9c61eaaac4bc6eeb77606dfa5"
+    },
+    {
+      "path": "engine/stories/S005.js",
+      "mode": "100644",
+      "gitBlob": "64adbaf198fa098fa203421f902882c00196db49"
+    },
+    {
+      "path": "engine/stories/S006.js",
+      "mode": "100644",
+      "gitBlob": "8e8699fb05f2caee5cb159016233b312ba79da60"
+    },
+    {
+      "path": "engine/stories/S007.js",
+      "mode": "100644",
+      "gitBlob": "d4b2c44e5452fa15444dff3d41294dfa840c8ffa"
+    },
+    {
+      "path": "engine/stories/m001.js",
+      "mode": "100644",
+      "gitBlob": "04044849da8e3d7ed9b405cd45b049b9bec641fa"
+    },
+    {
+      "path": "engine/stories/m004.js",
+      "mode": "100644",
+      "gitBlob": "a77452e958bfb0306b7f385441999df66701b377"
+    },
+    {
+      "path": "engine/stories/m005.js",
+      "mode": "100644",
+      "gitBlob": "9dbd2a97a66894d08c2d48981a0ffdc3dc43288c"
+    },
+    {
+      "path": "engine/stories/story-saki-departure.js",
+      "mode": "100644",
+      "gitBlob": "2bd6e18b6c3ff19a5fb3b75f3496a2917bb69435"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "gitBlob": "adaf6046350c422e2ddbe3b2eaec80aacc8b7665"
+    },
+    {
+      "path": "prototype/common-engine-isolation/README.md",
+      "mode": "100644",
+      "gitBlob": "da6f94707eb95a872126af176234226eda9fd6c5"
+    },
+    {
+      "path": "prototype/common-engine-isolation/check-isolation.cjs",
+      "mode": "100644",
+      "gitBlob": "bf82430f48698ee06fbf42b9d8348d03d8661392"
+    },
+    {
+      "path": "prototype/common-engine-isolation/check-isolation.test.cjs",
+      "mode": "100644",
+      "gitBlob": "58b17d8ca2e047ba98707b2510cb723562deaa46"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/README.md",
+      "mode": "100644",
+      "gitBlob": "08bebf67a3032cd163f6d6384754a15ac8b222d1"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/approved-pico-parity.test.cjs",
+      "mode": "100644",
+      "gitBlob": "e25e97654365cd5f291d69a8715f532ae2f6f860"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/approved-pico-stage1-lock.json",
+      "mode": "100644",
+      "gitBlob": "08181cf8dbd3d21f72cb9bd3102ebae897a453ea"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "a7f87f27a6aaf54acebc766e272b8d67597a0d57"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/build-browser.cjs",
+      "mode": "100644",
+      "gitBlob": "8f434e163d622c1617e8e83c12f93edb8ade5b59"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/check-runtime-isolation.cjs",
+      "mode": "100644",
+      "gitBlob": "73460b62e8177dca608ccc60fb8d4ba3e6e94170"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/communication.cjs",
+      "mode": "100644",
+      "gitBlob": "4ded5c9cbac28f4eefb5fc124bfa21728ecf0a41"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/demo.html",
+      "mode": "100644",
+      "gitBlob": "84dc9afbccd1bf83a073977c07b826d2ee48dbf7"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/demo.js",
+      "mode": "100644",
+      "gitBlob": "6774c2fb0788a7b2a480452448aef0de2a2d0bb4"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/fixture.json",
+      "mode": "100644",
+      "gitBlob": "67bc37c50a2376ca5a25a3ea9236650dfc3525c1"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/full-story-browser.py",
+      "mode": "100644",
+      "gitBlob": "7ed4b7b6a8d35881c6e970fd5bb7eecf9884e669"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/future-conversation-contract.test.cjs",
+      "mode": "100644",
+      "gitBlob": "5515e4b58c5239705adb9d60d1b6985e285cfe79"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/judge.cjs",
+      "mode": "100644",
+      "gitBlob": "d8458575ee46359db312eeedfc5eddd457148a19"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-audio-bridge.js",
+      "mode": "100644",
+      "gitBlob": "cc305b8752a73d3e0ef1e8a3738576a4ca6f2216"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-audio-bridge.test.cjs",
+      "mode": "100644",
+      "gitBlob": "fec1765e9d2b5bdfdaa424a569c3a9e85a6ce154"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "662918caf848a8af14070115e34a75025086fd79"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-dialogue-bridge.js",
+      "mode": "100644",
+      "gitBlob": "bb6974aa3f6cc67677a718578cb45f0eedbae913"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-dialogue-bridge.test.cjs",
+      "mode": "100644",
+      "gitBlob": "420179f81585620de851f84211223ff7836eb76e"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-monster-bridge.js",
+      "mode": "100644",
+      "gitBlob": "5ba73e73795c196c7363671ac7c43efd83d93a41"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-monster-bridge.test.cjs",
+      "mode": "100644",
+      "gitBlob": "7613ac3bc3b8815c704ad957f37c1e33e2cb0582"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-monster-browser.py",
+      "mode": "100644",
+      "gitBlob": "1a08d509054baf1f5f926e62f0af248e95cc177e"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-monster-demo.html",
+      "mode": "100644",
+      "gitBlob": "01a342ab175c6b437f060fcdc390c5d103298900"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-monster-host.html",
+      "mode": "100644",
+      "gitBlob": "55cac2e32c19229ab9be3bfaf2993d8b2c3b1154"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-monster-host.js",
+      "mode": "100644",
+      "gitBlob": "508dabed430ba5c9f5aa44b3b4f22b0890d19c29"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-save-browser.py",
+      "mode": "100644",
+      "gitBlob": "3e5ec49a1b113d310671d68d676a85ee090e8226"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-save.cjs",
+      "mode": "100644",
+      "gitBlob": "166839920312f8faa4585c6d255aadc34ce0e63f"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/legacy-save.test.cjs",
+      "mode": "100644",
+      "gitBlob": "c8b10273d1d84134fa72a33692afa49cea0b8f9e"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/pico-support-battle-browser.py",
+      "mode": "100644",
+      "gitBlob": "f026fc51460e2fc1bacf013a932cef65a7000534"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/pico-support-v2-browser.py",
+      "mode": "100644",
+      "gitBlob": "7004ba13b08a72ac68eccc37b30116dbd642cedd"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/pico-support-v2.test.cjs",
+      "mode": "100644",
+      "gitBlob": "99dbce392f1664eca06e80a2bdc0df8cd2251dc7"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/play.css",
+      "mode": "100644",
+      "gitBlob": "87e457fbc2f5787f8b287db756b2cb60e915bd36"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/play.html",
+      "mode": "100644",
+      "gitBlob": "fbdd9d09fef58efa96b31cfa103aaca8cc2e56fe"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/play.js",
+      "mode": "100644",
+      "gitBlob": "d591be0a7763a2e9ffa636ac3cb19038f82b75bb"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/preview-url-check.py",
+      "mode": "100644",
+      "gitBlob": "d14cea76cf50626ecda13aca04ff110506b03755"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/qa38-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "6d17ec40136b67d3f6243c8b04cec9dc01ffae96"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/quest-v2.browser.js",
+      "mode": "100644",
+      "gitBlob": "52321eb7335303e4c12c26705ff33da1233b4c0e"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/rc-all-cursors.cjs",
+      "mode": "100644",
+      "gitBlob": "f206b37c459c271426ee944dba3e6773b2866b91"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/rc-graphics-browser.py",
+      "mode": "100644",
+      "gitBlob": "489761a582ebd94bc53b0e377b59b448c0468421"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/rc-save-browser.py",
+      "mode": "100644",
+      "gitBlob": "c46f6607dbfc0c9fc7bbe2fdcd2f7dbeb93b4192"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/rc-validation.test.cjs",
+      "mode": "100644",
+      "gitBlob": "0bfdbc451507b18366fdb0227f15e783dabd2647"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/runner.cjs",
+      "mode": "100644",
+      "gitBlob": "7c1e634b4360025fe9a766532282adc13e8fc5fb"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/runtime.test.cjs",
+      "mode": "100644",
+      "gitBlob": "04d16f7b5a238ef9f6bb494fbb02fd8e4dce21c5"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/s007-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "f4cc8b1d86b54eba3cbf6758616851bc81d00d1e"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/save.cjs",
+      "mode": "100644",
+      "gitBlob": "03e3346b6b679c395f3a72de591d0ba09c76a4e1"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/schema.cjs",
+      "mode": "100644",
+      "gitBlob": "68c734d643d6829698b76faf649dc4a0ffe7e278"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/speech-browser.cjs",
+      "mode": "100644",
+      "gitBlob": "8ce4fa5a22c2c5481b09d49df4bbdfbfe2a1b318"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/staging-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "c3b334ca167cbe1a8c6a2085b7f461d8b1c7f235"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S005-S006-MIGRATION.md",
+      "mode": "100644",
+      "gitBlob": "b1fc6b20b1cc2d6f5fb637f460dba5f0e2a8cdf1"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S005/legacy-cursors.json",
+      "mode": "100644",
+      "gitBlob": "7333ea27efeb7dad92e80d059bd60761a162e229"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S005/story.json",
+      "mode": "100644",
+      "gitBlob": "6016ba6be7c47e7c51f8c57f6801f17503b1670f"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S006/JUDGE-PARITY.md",
+      "mode": "100644",
+      "gitBlob": "abd7e0684e56799e423f4582f86eb432ca947707"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S006/legacy-cursors.json",
+      "mode": "100644",
+      "gitBlob": "31589ed6c8b3c987b2173b058662b69cf442d9e9"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S006/story.json",
+      "mode": "100644",
+      "gitBlob": "7c6d0fe3d7ae08cfdb682d4eb76c409704f458e1"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S007/PROVENANCE.md",
+      "mode": "100644",
+      "gitBlob": "2cb6b842cab3c58fec17600d2e996371e54b14b0"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S007/legacy-cursors.json",
+      "mode": "100644",
+      "gitBlob": "31c83f35e3aacc0621773dcca9d19b9b20d54ad8"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S007/s007-migration.test.cjs",
+      "mode": "100644",
+      "gitBlob": "90ae072532810615be9711fe22656d7deb4959c3"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S007/story.json",
+      "mode": "100644",
+      "gitBlob": "ef4b14461a275465f2c3d06f8d46f271eb67a0eb"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/catalog.json",
+      "mode": "100644",
+      "gitBlob": "bcfeffe097b0755d6d1e4137828045b3cf002c0f"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/generate-legacy-cursors.cjs",
+      "mode": "100644",
+      "gitBlob": "aa22d92633a3e65493a1b2313d700d58fff210fb"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/legacy-migration.test.cjs",
+      "mode": "100644",
+      "gitBlob": "58d106803a34e14c4781831f0a4ecf48715c2747"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/qa35-judge.test.cjs",
+      "mode": "100644",
+      "gitBlob": "a08d71033f0d265e656f06df05a21c03f982ff13"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/qa38-tristate.test.cjs",
+      "mode": "100644",
+      "gitBlob": "93e60cb345a736a96ac8b4a46273d5779bd20663"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/ui-spec-conformance.test.cjs",
+      "mode": "100644",
+      "gitBlob": "115d6618f342f4ee51ce972c23ff2a8846ec04fe"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "29e0bba0fc70e1141ad35748aab9fa8fc5aeddbb"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified-fullflow-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "382a5b34b954648d4dc8fd11ea31a29c10978160"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified-hung-mic-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "532ebea0cad1b3a775430feb9e817adc5d2b9034"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified-s007-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "1aba19853c6a0b848992ef00bd94a289eddd3b79"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified-success-browser-smoke.py",
+      "mode": "100644",
+      "gitBlob": "b93c85101979ead549487ad3d7c5ea133dae4bf7"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.css",
+      "mode": "100644",
+      "gitBlob": "f51141e5b538df1c8a8c7141983f2193b5471a8a"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.html",
+      "mode": "100644",
+      "gitBlob": "250712383e3f9593bd56d1c3bd312b7463f2554d"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.js",
+      "mode": "100644",
+      "gitBlob": "44ff394b36447c4dba034fce6d7703c05e81528a"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/vocabulary-battle.cjs",
+      "mode": "100644",
+      "gitBlob": "fdffb69e8e30579455625c5c383debc7fec63166"
+    },
+    {
+      "path": "prototype/common-engine-v2-modules/README.md",
+      "mode": "100644",
+      "gitBlob": "6d2934a5050a720e19cab7541cd5fc73addf7ec0"
+    },
+    {
+      "path": "prototype/common-engine-v2-modules/communication.cjs",
+      "mode": "100644",
+      "gitBlob": "bdc0548f60ee849f691041ff0d32982683dae427"
+    },
+    {
+      "path": "prototype/common-engine-v2-modules/runner.cjs",
+      "mode": "100644",
+      "gitBlob": "45af6a6d7f00f96ec8f35e703a8290ff56c847a5"
+    },
+    {
+      "path": "prototype/common-engine-v2-modules/runner.test.cjs",
+      "mode": "100644",
+      "gitBlob": "30ed654af834ba884e39588c8e32f2b7b41c1ab4"
+    },
+    {
+      "path": "prototype/common-engine-v2-modules/schema.cjs",
+      "mode": "100644",
+      "gitBlob": "ce5b0e6efd7a1f385b691a18d790cbbb4ff505d1"
+    },
+    {
+      "path": "prototype/common-engine-v2/README.md",
+      "mode": "100644",
+      "gitBlob": "b1b38ffcf59dc58ae1fad9ae7f545244549eca48"
+    },
+    {
+      "path": "prototype/common-engine-v2/story-runtime.cjs",
+      "mode": "100644",
+      "gitBlob": "de778e12312221e6ed777525ba287154d031073f"
+    },
+    {
+      "path": "prototype/common-engine-v2/story-runtime.test.cjs",
+      "mode": "100644",
+      "gitBlob": "751b9ae17f6e85b289b3632ba02c9b146872ebae"
+    },
+    {
+      "path": "tests/audio-additions-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "7862014f5196be725e9803e1add816a80575cdb0"
+    },
+    {
+      "path": "tests/audio-context-interrupted-recovery-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "8c344ceddc9ea90aca06e58349710c89fd3147eb"
+    },
+    {
+      "path": "tests/audio-director-playtest-phase2.test.js",
+      "mode": "100644",
+      "gitBlob": "9481e2d65f0efcd61ae0de9b7908bede00886954"
+    },
+    {
+      "path": "tests/audio-director-unified.test.js",
+      "mode": "100644",
+      "gitBlob": "424be4ea9d0c8668c53b1fdb0b455bf31395a117"
+    },
+    {
+      "path": "tests/audio-engine-unification-v1-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "0aa4e99c97af7d93a922a5d536093e3b953f5a34"
+    },
+    {
+      "path": "tests/audio-foundation-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "81938cac2ff33e1fe725e9dd9b73d5c2e8397ca1"
+    },
+    {
+      "path": "tests/audio-gainnode-unification-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "9665b72214d3b07a1167d707001e200de7a92153"
+    },
+    {
+      "path": "tests/audio-loudness-balance-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "03644c85fbc60397abc9a287b092159605fedae1"
+    },
+    {
+      "path": "tests/audio-manager-safety.test.js",
+      "mode": "100644",
+      "gitBlob": "b3964135055b94927b1b926f182c559507b08977"
+    },
+    {
+      "path": "tests/audio-mix-duck-calibration-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "063bce9ac711960495aaf1dc28d5ded3b337e383"
+    },
+    {
+      "path": "tests/audio-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "621e83c97695855e6bafb669b19533a6bd60a4bc"
+    },
+    {
+      "path": "tests/audio-playtest-correction-v2.test.js",
+      "mode": "100644",
+      "gitBlob": "80b5f6c581185f257771c5a4e23aaf0021b0fbfe"
+    },
+    {
+      "path": "tests/audio-playtest-correction-v3.test.js",
+      "mode": "100644",
+      "gitBlob": "e403d4df9525c941a6db126a919951a1fc1406cc"
+    },
+    {
+      "path": "tests/audio-story-director-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "034cb3d14da71cb3215d4925a23bde63e85a73b1"
+    },
+    {
+      "path": "tests/audio-voice-reliability-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "af806a21a1d50a2d815c2ccaa90f2bb3be5c6338"
+    },
+    {
+      "path": "tests/audio-voice-runtime-path-audit-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "3b30444392f2c3afbcfccd77a2059b82ae202c50"
+    },
+    {
+      "path": "tests/bernie-graphics-replacement.test.js",
+      "mode": "100644",
+      "gitBlob": "1f6295ed62c871b3eea197a44f079867dc26f892"
+    },
+    {
+      "path": "tests/bernie-invitation-question.test.js",
+      "mode": "100644",
+      "gitBlob": "54f2acad90d564aa8e3766dad0bf59b301dc29a9"
+    },
+    {
+      "path": "tests/bernie-voice-production-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "39be100dd3eca865c2b2152c033346a03f4bbb53"
+    },
+    {
+      "path": "tests/camp-character-data.test.js",
+      "mode": "100644",
+      "gitBlob": "f68ff601aec27c17899113f455bc5730046058f6"
+    },
+    {
+      "path": "tests/camp-manager.test.js",
+      "mode": "100644",
+      "gitBlob": "3dea94b3362df87328cdb7cf6aaa681d82f60472"
+    },
+    {
+      "path": "tests/camp-production-dom.test.js",
+      "mode": "100644",
+      "gitBlob": "67046383a54a604c35706d77864b2cf7890e8bde"
+    },
+    {
+      "path": "tests/camp-production-wiring.test.js",
+      "mode": "100644",
+      "gitBlob": "4187dfff6ed5916c6f3bdccd7e7a876cbaf2d89e"
+    },
+    {
+      "path": "tests/central-audio-recovery-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "5ba0f8274cd993a348c0c2464f10acdf19e42e18"
+    },
+    {
+      "path": "tests/central_candidate_store_phase4_test.py",
+      "mode": "100644",
+      "gitBlob": "190744cb9213998211e6e392ffc84f40693c9ad7"
+    },
+    {
+      "path": "tests/character-party-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "15829508084c373826c6ef51b999de4c0bc48bfb"
+    },
+    {
+      "path": "tests/come-with-us-final-transcript-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "e1607d412456545ac228bc63c7ed75ff0fb93897"
+    },
+    {
+      "path": "tests/communication-judge-pico-support-runtime-v1-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "460da10214524ebf6167f337a3a6bbe4e51b112e"
+    },
+    {
+      "path": "tests/communication-recovery-ui-v21.test.js",
+      "mode": "100644",
+      "gitBlob": "66ed8caed166e223370d2fd06fc99605a58dde10"
+    },
+    {
+      "path": "tests/communication-runtime-data-spec-v1-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "19e98753e4d2f01753214aeb14412fcf954f36f0"
+    },
+    {
+      "path": "tests/communication-runtime-v1-control-ui.test.js",
+      "mode": "100644",
+      "gitBlob": "5a833dbe50b8075852df9ef3f52c4520847e6083"
+    },
+    {
+      "path": "tests/communication-support-trigger-v21.test.js",
+      "mode": "100644",
+      "gitBlob": "d4068bd6c71126555fd1eee048fb3fcd12604ace"
+    },
+    {
+      "path": "tests/communicative-judge-foundation-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "093254fc082633212e50e0befa4800659aec6794"
+    },
+    {
+      "path": "tests/communicative-judge-pilot.test.js",
+      "mode": "100644",
+      "gitBlob": "600a3bc9e07628df028025b68323ecf5caea17fe"
+    },
+    {
+      "path": "tests/communicative-question-manager-integration.test.js",
+      "mode": "100644",
+      "gitBlob": "3641fb145027883dc022fdc863aee618b92d427f"
+    },
+    {
+      "path": "tests/communicative-question-manager-playtest.test.js",
+      "mode": "100644",
+      "gitBlob": "bf4324094e43615aea012717278f37f6c94812ff"
+    },
+    {
+      "path": "tests/companion-state.test.js",
+      "mode": "100644",
+      "gitBlob": "dac24d26178db3c4268ba1a07e60a694a348ffe3"
+    },
+    {
+      "path": "tests/dev-jump-checkpoints.test.js",
+      "mode": "100644",
+      "gitBlob": "e4ac7b2b88f05a44853d1da7ee7eea6bb74e5b63"
+    },
+    {
+      "path": "tests/dev-jump-formal-communicative-runtime-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "ba377f1c945485b45b736ad5ceacdf88200ee989"
+    },
+    {
+      "path": "tests/dev-jump-manager.test.js",
+      "mode": "100644",
+      "gitBlob": "5ef1da94e3894a4fd5c9ead88da911d7c81eec42"
+    },
+    {
+      "path": "tests/dev-jump-opening-layer.test.js",
+      "mode": "100644",
+      "gitBlob": "a3a684bf718448b48552a489bdb058d25d01f32a"
+    },
+    {
+      "path": "tests/dev-jump-production-separation.test.js",
+      "mode": "100644",
+      "gitBlob": "f91c01964e3dc00982881fdd1af3ef0eafacc948"
+    },
+    {
+      "path": "tests/dev-jump-runtime-dispatch-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "9685ea829417bd95cf76ccb929160ea954d339d2"
+    },
+    {
+      "path": "tests/dialogue-action-auto-reveal-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "c8e7023cc4c182931004aa1beeb38e6e2e23e6f2"
+    },
+    {
+      "path": "tests/dialogue-information-layout.test.js",
+      "mode": "100644",
+      "gitBlob": "12049eedf46c4caac5d49e7ec47b4b9c0e506149"
+    },
+    {
+      "path": "tests/final-voice-production-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "0cf5871d46fdb324f8494b515303ec32b1d35d78"
+    },
+    {
+      "path": "tests/finite-rescue-final-message-consistency-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "d27b1cc4505fc7c60fd0fd8fceba70e4dd043f0f"
+    },
+    {
+      "path": "tests/finite-rescue-runtime-wiring-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "8e7b73099b7884878282ce7ee75f779dc0f6a0f7"
+    },
+    {
+      "path": "tests/finite-rescue-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "158ffabf67ed42029ce6d993095758735080122e"
+    },
+    {
+      "path": "tests/fixtures/s005-clean-lock.json",
+      "mode": "100644",
+      "gitBlob": "a190a8e2d279b32656b5b9ad2c578cd5389f064d"
+    },
+    {
+      "path": "tests/formal-communicative-flow-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "f162bd4cb11c069368dc98330d9122522a359879"
+    },
+    {
+      "path": "tests/formal-communicative-isolation-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "18cefd547861e5abad95277fad2169544a5da2dc"
+    },
+    {
+      "path": "tests/formal-communicative-question-data-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "ea51c58280a77fd1c56c3390878afd70bf7ec6d7"
+    },
+    {
+      "path": "tests/formal-communicative-runtime-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "64e7007ad29401cfdc972d916128bf1e2826f366"
+    },
+    {
+      "path": "tests/formal-communicative-runtime-version-unified-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "5b3187e5583a04cb4ff4b4d8a7f663759867045e"
+    },
+    {
+      "path": "tests/formal-communicative-speech-fallback-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "cdf5ef9525b5c223606ebb56313addf852c53f1b"
+    },
+    {
+      "path": "tests/formal-communicative-speech-start-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "21e8f9125cda0fec174361ab3d0734cd5507f8ca"
+    },
+    {
+      "path": "tests/formal-speech-trace-view.test.js",
+      "mode": "100644",
+      "gitBlob": "91f429545a6aea4965457af19edce14ec79f1aca"
+    },
+    {
+      "path": "tests/gainnode-iphone-runtime-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "919b2aa48940c4a0b63a2b31263954726cf31533"
+    },
+    {
+      "path": "tests/gas-candidate-store-provider-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "d73e15883e78f39fab560dc43e3df89152ef761a"
+    },
+    {
+      "path": "tests/id-asset-database-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "13bbd61f01e22313fd9cbfe98cd00ffed0dee298"
+    },
+    {
+      "path": "tests/iphone-audio-lifecycle-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "af93c6dd9e0422791ef959be5dc20a89d2eb9d36"
+    },
+    {
+      "path": "tests/iphone-bgm-motif-runtime-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "ff9834eb0a2260e6fa60f136d20099a04b286f68"
+    },
+    {
+      "path": "tests/iphone-reload-audio-identity-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "e98422960a6751f1bfe7c72dc0f2d4868189b555"
+    },
+    {
+      "path": "tests/iphone-safari-audio-final-isolation-diagnostic-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "8b358b3876b712d910aabb50319583d67d72e16f"
+    },
+    {
+      "path": "tests/iphone-safari-initial-audio-unlock-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "782cecbc64038e6b7a2a1a719735b7255e9d89f4"
+    },
+    {
+      "path": "tests/iphone-safari-loud-audio-graph-identity-trace-v2.test.js",
+      "mode": "100644",
+      "gitBlob": "57f37d3445ff74d942c8032807b7e4b12f1f83d8"
+    },
+    {
+      "path": "tests/iphone-safari-speech-result-audio-route-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "aff93428f4ee5621edc60a4afc0b8186b30023b5"
+    },
+    {
+      "path": "tests/iphone-speech-audio-restore-timing-ab-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "371e8efafc0924f6ca3fdd78279113e05d489e3f"
+    },
+    {
+      "path": "tests/iphone-speech-native-mic-release-boundary-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "432485f3901af16702db85c902742057bf4db186"
+    },
+    {
+      "path": "tests/iphone-speech-recognition-teardown-serialization-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "955b00ccee38efefcec56fc3e9e2e8c6036cf9ba"
+    },
+    {
+      "path": "tests/iphone-speech-teardown-order-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "8b8ceb597439c419e9f17178b9d682300d2a1410"
+    },
+    {
+      "path": "tests/iphone-speech-teardown-order-trace-v2.test.js",
+      "mode": "100644",
+      "gitBlob": "ad67db47366fca786dee7ab30e94eba9d7e0b1d6"
+    },
+    {
+      "path": "tests/kong-remaining-voice-production-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "252cfb38c3e86d3eeb9fa0729b8440969e0d35d5"
+    },
+    {
+      "path": "tests/legacy-interim-fallback-condition-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "998c46cd62b2a95670bd2fdd1c9847a7247b1799"
+    },
+    {
+      "path": "tests/legacy-speech-common-interim-rescue-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "89d92ef9044e2953b30ca3efc432affd12aa5f11"
+    },
+    {
+      "path": "tests/legacy-speech-early-commit-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "436670f02015689f50007b64a5651e693041ec59"
+    },
+    {
+      "path": "tests/legacy-speech-interim-fallback-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "e4a5da2925f2d2e02fefd40b51e17665b5590639"
+    },
+    {
+      "path": "tests/legacy-speech-runtime-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "b948b69b8a11762b585f4a594e76967e65c4f931"
+    },
+    {
+      "path": "tests/lottery-engine-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "df1af4670c67bed8cc329fc0a576d61f4045086a"
+    },
+    {
+      "path": "tests/m001-damage-effect.test.js",
+      "mode": "100644",
+      "gitBlob": "f10df6fd6a2515008fe47058b3b154e5c3b0a396"
+    },
+    {
+      "path": "tests/m001-fruit-monster-voice-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "29312be76415a552e27a58f80d61457d811c3526"
+    },
+    {
+      "path": "tests/m001-fruit-story.test.js",
+      "mode": "100644",
+      "gitBlob": "28b11a20585de5a3a163ca3007c3012dc20fee01"
+    },
+    {
+      "path": "tests/m001-graphic-flow.test.js",
+      "mode": "100644",
+      "gitBlob": "bcd4a8aae21aeaf7b426d03c9fa60961b2396f6a"
+    },
+    {
+      "path": "tests/m002-graphic-flow.test.js",
+      "mode": "100644",
+      "gitBlob": "96bfa7d5ebab69a71ced7e7560b7699ec6258fd4"
+    },
+    {
+      "path": "tests/m002-number-monster.test.js",
+      "mode": "100644",
+      "gitBlob": "09ec26748edb2b73afd8245086ee7e6d0d1bdd2b"
+    },
+    {
+      "path": "tests/m002-numeral-recognition.test.js",
+      "mode": "100644",
+      "gitBlob": "14d432800c386cdce5ef20cea47a46335cd8cd20"
+    },
+    {
+      "path": "tests/m003-answer-visuals.test.js",
+      "mode": "100644",
+      "gitBlob": "38b70ebd846d23c8891ec54856ac117fcf0128c1"
+    },
+    {
+      "path": "tests/m003-season-tree.test.js",
+      "mode": "100644",
+      "gitBlob": "8acc2c63e35800c6660f76065f0aa78fdbae010a"
+    },
+    {
+      "path": "tests/m003-start-smoke.test.js",
+      "mode": "100644",
+      "gitBlob": "764bc8a8966f77be05aed705cda672da4bd8c957"
+    },
+    {
+      "path": "tests/m004-audio-finalization-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "f45e5d64435dc8d4ee9c60e16ea1c2340d185bcd"
+    },
+    {
+      "path": "tests/m004-entry-connection-fixed.test.js",
+      "mode": "100644",
+      "gitBlob": "23b1f3c2fe68d8188e5ad379462c062b307e54d8"
+    },
+    {
+      "path": "tests/m004-face-layer-alignment-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "c85b53e5a91e31354d8c69c216bed45aef25140f"
+    },
+    {
+      "path": "tests/m004-final-audio-timing-polish-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "87453f17020bfe11fc905c76ce5154af2a6088c9"
+    },
+    {
+      "path": "tests/m004-final-sound-integration-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "e39a88be267d1c8c32e68f96502803ac94b966c9"
+    },
+    {
+      "path": "tests/m004-finite-rescue-alias-wiring-v4.test.js",
+      "mode": "100644",
+      "gitBlob": "874f67634df737395cdd4def8ae07a37c9657d5c"
+    },
+    {
+      "path": "tests/m004-graphic-layer.test.js",
+      "mode": "100644",
+      "gitBlob": "b5dc072a07d232bf6b33a6e18a912c675da201e8"
+    },
+    {
+      "path": "tests/m004-post-battle-progression-fixed.test.js",
+      "mode": "100644",
+      "gitBlob": "edafeacfce1a15097ccf372620f6d0a2bbb2bb7c"
+    },
+    {
+      "path": "tests/m004-presentation-polish-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "36ba8fa4186f48f0f16a2ce631527aa4df39105e"
+    },
+    {
+      "path": "tests/m004-retry-second-attempt-runtime-v3.test.js",
+      "mode": "100644",
+      "gitBlob": "6d27b0eb62364b6e9e910794ce4673a870856975"
+    },
+    {
+      "path": "tests/m005-birdie-vocabulary-graphic.test.js",
+      "mode": "100644",
+      "gitBlob": "8c85bdb82a7ad0f9b3be328490f2fb293e4d781e"
+    },
+    {
+      "path": "tests/master-clean-regression.test.js",
+      "mode": "100644",
+      "gitBlob": "933da1510f9f7af91c94b54a2cb1251e67f670b5"
+    },
+    {
+      "path": "tests/missing-japanese-support-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "23d46cf3a3e999394b7a27e3c8bf684fe230e167"
+    },
+    {
+      "path": "tests/mobile-audio-foundation-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "3c6e1046b966c5db322b1a5384a918d8c21724e4"
+    },
+    {
+      "path": "tests/mobile-ui-runtime-apply-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "4f7881e0198bcae280c2833209f728ea682f1864"
+    },
+    {
+      "path": "tests/mobile-ui-story-polish-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "516a0761284e48c281c4924d07c45ff5c4d6bbe6"
+    },
+    {
+      "path": "tests/monster-battle-final-choice-loop-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "ecdd21dba0dc7196ed76330be897e3d6f0a66d92"
+    },
+    {
+      "path": "tests/monster-battle-manager.test.js",
+      "mode": "100644",
+      "gitBlob": "0ba8625127111d51caf5df7d39720e1a3cd28f04"
+    },
+    {
+      "path": "tests/monster-battle-template-v1-p0.test.js",
+      "mode": "100644",
+      "gitBlob": "3a61b861eefe245f9ffa53b417eb56fb0f23d358"
+    },
+    {
+      "path": "tests/monster-library-separation.test.js",
+      "mode": "100644",
+      "gitBlob": "618115138a5b62ef2df5e935f12224984b582b19"
+    },
+    {
+      "path": "tests/morning-manager.test.js",
+      "mode": "100644",
+      "gitBlob": "db4f23e899433cd09cd2c8adc46df90688e61c21"
+    },
+    {
+      "path": "tests/opening-audio-flow.test.js",
+      "mode": "100644",
+      "gitBlob": "542e5215a3780b433f6f2991965c88ec5d78e0ea"
+    },
+    {
+      "path": "tests/pico-break-catalog.test.js",
+      "mode": "100644",
+      "gitBlob": "5e4e00dfd465d81e203d73146bd4f8d1e355e65a"
+    },
+    {
+      "path": "tests/pico-break-demo.test.js",
+      "mode": "100644",
+      "gitBlob": "1838cc4d68a1de3ce2f4d1d991610629f1492e69"
+    },
+    {
+      "path": "tests/pico-break-manager.test.js",
+      "mode": "100644",
+      "gitBlob": "23d4ca337cc79a83c98f2e9741e7ba85514fb6ad"
+    },
+    {
+      "path": "tests/pico-break-story-commands.test.js",
+      "mode": "100644",
+      "gitBlob": "24933e7876252029c69692d6c0461ec4004ce988"
+    },
+    {
+      "path": "tests/pico-japanese-four-button-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "45c8acfa15cc2bc9f35fa004ff9e27a7dd61ef50"
+    },
+    {
+      "path": "tests/pico-story-dialogue-v2.test.js",
+      "mode": "100644",
+      "gitBlob": "bba65ec66c36cd1aae026f399984d13991ff11a1"
+    },
+    {
+      "path": "tests/pico-support-common-engine-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "3e02b22cc41621d9efa0e25ca27ebbc9837c1572"
+    },
+    {
+      "path": "tests/pico-voice-production-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "a3c820df63a306cd41582944b415c9f357204b0d"
+    },
+    {
+      "path": "tests/player-name-save.test.js",
+      "mode": "100644",
+      "gitBlob": "ca268c5414829345e578c71be1830f9dba6de8df"
+    },
+    {
+      "path": "tests/question-manager.test.js",
+      "mode": "100644",
+      "gitBlob": "112e6a9c44343a0c1d51b017a5b296de40bd92be"
+    },
+    {
+      "path": "tests/radio-voice-silence-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "1152a1bf6257b813865a0c09abbecd3aac12e855"
+    },
+    {
+      "path": "tests/recognition-termination-diagnostics.test.js",
+      "mode": "100644",
+      "gitBlob": "3a04adc7b2e3a3efdb6947a6cd01a17f8d4a09f0"
+    },
+    {
+      "path": "tests/recognition-timeout-start.test.js",
+      "mode": "100644",
+      "gitBlob": "d75b5acf310d8fb87f20ef6c146309b7ccdd9706"
+    },
+    {
+      "path": "tests/running-but-silent-signal-trace-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "87c86c004b6296e7302e25d477688e9e7d469cba"
+    },
+    {
+      "path": "tests/s001-alignment.test.js",
+      "mode": "100644",
+      "gitBlob": "7b179192ac3a6276232d6f541143c9548dae904f"
+    },
+    {
+      "path": "tests/s001-audio-finalized-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "3ece32356c49f693d8617b845c4ff7c37e5db4de"
+    },
+    {
+      "path": "tests/s001-audio-finalized-v2.test.js",
+      "mode": "100644",
+      "gitBlob": "042ca0c06c3b21197b6999277911c2f27296b9eb"
+    },
+    {
+      "path": "tests/s001-full-flow.test.js",
+      "mode": "100644",
+      "gitBlob": "f10542952a3c22db5c07e598db3dfebbddb78014"
+    },
+    {
+      "path": "tests/s001-generated-doc.test.js",
+      "mode": "100644",
+      "gitBlob": "a8048e1975660cbe2946f2fac5877b2b324b8780"
+    },
+    {
+      "path": "tests/s001-kong-voice-production-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "b976f80cf534dfe88a57df431b4b9933b52a1e47"
+    },
+    {
+      "path": "tests/s001-smoke.test.js",
+      "mode": "100644",
+      "gitBlob": "146077fc1bcfaa47b1f76b45b60e1a92d2e08892"
+    },
+    {
+      "path": "tests/s001-speech-ducking-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "38c4989ce0621c3a08ace3b52bcf5064f5119ea3"
+    },
+    {
+      "path": "tests/s002-camp-completion.test.js",
+      "mode": "100644",
+      "gitBlob": "94113e620093b181094ebf40f70fd6facd90eb29"
+    },
+    {
+      "path": "tests/s002-saki-voice-production-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "3e741bdbae3315e13222aadecd7f35539b31d483"
+    },
+    {
+      "path": "tests/s002-story.test.js",
+      "mode": "100644",
+      "gitBlob": "555ef7c146c724e15e6ee6bc1ddb043b7da1b34a"
+    },
+    {
+      "path": "tests/s002-yes-support.test.js",
+      "mode": "100644",
+      "gitBlob": "45336a7ed359fd50cef4a7e475cd73beffe80af1"
+    },
+    {
+      "path": "tests/s003-camp-completion.test.js",
+      "mode": "100644",
+      "gitBlob": "c34d8b699eb67336df62b87635d94fd9c5d8b3b6"
+    },
+    {
+      "path": "tests/s003-connection.test.js",
+      "mode": "100644",
+      "gitBlob": "49c95cb38e81dd1f00657e5ca6cfebc39c87e80b"
+    },
+    {
+      "path": "tests/s003-full-flow.test.js",
+      "mode": "100644",
+      "gitBlob": "4b7d74661e5bb96794745d50d428f1447a9ee733"
+    },
+    {
+      "path": "tests/s003-s004-connection.test.js",
+      "mode": "100644",
+      "gitBlob": "5861bfb2fc9bbf7b12c1b01d308f170fe60a1207"
+    },
+    {
+      "path": "tests/s003-s004-end-label-m004-recognition-rescue-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "d0311f5c6e153b9ca512ea00e6faf2fe60d6a544"
+    },
+    {
+      "path": "tests/s004-cooking-categories.test.js",
+      "mode": "100644",
+      "gitBlob": "d4b31c104ca8fc2c94b67d8878e3c2ea4e9f183d"
+    },
+    {
+      "path": "tests/s004-event-fullscreen.test.js",
+      "mode": "100644",
+      "gitBlob": "768cd812f2bc1336d932e0f03682a668ad3f1085"
+    },
+    {
+      "path": "tests/s004-full-flow.test.js",
+      "mode": "100644",
+      "gitBlob": "f8636f35b43b8870404d15248aef89d2ed350e1a"
+    },
+    {
+      "path": "tests/s004-m003-connection.test.js",
+      "mode": "100644",
+      "gitBlob": "f85c539f5372b1949eac1ea656509663574aa451"
+    },
+    {
+      "path": "tests/s004-vegetable-vocabulary-14-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "6841d134070888d84e89cd6e457df2574b97af86"
+    },
+    {
+      "path": "tests/s005-ben-story-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "85111568bfd57812b3ff255c9b1dbaad3f6d9cfb"
+    },
+    {
+      "path": "tests/s005-clean-rebuild-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "cc94e7b6c115cb36709748fe707871d0586389e4"
+    },
+    {
+      "path": "tests/s005-communication-support-phase-a.test.js",
+      "mode": "100644",
+      "gitBlob": "c1ced0be6e27bd9cb1e831244fdc8e06f1baa934"
+    },
+    {
+      "path": "tests/s005-local-judge-runtime-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "7349f3623974cf3e31600eedafb3061cc1c7dac8"
+    },
+    {
+      "path": "tests/s005-speech-lottery-phase-a2.test.js",
+      "mode": "100644",
+      "gitBlob": "4a9c89a54b8cdc022726317f931ad988af02c66d"
+    },
+    {
+      "path": "tests/s005-speech-runtime-trace.test.js",
+      "mode": "100644",
+      "gitBlob": "91c7f9e7e84c251ba44ff3539e484d918990c1e1"
+    },
+    {
+      "path": "tests/s005-support-controller-production.test.js",
+      "mode": "100644",
+      "gitBlob": "51755ecce140982d31e6ae356970df62a4c47987"
+    },
+    {
+      "path": "tests/s006-communication-final-cases.json",
+      "mode": "100644",
+      "gitBlob": "300ec2c5b21bd5ff353c1640669abbc0c7b7b063"
+    },
+    {
+      "path": "tests/s006-communication-final-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "b20a61dc2c455ebfa9ae726e12b1f44757a54eb0"
+    },
+    {
+      "path": "tests/s006-ending-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "306597a88dd35a4595e25e61e8db00b6541e65be"
+    },
+    {
+      "path": "tests/s006-q7-final-cases.json",
+      "mode": "100644",
+      "gitBlob": "3b9bcdd864a18a405c54ba5a11569e80688fd05f"
+    },
+    {
+      "path": "tests/s006-q7-final-correction-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "a22de64e2adfa00a9706333c47dc21b7af2456ea"
+    },
+    {
+      "path": "tests/s006-restored-all-ten-layout-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "0725773b8236b44e656b1be24d1aeb14c2962f3d"
+    },
+    {
+      "path": "tests/s007-delta.test.js",
+      "mode": "100644",
+      "gitBlob": "fc4d85430e67d337017a4a241105fc7ddee97897"
+    },
+    {
+      "path": "tests/s007-scenes-12-13.test.mjs",
+      "mode": "100644",
+      "gitBlob": "71ab44bd654e81a19e8eb4ddd0d70349a503f57b"
+    },
+    {
+      "path": "tests/scene-manager-single-story.test.js",
+      "mode": "100644",
+      "gitBlob": "513986003792e7982d8e7497fb844a0680bca78d"
+    },
+    {
+      "path": "tests/se-pack-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "fb47e0c287c05338cdde6246256ee786265e1acd"
+    },
+    {
+      "path": "tests/speech-engine-retry-contract.test.js",
+      "mode": "100644",
+      "gitBlob": "ec1adf0e30de7cbeada757f5ccc1c4e606ab3c6a"
+    },
+    {
+      "path": "tests/speech-event-trace-view.test.js",
+      "mode": "100644",
+      "gitBlob": "c700aed4c0b444eb17395cca1dc723564cf729c4"
+    },
+    {
+      "path": "tests/speech-mode-audio-isolation-v1-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "8431b49763d47695949654a098596d8b94ad8b59"
+    },
+    {
+      "path": "tests/speech-mode-audio-isolation-v1-phase2.test.js",
+      "mode": "100644",
+      "gitBlob": "19543eedb1bcdca7f7e3f78e4c6153501b24d6f5"
+    },
+    {
+      "path": "tests/speech-mode-canonical-isolation-fix-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "5c153c9719fe0c86603ee0fa2bcfab7a1c6e01fc"
+    },
+    {
+      "path": "tests/speech-native-event-diagnostics.test.js",
+      "mode": "100644",
+      "gitBlob": "1bc9725a1e09bc72f1bfd9162d42e5e7697b76ff"
+    },
+    {
+      "path": "tests/speech-result-delivery-diagnostic.test.js",
+      "mode": "100644",
+      "gitBlob": "728ee830fca548f345d1354667a4bdc436e72f05"
+    },
+    {
+      "path": "tests/speech-ux-foundation-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "04776902cff6f30cf3322c2bf405187874c733e1"
+    },
+    {
+      "path": "tests/speech-ux-v11-morning-retry.test.js",
+      "mode": "100644",
+      "gitBlob": "831683ee229f641f4cd425e34a541a289533cf33"
+    },
+    {
+      "path": "tests/st004-bazaar-front-half.test.js",
+      "mode": "100644",
+      "gitBlob": "e93290dc206b918954aca4a4d0108543c9112cea"
+    },
+    {
+      "path": "tests/st004-map-key-event.test.js",
+      "mode": "100644",
+      "gitBlob": "6ac29a32b81aa543bea3a5b04c59560d69079e03"
+    },
+    {
+      "path": "tests/st004-saki-departure.test.js",
+      "mode": "100644",
+      "gitBlob": "e5a520bd7e53b06e8dd432c96ca86f457df6ddde"
+    },
+    {
+      "path": "tests/st004-saki-ending.test.js",
+      "mode": "100644",
+      "gitBlob": "bffbb652b97d31274c453a4204e0bb9a52479f92"
+    },
+    {
+      "path": "tests/story-morning-question-commands.test.js",
+      "mode": "100644",
+      "gitBlob": "7735ea5892e9f0b61f856a8100767453515c8c79"
+    },
+    {
+      "path": "tests/ui-japanese-v1.test.js",
+      "mode": "100644",
+      "gitBlob": "9dad701339facf589ec7e04ef80f535b73241dca"
+    },
+    {
+      "path": "tests/voice-communication-polish-v1-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "6f025211d7e8b803db4e027089bad9e564d68556"
+    },
+    {
+      "path": "tests/voice-foundation-v1-phase1.test.js",
+      "mode": "100644",
+      "gitBlob": "2ba7ee5b6c04cbe899ef0d34cf51583fdba6417c"
+    },
+    {
+      "path": "tests/voice-production-database-v1-1.test.js",
+      "mode": "100644",
+      "gitBlob": "7d251eec32eec1c0b5f5ae902fd57db5701e28e1"
+    }
+  ]
+}
