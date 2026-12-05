@@ -1,0 +1,44 @@
+name: Common V2 Story LOCK
+on:
+  pull_request:
+    branches: [engine-v2-story-lock]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  pull_request_target:
+    branches: [engine-v2-story-lock]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  push:
+    branches: [engine-v2-story-lock]
+permissions:
+  contents: read
+jobs:
+  gate:
+    name: Common V2 Story LOCK / ${{ github.event_name == 'pull_request_target' && 'trusted gate' || 'diagnostic' }}
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Inspect PR objects using the trusted target checker
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          [[ "$HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          base=$(git rev-parse HEAD)
+          git fetch --no-tags --filter=blob:none origin "+refs/pull/$PR_NUMBER/head:refs/remotes/origin/story-candidate"
+          test "$(git rev-parse refs/remotes/origin/story-candidate)" = "$HEAD_SHA"
+          node .github/engine-lock/check.cjs "$base" "$HEAD_SHA"
+  self-test:
+    name: Common V2 Story LOCK / negative fixtures
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test .github/engine-lock/self-test.cjs
