@@ -1,5 +1,8 @@
 name: Common V2 Story LOCK
 on:
+  pull_request:
+    branches: [engine-v2-story-lock]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
   pull_request_target:
     branches: [engine-v2-story-lock]
     types: [opened, synchronize, reopened, ready_for_review, edited]
@@ -9,8 +12,8 @@ permissions:
   contents: read
 jobs:
   gate:
-    name: Common V2 Story LOCK / trusted gate
-    if: github.event_name == 'pull_request_target'
+    name: Common V2 Story LOCK / ${{ github.event_name == 'pull_request_target' && 'trusted gate' || 'diagnostic' }}
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

@@ -35,10 +35,15 @@ function candidate(changes) {
 const run = changes => spawnSync(process.execPath, [checker, base, candidate(changes)], {encoding: 'utf8'});
 const baselineCatalog = JSON.parse(execFileSync('git', ['show', base + ':' + catalog], {encoding: 'utf8'}));
 
-test('S009 data can be registered without changing the engine', () => {
+test('S009 data and a Graphic can be registered without changing the engine', () => {
+  const asset = 'images/009/lock-fixture.png';
+  const graphic = execFileSync('git', ['show', base + ':images/007/S007-Scene-01.png'], {maxBuffer: 12 * 1024 * 1024});
+  const pack = structuredClone(story);
+  pack.scenes.start.steps.unshift({type: 'scene', asset});
   const entry = {id: 'S009', path: './S009/story.json', status: 'QA_CANDIDATE', legacySave: false};
   const result = run({
-    [root + 'S009/story.json']: JSON.stringify(story),
+    [root + 'S009/story.json']: JSON.stringify(pack),
+    [asset]: graphic,
     [catalog]: JSON.stringify({...baselineCatalog, stories: [...baselineCatalog.stories, entry]})
   });
   assert.equal(result.status, 0, result.stderr);
