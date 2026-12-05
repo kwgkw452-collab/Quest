@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eigo DE Quest</title>
+<link rel="stylesheet" href="./unified.css">
+</head>
+<body><main>
+<header><h1>Eigo DE Quest</h1></header>
+<select id="story-select" aria-label="Storyを選択" hidden></select>
+<section class="game" aria-label="冒険の画面">
+  <div id="backdrop" role="img" aria-label="Story背景"></div>
+  <div id="dialogue" aria-live="polite"><div id="text"></div><div id="support"></div><div id="actions"></div></div>
+</section>
+<div id="status" hidden></div>
+<div class="utility"><button id="restart">最初から</button><button id="resume">保存地点から再開</button></div>
+<pre id="log" hidden></pre>
+</main>
+<script src="./quest-v2.browser.js"></script>
+<script src="./journey.js"></script>
+<script src="./unified.js"></script>
+</body></html>

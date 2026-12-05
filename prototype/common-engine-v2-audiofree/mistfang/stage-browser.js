@@ -82,7 +82,9 @@
   }
 
   function report(type, index, ending) {
-    debug.textContent = JSON.stringify({ type, index, stage: stageAt(index), ending }, null, 2);
+    const detail = { type, index, stage: stageAt(index), ending };
+    debug.textContent = JSON.stringify(detail, null, 2);
+    queueMicrotask(() => window.dispatchEvent(new CustomEvent('mistfang-progress', {detail})));
   }
 
   function showCompletion(type) {
@@ -96,6 +98,7 @@
   async function start(restart = false, snapshot) {
     const serial = ++generation;
     speak.disabled = true;
+    if (interrupt) interrupt.disabled = true;
     nextStory.hidden = true;
     speech?.cancel();
     runner = null;
@@ -157,6 +160,7 @@
     const serial = generation;
     const activeRunner = runner;
     speak.disabled = true;
+    if (interrupt) interrupt.disabled = false;
     try {
       const event = await activeRunner.talk();
       if (serial !== generation) return;
@@ -202,9 +206,12 @@
       if (serial === generation) message.textContent = String(error);
     } finally {
       if (serial === generation && !completed) speak.disabled = false;
+      if (interrupt && serial === generation) interrupt.disabled = true;
     }
   }
 
+  const interrupt = document.getElementById('interrupt');
+  interrupt?.addEventListener('click', () => speech?.cancel());
   speak.addEventListener('click', talk);
   document.getElementById('restart').addEventListener('click', () => void start(true));
   void start();

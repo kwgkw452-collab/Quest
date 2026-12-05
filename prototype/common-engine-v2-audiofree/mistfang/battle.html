@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mistfang — Eigo DE Quest</title>
+<link rel="stylesheet" href="../unified.css">
+<link rel="stylesheet" href="./battle.css">
+</head>
+<body><main>
+<header><h1>Mistfang</h1></header>
+<section class="game" aria-label="Mistfangとのバトル">
+  <img id="graphic" alt="Mistfang">
+  <div id="dialogue" aria-live="polite">
+    <div id="text"></div><div id="support"></div>
+    <div id="actions">
+      <button id="scene-next" disabled>次へ</button>
+      <button id="speak" disabled hidden>話す</button>
+      <button id="interrupt" disabled hidden>中断</button>
+      <button id="continue-s008" hidden>ロングリバー村へ進む</button>
+    </div>
+  </div>
+</section>
+<div class="utility">
+  <p id="stage" hidden></p><p id="message" hidden></p>
+  <button id="restart">最初から</button>
+</div>
+<pre id="debug" hidden></pre>
+</main>
+<script src="../quest-v2.browser.js"></script>
+<script src="./battle.js"></script>
+<script src="./stage-browser.js"></script>
+</body></html>
