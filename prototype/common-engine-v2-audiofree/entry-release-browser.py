@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from pathlib import Path
 import hashlib,json,os
+from shutil import which
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[2]
 CLIENT='prototype/common-engine-v2-audiofree/'
@@ -15,7 +16,11 @@ class Quiet(SimpleHTTPRequestHandler):
 records=[]
 with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT)) as server,sync_playwright() as pw:
  Thread(target=server.serve_forever,daemon=True).start()
- browser=pw.chromium.launch(headless=True)
+ try:browser=pw.chromium.launch(headless=True)
+ except Exception:
+  chrome=which('google-chrome') or which('chromium')
+  if not chrome:raise
+  browser=pw.chromium.launch(headless=True,executable_path=chrome,args=['--no-sandbox'])
  base=os.environ.get('V2_ENTRY_BASE',f'http://127.0.0.1:{server.server_port}/'+CLIENT)
  for story in ('S005','S006','S007','S008'):
   for entry in ('play.html','journey.html','unified.html'):
