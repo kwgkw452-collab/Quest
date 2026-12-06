@@ -38,7 +38,7 @@ window.SpeechRecognition=class {
   page=context.new_page()
   errors=[]
   page.on('pageerror',lambda error:errors.append(str(error)))
-  page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story=S006',wait_until='load')
+  page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story=S006',wait_until='load')
   button=lambda label:page.get_by_role('button',name=label,exact=True)
   button('次へ').wait_for(timeout=15000)
   for _ in range(100):

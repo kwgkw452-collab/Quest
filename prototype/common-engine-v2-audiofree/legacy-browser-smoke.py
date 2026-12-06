@@ -40,7 +40,7 @@ window.SpeechRecognition=class {{
 """)
    page=context.new_page()
    page.on('pageerror',lambda e:errors.append(str(e)))
-   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story={story_id}',wait_until='load')
+   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story={story_id}',wait_until='load')
    page.get_by_role('button',name='次へ').wait_for(timeout=15000)
    checked_translation=False
    for _ in range(400):
@@ -97,7 +97,7 @@ window.SpeechRecognition=class {
   race=race_context.new_page()
   race_errors=[]
   race.on('pageerror',lambda e:race_errors.append(str(e)))
-  race.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story=S005',wait_until='load')
+  race.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story=S005',wait_until='load')
   race.get_by_role('button',name='次へ').wait_for(timeout=15000)
   for _ in range(80):
    choices=race.locator('#actions button').all_text_contents()
@@ -188,7 +188,7 @@ window.SpeechRecognition=class {
   mic=mic_context.new_page()
   mic_errors=[]
   mic.on('pageerror',lambda e:mic_errors.append(str(e)))
-  mic.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story=S005',wait_until='load')
+  mic.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story=S005',wait_until='load')
   mic.get_by_role('button',name='次へ').wait_for(timeout=15000)
   for _ in range(80):
    choices=mic.locator('#actions button').all_text_contents()
@@ -262,7 +262,7 @@ window.finishRecognition=(text)=>{
 """)
   goal_page=goal_context.new_page()
   goal_page.clock.install()
-  goal_page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story=S005')
+  goal_page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story=S005')
   goal_page.get_by_role('button',name='次へ',exact=True).wait_for()
   # The same player must also resolve backgrounds with a plain local HTTP root.
   image_url=goal_page.locator('#backdrop').evaluate('node => node.style.backgroundImage.slice(5,-2)')
@@ -321,7 +321,7 @@ window.finishRecognition=(text)=>{
   for width,height in ((1280,800),(844,390),(390,844),(320,568)):
    page=dialogue_context.new_page()
    page.set_viewport_size({'width':width,'height':height})
-   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story=S006')
+   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story=S006')
 
    def button(label):
     return page.get_by_role('button',name=label,exact=True)
@@ -433,7 +433,7 @@ window.finishRecognition=(text)=>{
   for story_id in ('S005', 'S007'):
    page=dialogue_context.new_page()
    page.set_viewport_size({'width':320,'height':568})
-   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story={story_id}')
+   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story={story_id}')
    for _ in range(120):
     if page.get_by_role('button',name='話す',exact=True).count():
      break

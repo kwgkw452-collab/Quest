@@ -1,5 +1,19 @@
 (function(){'use strict';
 const api=window.QuestV2;
+const release=JSON.parse(document.getElementById('runtime-lock').textContent);
+async function readLockedJSON(relative){
+ const expected=release.files[relative];
+ if(!expected)throw Error('UNREGISTERED_RELEASE_DATA:'+relative);
+ const response=await fetch(new URL(relative,location.href),{cache:'no-store'});
+ if(!response.ok)throw Error('RELEASE_FETCH_FAILED:'+response.status);
+ const bytes=await response.arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(digest!==expected)throw Error('RELEASE_DATA_MISMATCH:'+relative);
+ const record=document.getElementById('runtime-lock');
+ const loaded=JSON.parse(record.dataset.loaded||'[]');
+ loaded.push({url:response.url,sha256:digest});record.dataset.loaded=JSON.stringify(loaded);
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
 const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),questionReturn:document.getElementById('question-return'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
 let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0;
 const showStatus=s=>{view.status.textContent=s;};
@@ -128,6 +142,7 @@ async function reset(resume){
  // A Story change invalidates old controls before the new pack finishes loading.
  runner=null;store=null;recognizer=null;
  view.questionReturn.hidden=true;
+ view.log.textContent='';
  clearButtons();setText('Storyを読み込み中…');
  showStatus('Story: LOADING / 音楽・Voice: OFF');
  view.dialogue.className='';
@@ -137,9 +152,7 @@ async function reset(resume){
  try{
   await previousRecognizer?.cancel();
   const entry=catalog.find(x=>x.id===view.select.value);if(!entry)throw Error('STORY_NOT_REGISTERED');
-  const response=await fetch(new URL('./stories/'+entry.path.replace(/^\.\//,''),location.href));
-  if(!response.ok)throw Error('STORY_FETCH_FAILED:'+response.status);
-  const data=await response.json();
+  const data=await readLockedJSON('./stories/'+entry.path.replace(/^\.\//,''));
   if(epoch!==sessionEpoch)return;
   if(data.id!==entry.id)throw Error('CATALOG_ID_MISMATCH');
   const storage=(()=>{try{return window.localStorage;}catch{return null;}})();
@@ -147,19 +160,17 @@ async function reset(resume){
   // Common V2 is audio-free until S015. Speech recognition is not Audio/Voice playback.
    recognizer=api.createBrowserSpeech({env:window});
   let savedSnapshot=resume?(store.read()||undefined):undefined;
-  if(resume&&!savedSnapshot&&storage){
+  if(resume&&!savedSnapshot&&storage&&entry.legacySave!==false){
    const raw=storage.getItem(api.LEGACY_KEY);
    if(raw&&JSON.parse(raw).progress?.currentStoryId===entry.id){
-    const mappingResponse=await fetch(new URL('./stories/'+entry.path.replace(/story\.json$/,'legacy-cursors.json').replace(/^\.\//,''),location.href));
-    if(!mappingResponse.ok)throw Error('LEGACY_CURSOR_MAP_FETCH_FAILED');
-    const mapping=await mappingResponse.json();
+    const mapping=await readLockedJSON('./stories/'+entry.path.replace(/story\.json$/,'legacy-cursors.json').replace(/^\.\//,''));
     if(epoch!==sessionEpoch)return;
     savedSnapshot=api.legacySnapshot(storage,data,mapping);
    }
   }
   runner=api.createRunner(data,{recognize:options=>recognizer.recognize({...options,settleOnTerminalEvent:runner.state().status==='QUESTION'}),cancelSpeech:recognizer.cancel,storage:store,onEvent:(event)=>{if(epoch!==sessionEpoch)return;if(event.type==='scene'&&event.asset){lastSceneAsset=event.asset;setBackdrop(event.asset);}},initialSnapshot:savedSnapshot});
   if(!resume)store.clear();
-  view.log.textContent='';view.backdrop.style.backgroundImage='';lastSceneAsset=null;documentCursor=0;documentLanguage='en';
+  view.backdrop.style.backgroundImage='';lastSceneAsset=null;documentCursor=0;documentLanguage='en';
   const restored=lastBackdropBeforeCursor(data,savedSnapshot);
   if(restored){lastSceneAsset=restored;setBackdrop(restored);}
   await next();
@@ -167,13 +178,12 @@ async function reset(resume){
 }
 async function start(){
  try{
-  const response=await fetch('./stories/catalog.json');
-  if(!response.ok)throw Error('CATALOG_FETCH_FAILED');
-  const data=await response.json();catalog=data.stories||[];
+  const data=await readLockedJSON('./stories/catalog.json');catalog=data.stories||[];
   view.select.replaceChildren();
   for(const entry of catalog){const option=document.createElement('option');option.value=entry.id;option.textContent=entry.id+' — '+entry.status;view.select.append(option);}
   const requested=new URLSearchParams(location.search).get('story');
-  if(catalog.some(x=>x.id===requested))view.select.value=requested;
+  if(requested&&!catalog.some(x=>x.id===requested))throw Error('STORY_NOT_REGISTERED:'+requested);
+  if(requested)view.select.value=requested;
   view.select.addEventListener('change',()=>void reset(true));
   view.questionReturn.onclick=returnFromQuestion;
   document.getElementById('restart').onclick=()=>void reset(false);

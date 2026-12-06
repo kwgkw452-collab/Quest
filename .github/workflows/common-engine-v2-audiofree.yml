@@ -41,6 +41,8 @@ jobs:
           node tests/speech-mode-audio-isolation-v1-phase2.test.js
       - name: Reject Story-specific code in common runtime
         run: node prototype/common-engine-v2-audiofree/check-runtime-isolation.cjs
+      - name: Verify canonical player runtime and Story release hashes
+        run: node prototype/common-engine-v2-audiofree/lock-player-release.cjs --check
       - name: Rebuild browser bundle
         run: node prototype/common-engine-v2-audiofree/build-browser.cjs
       - name: Check committed bundle is reproducible
@@ -74,6 +76,16 @@ jobs:
         with:
           name: pico-dialogue-height-comparison
           path: ${{ runner.temp }}/pico-height/
+      - name: Verify canonical entries, exact loaded assets, stale data rejection and Return
+        env:
+          V2_ENTRY_EVIDENCE: ${{ runner.temp }}/v2-entry
+        run: python prototype/common-engine-v2-audiofree/entry-release-browser.py
+      - name: Upload canonical entry play evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-canonical-entry
+          path: ${{ runner.temp }}/v2-entry/
       - name: Run S008 and reload a mid-story save in Chromium
         env:
           S008_SCREENSHOTS: ${{ runner.temp }}/s008-evidence
@@ -116,7 +128,7 @@ jobs:
           path: ${{ runner.temp }}/qa37-graphic/*.png
       - name: Resume old Save in Chromium and verify reload and Story switch
         run: python prototype/common-engine-v2-audiofree/legacy-save-browser.py
-      - name: Open immutable HTTPS preview with a mobile Chromium viewport and mock mic
+      - name: Verify retained legacy compatibility harness over immutable HTTPS
         env:
           PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
         run: python prototype/common-engine-v2-audiofree/staging-browser-smoke.py

@@ -51,7 +51,7 @@ with sync_playwright() as pw:
   abort(){{this.onend?.();}}
  }};
  """)
- url=base+'play.html?story=S006'
+ url=base+'legacy-play.html?story=S006'
  page.goto(url,wait_until='load',timeout=55000)
  if 'External Content Notice' in page.title():
   page.get_by_text('Open the page',exact=True).click(timeout=15000)

@@ -33,7 +33,7 @@ try:
    page=context.new_page()
    errors=[]
    page.on('pageerror',lambda e:errors.append(str(e)))
-   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story={story}')
+   page.goto(f'http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story={story}')
    page.get_by_role('button',name='次へ').wait_for(timeout=15000)
    assert expected['text'] in page.locator('#text').inner_text(),(story,cursor,page.locator('#text').inner_text())
    assert cursor['scene'] in page.locator('#status').inner_text()

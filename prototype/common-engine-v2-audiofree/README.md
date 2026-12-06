@@ -2,6 +2,23 @@
 
 This is **not** the production engine and **not** an approved S001–S007 migration. It exists independently of the deployed application and does not copy the old Audio Manager.
 
+## Current playable entry
+
+Serve the repository root over localhost or HTTPS and open `unified.html?story=S005`
+(S005–S008). `play.html` and `journey.html` preserve the query/hash and redirect
+there without loading a second engine. `legacy-play.html` is only the preserved
+compatibility harness; it is not a current game entry. No paid service is used.
+
+The canonical HTML binds JS/CSS with SHA-256 integrity and verifies catalog,
+Story and legacy-cursor bytes before use. A stale/mixed release stops with an
+error and retains the existing checkpoint; it never falls back to old content.
+After a reviewed runtime/data change, run `node lock-player-release.cjs` and
+commit the regenerated HTML; CI uses `--check`, never regenerates expectations.
+`entry-release-browser.py` verifies all three entrances and records loaded URLs
+and hashes, stale-data rejection, Return and Save preservation.
+The candidate release LOCK reuses PR65's checker. Its registration is not an
+independent QA/Director approval or proof of an administrator-enforced Ruleset.
+
 ## Run
 
 - Unit tests: `node --test runtime.test.cjs` (34 passed with Node 22 on 2026-11-25).
