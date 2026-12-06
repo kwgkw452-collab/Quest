@@ -26,8 +26,9 @@ function lastBackdropBeforeCursor(pack,snapshot){
  return backdrop;
 }
 function returnFromQuestion(){
- interruptSpeech();
- paint(runner.returnToAdventure());
+ if(runner?.state().status!=='QUESTION')return;
+ ++speechRequest;
+ paint(runner.leaveQuestion());
 }
 function paintQuestion(v){
  view.dialogue.className=v.layoutMode;
@@ -71,13 +72,14 @@ function showDocument(content){
  addButton('冒険に戻る',()=>paint(runner.returnToAdventure()));
 }
 function checkpoint(event){
- if(!runner||!store||!['line','accepted','complete','document-complete'].includes(event.type))return;
+ if(!runner||!store||!['line','accepted','complete','document-complete','question-left'].includes(event.type))return;
  const snapshot=runner.snapshot();
  if(snapshot.status!=='READY')return;
  try{store.write(snapshot);}catch(e){report({warning:'CHECKPOINT_FAILED',reason:String(e?.message||e)});}
 }
 function paint(event){
  report(event);if(event.type==='stale')return;checkpoint(event);
+ view.questionReturn.hidden=true;
  const state=runner.state();
  showStatus('Scene: '+state.scene+' / '+state.status+' / マイク: '+(recognizer.isSupported()?'対応':'非対応')+' / 音楽・Voice: OFF');
  if(event.type==='line'){paintDialogueLine(event);return;}
@@ -88,7 +90,7 @@ function paint(event){
  // Accepted Communication goes straight to the next authored dialogue.
  // No extra success screen or extra Next tap. A vocabulary Battle's intermediate
  // accepted word is handled above while status is still BATTLE; only completion advances.
- else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'){
+ else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'||event.type==='question-left'){
   void next();
  }
  else if(event.type==='end'){setText('このStoryをクリアしました。',JSON.stringify(event.flags));}
@@ -125,6 +127,7 @@ async function reset(resume){
  const previousRecognizer=recognizer;
  // A Story change invalidates old controls before the new pack finishes loading.
  runner=null;store=null;recognizer=null;
+ view.questionReturn.hidden=true;
  clearButtons();setText('Storyを読み込み中…');
  showStatus('Story: LOADING / 音楽・Voice: OFF');
  view.dialogue.className='';

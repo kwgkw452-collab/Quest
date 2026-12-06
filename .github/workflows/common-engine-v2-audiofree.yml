@@ -66,7 +66,7 @@ jobs:
         env:
           PICO_HEIGHT_EVIDENCE: ${{ runner.temp }}/pico-height
         run: |
-          git fetch --depth=1 origin c8ec26ecdc9a91961b2d9c7077a44928ad701299 91f6a9ceb5d797806c609ccf43d8039cfaa14878 f3dd742182c22ebbdf9f6a51d9fc4cb776752de3
+          git fetch --depth=1 origin c8ec26ecdc9a91961b2d9c7077a44928ad701299 91f6a9ceb5d797806c609ccf43d8039cfaa14878 f3dd742182c22ebbdf9f6a51d9fc4cb776752de3 d7e9332a0ccd20c3a4ce01d149f5b6b36fa34b05
           python prototype/common-engine-v2-audiofree/pico-height-comparison.py
       - name: Upload before and after dialogue evidence
         if: always()

@@ -17,6 +17,7 @@ VERSIONS = {
     'certified': 'c8ec26ecdc9a91961b2d9c7077a44928ad701299',
     'pr63': '91f6a9ceb5d797806c609ccf43d8039cfaa14878',
     'before': 'f3dd742182c22ebbdf9f6a51d9fc4cb776752de3',
+    'pr64-before-restoration': 'd7e9332a0ccd20c3a4ce01d149f5b6b36fa34b05',
     'after': None,
 }
 ASSETS = {
@@ -31,15 +32,18 @@ def measure(page, state, story, version, width, out):
     rects = page.evaluate("""() => {
       const g=document.querySelector('.game');
       const stage=g.getBoundingClientRect();
-      return Object.fromEntries(['#dialogue','#text','#support','#actions'].map(selector=>{
+      return Object.fromEntries(['#dialogue','#text','#support','#actions','#backdrop'].map(selector=>{
         const r=document.querySelector(selector).getBoundingClientRect();
         return [selector,[r.x-stage.x,r.y-stage.y,r.width,r.height]];
       }).concat([['stageWidth',g.clientWidth]]));
     }""")
     scaled = rects['#dialogue'][3] * 1560 / rects['stageWidth']
     assert abs(scaled - HEIGHTS[state]) <= 0.25, (version, story, width, state, scaled)
-    if width == 390:
-        page.locator('.game').screenshot(path=out / f'{story}-{state}-{version}.png')
+    if version == 'after':
+        panel, picture = rects['#dialogue'], rects['#backdrop']
+        assert abs(panel[0] - 1 - rects['stageWidth'] * 0.03) < 0.05, rects
+        assert abs(picture[1] + picture[3] - panel[1]) < 0.05, rects
+    page.locator('.game').screenshot(path=out / f'{story}-{width}-{state}-{version}.png')
     return {'referenceHeight': scaled, **rects}
 
 
@@ -117,17 +121,13 @@ def main():
                 for width in (390, 1200):
                     rows = {v: record(browser, url, story, v, payloads.get(v), width, out)
                             for v in VERSIONS if story != 'S008' or v != 'certified'}
-                    for version, states in rows.items():
-                        for state, geometry in states.items():
-                            for selector in ('#dialogue', '#text', '#support', '#actions'):
-                                assert geometry[selector] == rows['after'][state][selector], (story, width, version, state, selector)
                     report[f'{story}-{width}'] = rows
             browser.close()
         finally:
             server.shutdown()
             worker.join()
     (out / 'dialogue-geometry.json').write_text(json.dumps(report, indent=2) + '\n')
-    print('PICO_HEIGHT_COMPARISON_PASS: S005–S008; 390/1200px; before/after/reference heights and row positions match')
+    print('PICO_HEIGHT_COMPARISON_PASS: S005–S008; 390/1200px; 108/140 heights retained; legacy inset and non-overlapping image verified')
 
 
 if __name__ == '__main__':

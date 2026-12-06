@@ -26,6 +26,10 @@ try:
   for story in ('S005','S006','S007','S008'):
    data=json.loads((HERE/'stories'/story/'story.json').read_text(encoding='utf8'))
    first=next(s['id'] for scene in data['sceneOrder'] for s in data['scenes'][scene]['steps'] if s['type']=='challenge')
+   first_scene=next(data['scenes'][name]['steps'] for name in data['sceneOrder']
+                    if any(step.get('id')==first for step in data['scenes'][name]['steps']))
+   first_index=next(i for i,step in enumerate(first_scene) if step.get('id')==first)
+   next_line=first_scene[first_index+1]['text']
    hint=data['challenges'][first]['hints']
    goal=data['challenges'][first]['goalJa']
    page=browser.new_page(viewport={'width':390,'height':844})
@@ -53,6 +57,14 @@ window.SpeechRecognition=class {
     assert button('冒険に戻る').is_visible()
     assert page.locator('#actions').get_by_role('button',name='冒険に戻る').count()==0
     assert button('聞き取りをやめる').count()==0
+    layout=page.locator('.game').evaluate('''stage => {
+      const picture=stage.querySelector('#backdrop'), dialog=stage.querySelector('#dialogue');
+      return [picture.getBoundingClientRect().bottom-dialog.getBoundingClientRect().top,
+              dialog.getBoundingClientRect().height*1560/stage.clientWidth,
+              getComputedStyle(picture).backgroundSize];
+    }''')
+    assert abs(layout[0])<0.1 and abs(layout[1]-(140 if three_rows else 108))<0.25, layout
+    assert layout[2]=='contain'
 
    controls()
    button('話す').click()
@@ -96,8 +108,10 @@ window.SpeechRecognition=class {
    controls(listening=True, three_rows=True)
    aborted_before_return=page.evaluate('window.__micAborted')
    button('冒険に戻る').click()
-   expect(page.locator('#text')).to_have_text('冒険に戻りました。')
-   expect(button('冒険を再開')).to_be_visible()
+   expect(page.locator('#text')).to_contain_text(next_line)
+   expect(button('次へ')).to_be_visible()
+   page.evaluate("oldResult({results:[[{transcript:'stale'}]]}); oldEnd()")
+   expect(page.locator('#text')).to_contain_text(next_line)
    assert button('冒険に戻る').count()==0
    assert page.evaluate('window.__micAborted')==aborted_before_return+1
    assert 'NOT_READY' not in page.locator('#log').text_content()
