@@ -18,7 +18,7 @@
     },
     {
       "id": "S008",
-      "path": "./S008/story.json",
+      "path": "./S008-master/story.json",
       "status": "QA_CANDIDATE",
       "legacySave": false
     }
