@@ -1,11 +1,36 @@
 (function(){'use strict';
 const api=window.QuestV2;
-const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
-let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0;
+const release=JSON.parse(document.getElementById('runtime-lock').textContent);
+async function readLockedJSON(relative){
+ const expected=release.files[relative];
+ if(!expected)throw Error('UNREGISTERED_RELEASE_DATA:'+relative);
+ const response=await fetch(new URL(relative,location.href),{cache:'no-store'});
+ if(!response.ok)throw Error('RELEASE_FETCH_FAILED:'+response.status);
+ const bytes=await response.arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(digest!==expected)throw Error('RELEASE_DATA_MISMATCH:'+relative);
+ const record=document.getElementById('runtime-lock');
+ const loaded=JSON.parse(record.dataset.loaded||'[]');
+ loaded.push({url:response.url,sha256:digest});record.dataset.loaded=JSON.stringify(loaded);
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),questionReturn:document.getElementById('question-return'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
+// Stage and its independent rescue control share one viewport-sized surface.
+// Scrolling an individual dialogue button must not strand rescue off-screen.
+const surface=document.createElement('div'),stage=view.dialogue.closest('.game');
+surface.className='play-surface';
+stage.before(surface);
+surface.append(stage,view.questionReturn);
+view.questionReturn.removeAttribute('style');
+let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0,controlsEpoch=0;
+const revealQuestionSurface=()=>{if(runner?.state().status==='QUESTION')surface.scrollIntoView({block:'nearest',inline:'nearest'});};
+new ResizeObserver(revealQuestionSurface).observe(surface);
+window.addEventListener('resize',revealQuestionSurface);
 const showStatus=s=>{view.status.textContent=s;};
 const setText=(main,secondary='')=>{view.text.textContent=main;view.support.textContent=secondary;};
-const clearButtons=()=>view.actions.replaceChildren();
-const addButton=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',action);view.actions.append(b);return b;};
+// Retire every rendered control, including captured utility callbacks, on repaint.
+const clearButtons=()=>{++controlsEpoch;view.actions.replaceChildren();view.questionReturn.hidden=true;view.questionReturn.onclick=null;};
+const addButton=(label,action)=>{const generation=controlsEpoch,b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>{if(generation===controlsEpoch&&b.isConnected&&!b.disabled)action();});view.actions.append(b);return b;};
 const report=e=>{view.log.textContent+=JSON.stringify(e)+'\n';view.log.scrollTop=view.log.scrollHeight;};
 const error=e=>{report({error:String(e)});setText('エラー：'+String(e?.message||e));clearButtons();addButton('保存地点から再試行',()=>void reset(true));};
 function setBackdrop(asset){
@@ -25,21 +50,41 @@ function lastBackdropBeforeCursor(pack,snapshot){
  }
  return backdrop;
 }
+// PR #59: the communication view owns the available actions.
+// Keep the approved two in-game slots; return uses the existing utility control.
 const questionActions={
  talk:['話す',()=>void speech()],
- stop:['聞き取りをやめる',()=>{interruptSpeech();paintQuestion(runner.state().question);}],
+ stop:['話す',null],
  support:['ピコサポート',()=>{interruptSpeech();paint(runner.support());}],
- return:['冒険に戻る',()=>{interruptSpeech();paint(runner.returnToAdventure());}],
+ return:['冒険に戻る',()=>{++speechRequest;paint(runner.leaveQuestion());}]
 };
 function paintQuestion(v){
  view.dialogue.className=v.layoutMode;
  setText(v.goalJa,v.displayText);
  view.support.scrollTop=0;
  clearButtons();
+ const owner=runner,epoch=sessionEpoch,generation=controlsEpoch,cursor=owner.state();
+ const isCurrent=()=>{
+  if(epoch!==sessionEpoch||owner!==runner||generation!==controlsEpoch)return false;
+  const state=owner.state();
+  return state.status==='QUESTION'&&state.scene===cursor.scene&&state.index===cursor.index;
+ };
+ // Preserve PR #59's declared action ownership, with rescue outside the Stage.
  for(const action of v.actions){
-  const [label,handle]=questionActions[action];
-  addButton(label,()=>{try{handle();}catch(e){error(e);}});
+  const pair=questionActions[action];
+  if(!pair)continue;
+  const [label,handler]=pair;
+  const invoke=()=>{if(!isCurrent()||!handler||(action==='return'&&view.questionReturn.onclick!==invoke))return;try{handler();}catch(e){error(e);}};
+  if(action==='return'){
+   view.questionReturn.textContent=label;
+   view.questionReturn.onclick=invoke;
+   view.questionReturn.hidden=false;
+  }else{
+   const button=addButton(label,invoke);
+   button.disabled=!handler;
+  }
  }
+ revealQuestionSurface();
 }
 function paintDialogueLine(event){
  const english=(event.speaker?event.speaker+'：':'')+event.text;
@@ -73,7 +118,7 @@ function showDocument(content){
  addButton('冒険に戻る',()=>paint(runner.returnToAdventure()));
 }
 function checkpoint(event){
- if(!runner||!store||!['line','accepted','complete','document-complete'].includes(event.type))return;
+ if(!runner||!store||!['line','accepted','complete','document-complete','question-left'].includes(event.type))return;
  const snapshot=runner.snapshot();
  if(snapshot.status!=='READY')return;
  try{store.write(snapshot);}catch(e){report({warning:'CHECKPOINT_FAILED',reason:String(e?.message||e)});}
@@ -90,7 +135,7 @@ function paint(event){
  // Accepted Communication goes straight to the next authored dialogue.
  // No extra success screen or extra Next tap. A vocabulary Battle's intermediate
  // accepted word is handled above while status is still BATTLE; only completion advances.
- else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'){
+ else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'||event.type==='question-left'){
   void next();
  }
  else if(event.type==='end'){setText('このStoryをクリアしました。',JSON.stringify(event.flags));}
@@ -127,6 +172,7 @@ async function reset(resume){
  const previousRecognizer=recognizer;
  // A Story change invalidates old controls before the new pack finishes loading.
  runner=null;store=null;recognizer=null;
+ view.log.textContent='';
  clearButtons();setText('Storyを読み込み中…');
  showStatus('Story: LOADING / 音楽・Voice: OFF');
  view.dialogue.className='';
@@ -136,9 +182,7 @@ async function reset(resume){
  try{
   await previousRecognizer?.cancel();
   const entry=catalog.find(x=>x.id===view.select.value);if(!entry)throw Error('STORY_NOT_REGISTERED');
-  const response=await fetch(new URL('./stories/'+entry.path.replace(/^\.\//,''),location.href));
-  if(!response.ok)throw Error('STORY_FETCH_FAILED:'+response.status);
-  const data=await response.json();
+  const data=await readLockedJSON('./stories/'+entry.path.replace(/^\.\//,''));
   if(epoch!==sessionEpoch)return;
   if(data.id!==entry.id)throw Error('CATALOG_ID_MISMATCH');
   const storage=(()=>{try{return window.localStorage;}catch{return null;}})();
@@ -146,19 +190,17 @@ async function reset(resume){
   // Common V2 is audio-free until S015. Speech recognition is not Audio/Voice playback.
    recognizer=api.createBrowserSpeech({env:window});
   let savedSnapshot=resume?(store.read()||undefined):undefined;
-  if(resume&&!savedSnapshot&&storage){
+  if(resume&&!savedSnapshot&&storage&&entry.legacySave!==false){
    const raw=storage.getItem(api.LEGACY_KEY);
    if(raw&&JSON.parse(raw).progress?.currentStoryId===entry.id){
-    const mappingResponse=await fetch(new URL('./stories/'+entry.path.replace(/story\.json$/,'legacy-cursors.json').replace(/^\.\//,''),location.href));
-    if(!mappingResponse.ok)throw Error('LEGACY_CURSOR_MAP_FETCH_FAILED');
-    const mapping=await mappingResponse.json();
+    const mapping=await readLockedJSON('./stories/'+entry.path.replace(/story\.json$/,'legacy-cursors.json').replace(/^\.\//,''));
     if(epoch!==sessionEpoch)return;
     savedSnapshot=api.legacySnapshot(storage,data,mapping);
    }
   }
-  runner=api.createRunner(data,{recognize:recognizer.recognize,cancelSpeech:recognizer.cancel,storage:store,onEvent:(event)=>{if(epoch!==sessionEpoch)return;if(event.type==='scene'&&event.asset){lastSceneAsset=event.asset;setBackdrop(event.asset);}},initialSnapshot:savedSnapshot});
+  runner=api.createRunner(data,{recognize:options=>recognizer.recognize({...options,settleOnTerminalEvent:runner.state().status==='QUESTION'}),cancelSpeech:recognizer.cancel,storage:store,onEvent:(event)=>{if(epoch!==sessionEpoch)return;if(event.type==='scene'&&event.asset){lastSceneAsset=event.asset;setBackdrop(event.asset);}},initialSnapshot:savedSnapshot});
   if(!resume)store.clear();
-  view.log.textContent='';view.backdrop.style.backgroundImage='';lastSceneAsset=null;documentCursor=0;documentLanguage='en';
+  view.backdrop.style.backgroundImage='';lastSceneAsset=null;documentCursor=0;documentLanguage='en';
   const restored=lastBackdropBeforeCursor(data,savedSnapshot);
   if(restored){lastSceneAsset=restored;setBackdrop(restored);}
   await next();
@@ -166,13 +208,12 @@ async function reset(resume){
 }
 async function start(){
  try{
-  const response=await fetch('./stories/catalog.json');
-  if(!response.ok)throw Error('CATALOG_FETCH_FAILED');
-  const data=await response.json();catalog=data.stories||[];
+  const data=await readLockedJSON('./stories/catalog.json');catalog=data.stories||[];
   view.select.replaceChildren();
   for(const entry of catalog){const option=document.createElement('option');option.value=entry.id;option.textContent=entry.id+' — '+entry.status;view.select.append(option);}
   const requested=new URLSearchParams(location.search).get('story');
-  if(catalog.some(x=>x.id===requested))view.select.value=requested;
+  if(requested&&!catalog.some(x=>x.id===requested))throw Error('STORY_NOT_REGISTERED:'+requested);
+  if(requested)view.select.value=requested;
   view.select.addEventListener('change',()=>void reset(true));
   document.getElementById('restart').onclick=()=>void reset(false);
   document.getElementById('resume').onclick=()=>void reset(true);

@@ -13,8 +13,8 @@ if len(sha)!=40 or any(c not in "0123456789abcdef" for c in sha):
 root=f"https://rawcdn.githack.com/kwgkw452-collab/Quest/{sha}/"
 prefix=root+"prototype/common-engine-v2-audiofree/"
 targets=[
- (prefix+"play.html","text/html",b"quest-v2.browser.js"),
- (prefix+"play.js","javascript",b"window.QuestV2"),
+ (prefix+"unified.html","text/html",b"runtime-lock"),
+ (prefix+"unified.js","javascript",b"window.QuestV2"),
  (prefix+"quest-v2.browser.js","javascript",b"QuestV2"),
  (prefix+"stories/catalog.json","json",b"S005"),
  (prefix+"stories/S005/story.json","json",b"s005.communication"),
@@ -33,4 +33,4 @@ for url,mime,marker in targets:
  if status!=200 or mime not in header or marker not in data:
   raise AssertionError(f"PREVIEW_ASSET_INVALID: {url}: HTTP{status}, {header}, marker={marker in data}")
  print("PREVIEW_ASSET_OK:",url,"mime:",header,"bytes_checked:",len(data))
-print("HTTPS_STAGING_ASSETS_PASS",prefix+"play.html?story=S005")
+print("HTTPS_STAGING_ASSETS_PASS",prefix+"unified.html?story=S005")

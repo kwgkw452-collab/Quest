@@ -1,0 +1,59 @@
+{
+  "scope": "Known S005–S008 revision incidents; not a claim about every historical client session",
+  "normalRuntimeBaseline": "536be4428ada277608d788b0dd6a26dfbf2cd47f",
+  "findings": [
+    {
+      "kind": "unintegrated_work_is_not_a_semantic_rollback",
+      "commits": ["1ceb6b4ca47255326ffb8a32744327bfe772f9b0", "006d312395e54e377b98a0f0333ef1b63f6acecf"],
+      "file": "engine/controllers/communicative-question-flow-controller.js",
+      "evidence": "The local commit is not an ancestor of PR6 HEAD fcc0f20, but both listed commits contain exactly blob 437d98216bd7323952d6be912e2025624be194f3 for the Flow. The persistence fix was reapplied; different commit ancestry alone does not prove it was lost. PR9 e81b064 is still unmerged and cannot be assumed present in Production.",
+      "verifiedBy": ["git merge-base --is-ancestor 1ceb6b4 fcc0f20", "git show <commit>:<file> | git hash-object --stdin", "GitHub PR9 merged=false"]
+    },
+    {
+      "kind": "superseded_UI_reintroduced",
+      "commits": ["d6f6e3deaec00da435407bcb78ed67b46a07b13d", "e81b06496bf40c9248d1218c94e1546d1208c111"],
+      "files": ["engine/presenters/communicative-question-presenter.js", "docs/S005_CLEAN_REBUILD_V1.md"],
+      "evidence": "d6f6e3d explicitly removes informationQuestion/addLanguageControls and documents common three-action Communication without the earlier five-button additions. e81b064 adds the same Question capture/language-controls logic back. This is an explicit code change between competing specifications, not proof of a Git reset or cache corruption. No equivalent change is made to the current V2."
+    },
+    {
+      "kind": "different_entry_selects_different_implementation",
+      "commits": ["e6150ed577c48de97dda9d57e35443302be9f9bf", "3f54aa7e98bfe62c5d290bec70b82b7c3878b12e", "04989b2e05a075ec26db71200caa3cc438df37f2"],
+      "files": ["prototype/common-engine-v2-audiofree/play.html", "prototype/common-engine-v2-audiofree/play.js", "prototype/common-engine-v2-audiofree/unified.html", "prototype/common-engine-v2-audiofree/unified.js"],
+      "evidence": "e6150ed adds unified.js as a separate file; 3f54aa7 adds an HTML entry loading unified.js while play.html still loads play.js and legacy bridges. Fixing one does not fix the other. 04989b2 redirects current play/journey entries and pins runtime/data hashes. An old immutable SHA URL intentionally remains old; it is not evidence that the current branch reverted.",
+      "limit": "The browser URL/cache of every earlier Director session is not recorded, so this does not attribute all reported occurrences to an entry or cache."
+    },
+    {
+      "kind": "test_and_implementation_used_the_same_wrong_UI_contract",
+      "commits": ["bd75369c936eeef63f1118eddd66ddc764b97ed9", "be8c550cbbfa7e263442fba8ebac7377e1fc2c6c"],
+      "files": ["prototype/common-engine-v2-audiofree/unified.js", "prototype/common-engine-v2-audiofree/unified-hung-mic-browser-smoke.py"],
+      "evidence": "bd75369 changes both renderer and expected controls to Pico Support / 発話する. be8c550 corrects both to 話す / Pico Support following the Director correction. A green test using the same incorrect specification cannot establish the approved labels/order.",
+      "approvalRecord": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7428012176"
+    },
+    {
+      "kind": "measured_height_did_not_prove_picture_visibility",
+      "commits": ["d7e9332a0ccd20c3a4ce01d149f5b6b36fa34b05", "61b6956dfcd66134612e559b73942f643e3aecef", "16c214ebc0c5aca2cdcfe33105f038bb501ffac6"],
+      "files": ["prototype/common-engine-v2-audiofree/unified.css", "prototype/common-engine-v2-audiofree/stories/S008/browser-smoke.py"],
+      "evidence": "Before 61b6956 the backdrop fills the frame and the panel overlays its bottom; the 108/140 constants remain identical in the restoration diff. 16c214e changes the test to measure .game separately and assert that backdrop.bottom clears dialogue.top. Height-only PASS did not prove character feet were visible."
+    },
+    {
+      "kind": "approved_question_change_not_implemented",
+      "commits": ["e40872a8b441e480dea4d6411472b5bedcc72146", "4fc24301c6a508904d8419e048b2b11b14fbfe6f", "91f6a9ceb5d797806c609ccf43d8039cfaa14878", "536be4428ada277608d788b0dd6a26dfbf2cd47f"],
+      "files": ["prototype/common-engine-v2-audiofree/stories/S008/story.json", "prototype/common-engine-v2-audiofree/stories/S008/qa-corpus.json", "prototype/common-engine-v2-audiofree/stories/S008/story.test.cjs"],
+      "evidence": "91f6a9c and 536be44 use identical S008 Story blob 23c93390d342ad42c07b62b9000f74c463cdb1d6. Q6 Are you the monster?, Q7 Can you help us?, Q8 We learned a lot. were never replaced in that ancestry. 4fc2430's approval explicitly excluded Communication; 91f6a9c revised Q5 and other dialogue while leaving these models old. The test compares Story against qa-corpus, which repeats the same old models and DIRECTOR_LOCK label. It does not compare against the latest approval comment.",
+      "approvalRecord": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7451725030"
+    }
+  ],
+  "minimalPreventionBeforeQuestionEdits": {
+    "approvalFixture": "prototype/common-engine-v2-audiofree/stories/S008/approved-q6-q8.json",
+    "test": "prototype/common-engine-v2-audiofree/stories/S008/approved-q6-q8.test.cjs",
+    "beforeDataEdit": "3 question assertions FAIL on the old source; immutable runtime/UI/Graphic and scene assertion PASS",
+    "scope": "Use the existing Node CI entry and existing LOCK. No engine, renderer, CSS or Graphic changes. Only the S008 hash in the existing release metadata may be refreshed.",
+    "futureStoryProcedure": [
+      "Start from the accepted engine SHA; retain the existing LOCK instead of copying old shared files into a Story branch.",
+      "Record approval URL and literal authored outcomes independently of the current Story/corpus; demonstrate that omitted changes fail before implementation.",
+      "Verify approval -> actual Story fields -> implementation commit/blob -> delivered fixed-SHA URL. A conversation approval or a green old corpus is not implementation completion.",
+      "Keep one active delivery SHA; mark superseded URLs historical. Keep superseded UI requirements distinct from the active contract.",
+      "Use the existing trusted-base LOCK and an independently managed required check for Story-only branches. Administrator enforcement is not established by a self-authored manifest or green diagnostic run."
+    ]
+  }
+}

@@ -1,5 +1,12 @@
 # Current governing addendum — 2026-12-02 (QA61-01)
 
+
+## Director再検収による発話操作の確定
+
+[PR #64の正式指示](https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7428012176) を適用する。共通プレイヤーの会話問題ではゲーム枠内に左「話す」、右「ピコサポート」の2ボタンを置く。認識中は位置と名称を保ち、「話す」だけを無効化する。「冒険に戻る」はゲーム枠下に置く。
+
+高さは1560px幅換算で通常台詞・Support0が108px、Support1〜3・認識結果のフィードバックが140px。認識中は開いているヒントの段階に対応し、Support0は108px、Support1〜3は140px。以下は過去の経緯であり、発話操作と高さはこの項および現行Addendumに従う。
+
 This addendum supersedes conflicting V1.0 sections 2/4/5/7/8 below. Authority: Issue58 and independent Pico approval a870dd1ddf49c4513cf5b438f73b879befa67a0f. The original approval text is preserved below as historical, not current requirements.
 
 - Ordinary Story dialogue, including translation support: 108px / two rows.

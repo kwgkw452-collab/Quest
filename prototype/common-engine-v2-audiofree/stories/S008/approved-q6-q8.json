@@ -1,0 +1,29 @@
+{
+  "baseline": "536be4428ada277608d788b0dd6a26dfbf2cd47f",
+  "approval": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7451725030",
+  "priority": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7451744551",
+  "storyPath": "prototype/common-engine-v2-audiofree/stories/S008/story.json",
+  "questions": {
+    "S008_Q06": {
+      "goalJa": "あなたがドリームモンスターなのですか？",
+      "modelEn": "Are you the dream monster?",
+      "accept": ["Are you the dream monster?", "Are you dream monster?", "Are you a dream monster?", "Are you an dream monster?"],
+      "reject": ["Are you not the dream monster?", "You are not the dream monster."],
+      "notAccept": ["Are you the monster?", "Where is the monster?", "Are you the fisherman?", "dream monster", "Are you the dream monster or the fisherman?"]
+    },
+    "S008_Q07": {
+      "goalJa": "私たちの夢はかないますか？",
+      "modelEn": "Can our dreams come true?",
+      "accept": ["Can our dreams come true?", "Can our dream come true?", "Can dreams come true?", "Our dreams come true.", "Our dream comes true.", "Our dreams can come true.", "Dreams come true.", "A dream comes true.", "Can the dreams come true?", "Can an dream come true?"],
+      "reject": ["Our dreams cannot come true.", "Our dreams can't come true.", "Dreams do not come true.", "Dreams never come true.", "Our dreams won't come true."],
+      "notAccept": ["Can you help us?", "Please help us.", "Dreams.", "Our dreams come false.", "Our dreams come true but never happen.", "banana"]
+    },
+    "S008_Q08": {
+      "goalJa": "私たちもとてもうれしいです。",
+      "modelEn": "We are very happy, too.",
+      "accept": ["We are very happy, too.", "We are happy.", "We are glad.", "I am happy.", "I'm very happy, too.", "I am glad.", "We're also happy.", "We are also very glad.", "We are glad also.", "Me, too.", "Me too"],
+      "reject": ["We are not happy.", "I am not glad.", "We aren't happy.", "I'm never happy.", "We are happy, not glad."],
+      "notAccept": ["We learned a lot.", "You are happy.", "They are glad.", "Happy.", "Me.", "banana"]
+    }
+  }
+}

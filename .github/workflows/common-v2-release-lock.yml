@@ -1,0 +1,30 @@
+name: Common V2 release LOCK
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  release-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check candidate with the base branch's existing LOCK
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+        shell: bash
+        run: |
+          git fetch origin "$HEAD_SHA"
+          if test -f .github/engine-lock/certified.json; then
+            node .github/engine-lock/check.cjs "$BASE_SHA" "$HEAD_SHA"
+          else
+            echo 'Bootstrap candidate only. Independent QA/Director approval and administrator enforcement are still required.'
+            git checkout --detach "$HEAD_SHA"
+            node .github/engine-lock/check.cjs "$HEAD_SHA" "$HEAD_SHA"
+            node --test .github/engine-lock/self-test.cjs
+          fi

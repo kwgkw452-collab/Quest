@@ -42,7 +42,7 @@ window.SpeechRecognition=class {{
  abort(){{this.onend?.();}}
 }};
 """)
-        url=f"http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/play.html?story=S007"
+        url=f"http://127.0.0.1:{server.server_port}/prototype/common-engine-v2-audiofree/legacy-play.html?story=S007"
         page.goto(url, wait_until="load")
         page.get_by_role("button", name="次へ").wait_for(timeout=15000)
         hints = 0

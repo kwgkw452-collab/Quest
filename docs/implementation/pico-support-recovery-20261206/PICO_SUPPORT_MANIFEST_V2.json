@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "date": "2026-12-06",
+  "task": "PICO_SUPPORT_DIRECTOR_RESTORATION",
+  "status": "CONTRACT_LOCKED_IMPLEMENTATION_REQUESTED_FINAL_QA_HOLD",
+  "repository": "kwgkw452-collab/Quest",
+  "production": "s005-fixed-195-stage-clean-test",
+  "targetPR": 64,
+  "targetBranch": "fix/pico-speech-controls-20261205",
+  "baseline": {
+    "candidate": "b96192f1a8be400a4fea9578e9caac24ca9d670d",
+    "contractCommit": "8bcbf84e1950378b38de00f5f3fa094dbcd6cada",
+    "normalPicoPR59": "a870dd1ddf49c4513cf5b438f73b879befa67a0f",
+    "certifiedEngine": "c8ec26ecdc9a91961b2d9c7077a44928ad701299"
+  },
+  "contract": "docs/implementation/pico-support-recovery-20261206/PICO_SUPPORT_CONTRACT_V2.md",
+  "inheritedContracts": [
+    "docs/implementation/pico-engine-restore-20261206/RESTORATION_SPEC.md",
+    "docs/implementation/pico-engine-restore-20261206/RESTORATION_MANIFEST.json"
+  ],
+  "authorizedProductFiles": [
+    "prototype/common-engine-v2-audiofree/unified.js",
+    "prototype/common-engine-v2-audiofree/unified.css",
+    "prototype/common-engine-v2-audiofree/unified.html"
+  ],
+  "verifiedExpectations": {
+    "ordinaryStory": "2 buttons [次へ,ピコサポート] -> 4 buttons [次へ,英文を見る,日本語を見る,もう一度聞く]",
+    "communication": "2 in-stage buttons [話す,ピコサポート] + separate utility [冒険に戻る]",
+    "support": "0->1->2->3->3, reset on next question",
+    "skip": "skip unsolved Communication and advance to next authored dialogue; usable during listening and failures",
+    "layout": "normal 108/720 and support/recognition 140/720 without graphic-only shrink"
+  },
+  "prohibited": [
+    "S001-S004",
+    "Story Graphic Dialogue",
+    "Audio Voice Speech Judge Save",
+    "runner.cjs communication.cjs quest-v2.browser.js",
+    "MASTER spec or manifest",
+    "LOCK and existing test expectations",
+    "production merge",
+    "force push",
+    "new engine or story-specific exceptions"
+  ],
+  "acceptance": "All four Stories S005-S008, 42 questions, actual DOM button interaction, skip to next authored dialogue, old ASR invalidation, proportional safe area, Save resume. No existing tests or criteria modified; independent QA and Director final HOLD.",
+  "output": "Exact SHA, four immutable playable URLs, proof, tests, outstanding HOLDs, request independent QA"
+}

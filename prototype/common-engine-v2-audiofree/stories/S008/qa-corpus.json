@@ -285,49 +285,52 @@
     },
     {
       "id": "S008_Q06",
-      "goalJa": "あなたがそのモンスターですか？",
-      "modelEn": "Are you the monster?",
+      "goalJa": "あなたがドリームモンスターなのですか？",
+      "modelEn": "Are you the dream monster?",
       "hints": [
-        "「あなたは〜ですか」は Are you ...? だよ。",
-        "Are you の後に the monster を続けよう。",
-        "Are you the monster?（あなたがそのモンスターですか？）"
+        "相手が誰かを確認するときは Are you ...?。「夢」は dream だよ。",
+        "Are you の後に the dream monster を続けよう。",
+        "Are you the dream monster?（あなたがドリームモンスターなのですか？）"
       ],
       "rule": {
         "accept": [
-          "Are you the monster?"
+          "Are you the dream monster?"
         ],
         "excludeExact": [
           "Where is the monster?",
           "Are you the fisherman?"
         ],
         "fullPatterns": [
-          "(?:are you (?:(?:a|an|the) )?monster)"
+          "(?:are you (?:(?:a|an|the) )?dream monster)"
+        ],
+        "rejectPatterns": [
+          "(?:.*\\b(?:not|never|cannot|no|aren t|isn t|wasn t|weren t)\\b.*)"
         ]
       },
       "approval": {
-        "goalAndModel": "DIRECTOR_LOCK",
-        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+        "goalAndModel": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7451725030",
+        "alternativesAndRule": "APPROVED_SCOPE_INDEPENDENT_CASES_IN_approved-q6-q8.json"
       },
       "acceptCandidates": [
-        "Are you the monster?",
-        "Are you monster?",
-        "Are you a monster?",
-        "Are you an monster?"
+        "Are you the dream monster?",
+        "Are you dream monster?",
+        "Are you a dream monster?",
+        "Are you an dream monster?"
       ],
       "rejectCandidates": [
         "Where is the monster?",
         "Are you the fisherman?"
       ],
       "unknownCandidates": [
-        "monster",
+        "dream monster",
         "You?",
         "",
         "banana",
-        "I do not are you the monster",
-        "Are you the monster but I do not mean it"
+        "Are you the monster?",
+        "Are you the dream monster or the fisherman?"
       ],
-      "context": "写真から正体を知り本人に確認。",
-      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "context": "写真から知ったDream Monster本人か確認する。",
+      "candidateReason": "Director承認済みの対象3問。過去コーパスからの自動継承ではなく承認記録と独立ケースで照合する。",
       "picoSequence": [
         1,
         2,
@@ -338,101 +341,101 @@
     },
     {
       "id": "S008_Q07",
-      "goalJa": "私たちを助けてくれますか？（私たちを助けてください。）",
-      "modelEn": "Can you help us?",
+      "goalJa": "私たちの夢はかないますか？",
+      "modelEn": "Can our dreams come true?",
       "hints": [
-        "相手に頼むときは help us。「私たちを」だよ。",
-        "Can you help ...? に us を続けよう。Please help us. でも伝わるよ。",
-        "Can you help us? / Please help us.（私たちを助けてください。）"
+        "「私たちの夢」は our dreams。「かなう」は come true だよ。",
+        "Can our dreams ...? の後に come true を続けよう。",
+        "Can our dreams come true?（私たちの夢はかないますか？）"
       ],
       "rule": {
         "accept": [
-          "Can you help us?",
-          "Could you help us?",
-          "Please help us.",
-          "Help us, please."
+          "Can our dreams come true?"
         ],
-        "excludeExact": [
-          "Can we help you?",
-          "Do not help us."
+        "fullPatterns": [
+          "(?:(?:can (?:(?:our|a|an|the) )?dreams? come true)|(?:(?:(?:our|a|an|the) )?dreams? (?:(?:can|will) )?comes? true))"
+        ],
+        "rejectPatterns": [
+          "(?:.*\\b(?:not|never|cannot|no|aren t|isn t|wasn t|weren t)\\b.*)"
         ]
       },
       "approval": {
-        "goalAndModel": "DIRECTOR_LOCK",
-        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+        "goalAndModel": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7451725030",
+        "alternativesAndRule": "APPROVED_SCOPE_INDEPENDENT_CASES_IN_approved-q6-q8.json"
       },
       "acceptCandidates": [
-        "Can you help us?",
-        "Could you help us?",
-        "Please help us.",
-        "Help us, please."
+        "Can our dreams come true?",
+        "Can our dream come true?",
+        "Our dreams come true.",
+        "Dreams come true."
       ],
       "rejectCandidates": [
-        "Can we help you?",
-        "Do not help us."
+        "Our dreams cannot come true.",
+        "Dreams never come true."
       ],
       "unknownCandidates": [
-        "help",
-        "Help me.",
+        "dreams",
+        "Can you help us?",
         "",
         "banana",
-        "I do not can you help us",
-        "Can you help us but I do not mean it"
+        "Please help us.",
+        "Our dreams come false."
       ],
-      "context": "主人公たちの夢について助けを求める。",
-      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "context": "私たちの夢がかなうか尋ねる。",
+      "candidateReason": "Director承認済みの対象3問。過去コーパスからの自動継承ではなく承認記録と独立ケースで照合する。",
       "picoSequence": [
         1,
         2,
         3,
         3
       ],
-      "resetOnNextQuestion": true,
-      "alternativeModelEn": "Please help us."
+      "resetOnNextQuestion": true
     },
     {
       "id": "S008_Q08",
-      "goalJa": "私たちはたくさんのことを学びました。",
-      "modelEn": "We learned a lot.",
+      "goalJa": "私たちもとてもうれしいです。",
+      "modelEn": "We are very happy, too.",
       "hints": [
-        "「学んだ」は learned だよ。",
-        "We learned ... の後に「たくさん」の a lot を続けよう。",
-        "We learned a lot.（私たちはたくさんのことを学びました。）"
+        "相手の気持ちに「私たちも」と答えるときは We と happy を使おう。",
+        "We are very happy の後に「〜も」を表す too を続けよう。",
+        "We are very happy, too.（私たちもとてもうれしいです。）"
       ],
       "rule": {
         "accept": [
-          "We learned a lot.",
-          "We learned many things."
+          "We are very happy, too.",
+          "Me, too."
         ],
-        "excludeExact": [
-          "We learned nothing.",
-          "You learned a lot."
+        "fullPatterns": [
+          "(?:(?:i am|i'm|we are|we're) (?:also )?(?:very )?(?:happy|glad)(?: (?:too|also))?|me too)"
+        ],
+        "rejectPatterns": [
+          "(?:.*\\b(?:not|never|cannot|no|aren t|isn t|wasn t|weren t)\\b.*)"
         ]
       },
       "approval": {
-        "goalAndModel": "DIRECTOR_LOCK",
-        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+        "goalAndModel": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7451725030",
+        "alternativesAndRule": "APPROVED_SCOPE_INDEPENDENT_CASES_IN_approved-q6-q8.json"
       },
       "acceptCandidates": [
-        "We learned a lot.",
-        "We learned many things."
+        "We are very happy, too.",
+        "I am glad."
       ],
       "rejectCandidates": [
-        "We learned nothing.",
-        "You learned a lot."
+        "We are not happy.",
+        "I am not glad."
       ],
       "unknownCandidates": [
-        "learned",
+        "happy",
         "We know.",
         "",
         "banana",
-        "I do not we learned a lot",
-        "We learned a lot but I do not mean it",
-        "We learned lot.",
-        "We learned the lot."
+        "We learned a lot.",
+        "You are happy.",
+        "They are glad.",
+        "Me."
       ],
-      "context": "みんなで学んだことを述べる。",
-      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "context": "Dream Monsterの直前の発話 I'm very happy. に喜びを返す。",
+      "candidateReason": "Director承認済みの対象3問。過去コーパスからの自動継承ではなく承認記録と独立ケースで照合する。",
       "picoSequence": [
         1,
         2,

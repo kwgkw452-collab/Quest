@@ -1,5 +1,8 @@
 'use strict';
 
+// Approved content assertions are separate from the editable question corpus.
+require('./approved-q6-q8.test.cjs');
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
