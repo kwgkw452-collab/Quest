@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "task": "PICO_SUPPORT_RESTORE_PLATFORM_ONLY",
+  "date": "2026-12-06",
+  "status": "AUTHORIZED_IMPLEMENTATION_FINAL_ACCEPTANCE_HOLD",
+  "repository": "kwgkw452-collab/Quest",
+  "targetPR": 64,
+  "production": "s005-fixed-195-stage-clean-test",
+  "base": "03b1f23f0f3cceb24a6fd15478a859e7e559a5c8",
+  "authority": "Director explicit latest chat authorization; limited to this restoration",
+  "spec": "docs/implementation/pico-engine-restore-20261206/RESTORATION_SPEC.md",
+  "governingContract": {
+    "commit": "7a8e4f903053c51185cc7275942aeab371cc4bc5",
+    "path": "docs/STORY_IMPLEMENTATION_CONTRACT.md"
+  },
+  "existingManifest": {
+    "commit": "808568b4a178786b0e6c0b4f7052581cf39e5049",
+    "path": "docs/MASTER_MANIFEST.md",
+    "modified": false
+  },
+  "references": {
+    "workingPico": "a870dd1ddf49c4513cf5b438f73b879befa67a0f",
+    "certifiedEngine": "c8ec26ecdc9a91961b2d9c7077a44928ad701299",
+    "lockImplementation": "b14b3ecee6181b56d034d52037ea374c54eada1c"
+  },
+  "allowedProductFiles": [
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.css",
+      "baseBlob": "edde90c23160b6a98ac1dfaea4308d5ce109bc31",
+      "scope": "approved proportional dialogue height; full Graphic frame; no other redesign"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.js",
+      "baseBlob": "9c36ff5514039a6f32b5e2925627d65f60499351",
+      "scope": "restore existing declarative Pico action rendering and shared session-safe control/return lifecycle; preserve core and ordinary dialogue"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.html",
+      "scope": "existing SRI and runtime-lock digests for authorized css/js only; no layout/data changes"
+    }
+  ],
+  "documentationFiles": [
+    "docs/implementation/pico-engine-restore-20261206/RESTORATION_SPEC.md",
+    "docs/implementation/pico-engine-restore-20261206/RESTORATION_MANIFEST.json"
+  ],
+  "newTestsAndEvidence": "outside repository; existing tests and expectations immutable",
+  "prohibited": [
+    "Story and catalog",
+    "Graphic",
+    "Audio",
+    "S001-S004",
+    "MASTER_SPEC",
+    "MASTER_MANIFEST",
+    "existing contract",
+    "LOCK checker, manifest, workflow and recertification",
+    "test criteria",
+    "Speech/Judge/Save/runner/communication core",
+    "new engine or Story exceptions",
+    "Production merge or push",
+    "force push"
+  ],
+  "acceptance": "RESTORATION_SPEC.md; all four stories; actual return after speech; distinguish mocked ASR from real microphone; final independent QA and Director HOLD",
+  "lockPolicy": "dedicated engine candidate only; existing Story LOCK is expected to reject engine edits; do not bypass, rehash or claim certification"
+}
