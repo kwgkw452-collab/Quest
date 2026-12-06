@@ -41,11 +41,13 @@ def capture(page, name):
 
 
 def verify_frame(page, reference_height):
-    stage = page.locator('#backdrop').bounding_box()
+    stage = page.locator('.game').bounding_box()
+    backdrop = page.locator('#backdrop').bounding_box()
     dialogue = page.locator('#dialogue').bounding_box()
     assert abs(stage['height'] - stage['width'] * 720 / 1560) <= 1.5, stage
     assert abs(dialogue['height'] - stage['width'] * reference_height / 1560) <= 1, dialogue
     assert abs(dialogue['y'] + dialogue['height'] - stage['y'] - stage['height']) <= 1
+    assert abs(backdrop['y'] + backdrop['height'] - dialogue['y']) < 0.1
 
 
 def wait_event(page, kind, previous):
