@@ -18,7 +18,7 @@ const view={backdrop:document.getElementById('backdrop'),dialogue:document.getEl
 let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0;
 const showStatus=s=>{view.status.textContent=s;};
 const setText=(main,secondary='')=>{view.text.textContent=main;view.support.textContent=secondary;};
-const clearButtons=()=>{view.actions.replaceChildren();view.questionReturn.hidden=true;};
+const clearButtons=()=>{view.actions.replaceChildren();view.questionReturn.hidden=true;view.questionReturn.onclick=null;};
 const addButton=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',action);view.actions.append(b);return b;};
 const report=e=>{view.log.textContent+=JSON.stringify(e)+'\n';view.log.scrollTop=view.log.scrollHeight;};
 const error=e=>{report({error:String(e)});setText('エラー：'+String(e?.message||e));clearButtons();addButton('保存地点から再試行',()=>void reset(true));};
@@ -39,20 +39,37 @@ function lastBackdropBeforeCursor(pack,snapshot){
  }
  return backdrop;
 }
-function returnFromQuestion(){
- if(runner?.state().status!=='QUESTION')return;
- ++speechRequest;
- paint(runner.leaveQuestion());
-}
+// PR #59: the communication view owns the available actions.
+// Keep the approved two in-game slots; return uses the existing utility control.
+const questionActions={
+ talk:['話す',()=>void speech()],
+ stop:['話す',null],
+ support:['ピコサポート',()=>{interruptSpeech();paint(runner.support());}],
+ return:['冒険に戻る',()=>{++speechRequest;paint(runner.leaveQuestion());}]
+};
 function paintQuestion(v){
  view.dialogue.className=v.layoutMode;
  setText(v.goalJa,v.displayText);
  view.support.scrollTop=0;
  clearButtons();
- const talk=addButton('話す',()=>void speech());
- talk.disabled=v.state==='LISTENING';
- addButton('ピコサポート',()=>{interruptSpeech();paint(runner.support());});
- view.questionReturn.hidden=false;
+ const owner=runner,epoch=sessionEpoch,cursor=owner.state();
+ const isCurrent=()=>{
+  if(epoch!==sessionEpoch||owner!==runner)return false;
+  const state=owner.state();
+  return state.status==='QUESTION'&&state.scene===cursor.scene&&state.index===cursor.index;
+ };
+ for(const action of v.actions){
+  const [label,handler]=questionActions[action];
+  const invoke=()=>{if(!isCurrent()||!handler)return;try{handler();}catch(e){error(e);}};
+  if(action==='return'){
+   view.questionReturn.textContent=label;
+   view.questionReturn.onclick=invoke;
+   view.questionReturn.hidden=false;
+  }else{
+   const button=addButton(label,invoke);
+   button.disabled=!handler;
+  }
+ }
 }
 function paintDialogueLine(event){
  const english=(event.speaker?event.speaker+'：':'')+event.text;
@@ -93,7 +110,6 @@ function checkpoint(event){
 }
 function paint(event){
  report(event);if(event.type==='stale')return;checkpoint(event);
- view.questionReturn.hidden=true;
  const state=runner.state();
  showStatus('Scene: '+state.scene+' / '+state.status+' / マイク: '+(recognizer.isSupported()?'対応':'非対応')+' / 音楽・Voice: OFF');
  if(event.type==='line'){paintDialogueLine(event);return;}
@@ -141,7 +157,6 @@ async function reset(resume){
  const previousRecognizer=recognizer;
  // A Story change invalidates old controls before the new pack finishes loading.
  runner=null;store=null;recognizer=null;
- view.questionReturn.hidden=true;
  view.log.textContent='';
  clearButtons();setText('Storyを読み込み中…');
  showStatus('Story: LOADING / 音楽・Voice: OFF');
@@ -185,7 +200,6 @@ async function start(){
   if(requested&&!catalog.some(x=>x.id===requested))throw Error('STORY_NOT_REGISTERED:'+requested);
   if(requested)view.select.value=requested;
   view.select.addEventListener('change',()=>void reset(true));
-  view.questionReturn.onclick=returnFromQuestion;
   document.getElementById('restart').onclick=()=>void reset(false);
   document.getElementById('resume').onclick=()=>void reset(true);
   await reset(true);
