@@ -600,6 +600,11 @@
       "gitBlob": "1a6b56f8773cb928789a137426e8357589611842"
     },
     {
+      "path": "docs/qa/S008_REVISION_PROVENANCE.json",
+      "mode": "100644",
+      "gitBlob": "fe379b83a2e36f8fac5fa2426fb95def7f0115ce"
+    },
+    {
       "path": "docs/qa/v2-monster-bridge/REPORT.md",
       "mode": "100644",
       "gitBlob": "7f28a63aa699f575d1ce6515ed07725b374800b9"
@@ -1740,6 +1745,16 @@
       "gitBlob": "9e15fcda140511161e6124e6e619990fc6a6e3a1"
     },
     {
+      "path": "prototype/common-engine-v2-audiofree/stories/S008/approved-q6-q8.json",
+      "mode": "100644",
+      "gitBlob": "452c4a3626e5d3521ace2d2e41a578c0105fa6dc"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S008/approved-q6-q8.test.cjs",
+      "mode": "100644",
+      "gitBlob": "9ba761c2c3d491843954b32bdfcb3b9346a8f019"
+    },
+    {
       "path": "prototype/common-engine-v2-audiofree/stories/S008/browser-smoke.py",
       "mode": "100644",
       "gitBlob": "3a1c1027f1d020462f894c0f4e4e3d8fd31b9802"
@@ -1747,17 +1762,17 @@
     {
       "path": "prototype/common-engine-v2-audiofree/stories/S008/qa-corpus.json",
       "mode": "100644",
-      "gitBlob": "d560d02f9bdec311e915db4240e737c1943b8785"
+      "gitBlob": "410759d9b8335287ce822d6beb7c2d87dc313168"
     },
     {
       "path": "prototype/common-engine-v2-audiofree/stories/S008/story.json",
       "mode": "100644",
-      "gitBlob": "23c93390d342ad42c07b62b9000f74c463cdb1d6"
+      "gitBlob": "4b4bc1373dca987f3d2f9ed0de2db26d1b1207dc"
     },
     {
       "path": "prototype/common-engine-v2-audiofree/stories/S008/story.test.cjs",
       "mode": "100644",
-      "gitBlob": "ab0862ac6981c17899898d544290d08bcee64895"
+      "gitBlob": "e7ab4ecc8b5711ef8c2b8543c0896bf78765855f"
     },
     {
       "path": "prototype/common-engine-v2-audiofree/stories/catalog.json",
@@ -1822,7 +1837,7 @@
     {
       "path": "prototype/common-engine-v2-audiofree/unified.html",
       "mode": "100644",
-      "gitBlob": "07734415b6e4546112b4f4702a588bed7a5aee91"
+      "gitBlob": "8c2a47ee25518ddab5261235cde781d11637cc76"
     },
     {
       "path": "prototype/common-engine-v2-audiofree/unified.js",
@@ -2789,5 +2804,16 @@
       "mode": "100644",
       "gitBlob": "7d251eec32eec1c0b5f5ae902fd57db5701e28e1"
     }
-  ]
+  ],
+  "contentRevision": {
+    "runtimeBaseline": "536be4428ada277608d788b0dd6a26dfbf2cd47f",
+    "approval": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7451725030",
+    "implementationCommit": "7eb629a73ef266e5d4daa0dc294afde2f163f897",
+    "storyBlob": "4b4bc1373dca987f3d2f9ed0de2db26d1b1207dc",
+    "onlyQuestions": [
+      "S008_Q06",
+      "S008_Q07",
+      "S008_Q08"
+    ]
+  }
 }
