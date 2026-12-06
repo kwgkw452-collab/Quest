@@ -8,6 +8,14 @@ header h1{font-size:1.35rem;margin:.3rem 0}
 .warning{font-size:.9rem;color:#ffda96}
 select,button{font:inherit;padding:9px 12px;border-radius:8px}
 select{margin:4px 0 12px;max-width:100%;background:#27374b;color:#fff}
+/* Reserve rescue's row and page margins before sizing the whole 13:6 Stage.
+   This is one scale for Graphic + Dialogue, not a Graphic-only reduction. */
+.play-surface{
+ width:min(100%,calc((100vh - 80px)*13/6));
+ width:min(100%,calc((100dvh - 80px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*13/6));
+ margin-inline:auto;display:grid;gap:8px;scroll-margin-block:12px;
+}
+#question-return{justify-self:end;min-height:44px}
 .game{
   position:relative;width:100%;aspect-ratio:13/6;
   background:#192539;overflow:hidden;border-radius:10px;

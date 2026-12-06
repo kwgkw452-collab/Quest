@@ -15,11 +15,21 @@ async function readLockedJSON(relative){
  return JSON.parse(new TextDecoder().decode(bytes));
 }
 const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),questionReturn:document.getElementById('question-return'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
+// Stage and its independent rescue control share one viewport-sized surface.
+// Scrolling an individual dialogue button must not strand rescue off-screen.
+const surface=document.createElement('div'),stage=view.dialogue.closest('.game');
+surface.className='play-surface';
+stage.before(surface);
+surface.append(stage,view.questionReturn);
+view.questionReturn.removeAttribute('style');
 let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0,controlsEpoch=0;
+const revealQuestionSurface=()=>{if(runner?.state().status==='QUESTION')surface.scrollIntoView({block:'nearest',inline:'nearest'});};
+new ResizeObserver(revealQuestionSurface).observe(surface);
+window.addEventListener('resize',revealQuestionSurface);
 const showStatus=s=>{view.status.textContent=s;};
 const setText=(main,secondary='')=>{view.text.textContent=main;view.support.textContent=secondary;};
 // Retire every rendered control, including captured utility callbacks, on repaint.
-const clearButtons=()=>{++controlsEpoch;view.actions.replaceChildren();view.questionReturn.hidden=true;view.questionReturn.style.display='none';view.questionReturn.onclick=null;};
+const clearButtons=()=>{++controlsEpoch;view.actions.replaceChildren();view.questionReturn.hidden=true;view.questionReturn.onclick=null;};
 const addButton=(label,action)=>{const generation=controlsEpoch,b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>{if(generation===controlsEpoch&&b.isConnected&&!b.disabled)action();});view.actions.append(b);return b;};
 const report=e=>{view.log.textContent+=JSON.stringify(e)+'\n';view.log.scrollTop=view.log.scrollHeight;};
 const error=e=>{report({error:String(e)});setText('エラー：'+String(e?.message||e));clearButtons();addButton('保存地点から再試行',()=>void reset(true));};
@@ -59,28 +69,22 @@ function paintQuestion(v){
   const state=owner.state();
   return state.status==='QUESTION'&&state.scene===cursor.scene&&state.index===cursor.index;
  };
- // Communication always has exactly two in-stage controls. The rescue button is
- // rendered separately whenever the current runner is in QUESTION, independently
- // from the optional action list returned by the communication view.
+ // Preserve PR #59's declared action ownership, with rescue outside the Stage.
  for(const action of v.actions){
-  if(action==='return')continue;
   const pair=questionActions[action];
   if(!pair)continue;
   const [label,handler]=pair;
-  const invoke=()=>{if(!isCurrent()||!handler)return;try{handler();}catch(e){error(e);}};
-  const button=addButton(label,invoke);
-  button.disabled=!handler;
+  const invoke=()=>{if(!isCurrent()||!handler||(action==='return'&&view.questionReturn.onclick!==invoke))return;try{handler();}catch(e){error(e);}};
+  if(action==='return'){
+   view.questionReturn.textContent=label;
+   view.questionReturn.onclick=invoke;
+   view.questionReturn.hidden=false;
+  }else{
+   const button=addButton(label,invoke);
+   button.disabled=!handler;
+  }
  }
- const rescue=()=>{
-  if(!isCurrent()||view.questionReturn.onclick!==rescue)return;
-  try{++speechRequest;paint(owner.leaveQuestion());}catch(e){error(e);}
- };
- view.questionReturn.textContent='冒険に戻る';
- view.questionReturn.setAttribute('aria-label','冒険に戻る（問題をスキップ）');
- view.questionReturn.onclick=rescue;
- view.questionReturn.hidden=false;
- view.questionReturn.style.display='block';
- view.questionReturn.style.visibility='visible';
+ revealQuestionSurface();
 }
 function paintDialogueLine(event){
  const english=(event.speaker?event.speaker+'：':'')+event.text;
