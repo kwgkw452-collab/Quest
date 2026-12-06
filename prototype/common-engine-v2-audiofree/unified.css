@@ -17,7 +17,8 @@ select{margin:4px 0 12px;max-width:100%;background:#27374b;color:#fff}
 }
 #question-return{justify-self:end;min-height:44px}
 .game{
-  position:relative;width:100%;aspect-ratio:13/6;
+  /* The 1560x720 coordinate space excludes the one-pixel frame. */
+  box-sizing:content-box;position:relative;width:calc(100% - 2px);aspect-ratio:13/6;
   background:#192539;overflow:hidden;border-radius:10px;
   border:1px solid #43536a;container-type:inline-size;
 }
