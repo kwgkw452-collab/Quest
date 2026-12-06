@@ -1745,6 +1745,26 @@
       "gitBlob": "ef4b14461a275465f2c3d06f8d46f271eb67a0eb"
     },
     {
+      "path": "prototype/common-engine-v2-audiofree/stories/S008-master/materials-lock.json",
+      "mode": "100644",
+      "gitBlob": "18ecf0bc7e353cb87a243f0d0d811bcbcb034dc6"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S008-master/play-browser.py",
+      "mode": "100644",
+      "gitBlob": "9f550f6162d5511f1d73e9360bd849172e7d7e70"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S008-master/story.json",
+      "mode": "100644",
+      "gitBlob": "4b4bc1373dca987f3d2f9ed0de2db26d1b1207dc"
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories/S008-master/story.test.cjs",
+      "mode": "100644",
+      "gitBlob": "02ac75d3389b59e79ca957e8021f01ab1008152a"
+    },
+    {
       "path": "prototype/common-engine-v2-audiofree/stories/S008/QA-HANDOFF.md",
       "mode": "100644",
       "gitBlob": "9e15fcda140511161e6124e6e619990fc6a6e3a1"
@@ -1782,7 +1802,7 @@
     {
       "path": "prototype/common-engine-v2-audiofree/stories/catalog.json",
       "mode": "100644",
-      "gitBlob": "c10ae9de1276d958b3d4555697dcb787990c7e39"
+      "gitBlob": "df0a9972167e12a2421c27600c2940b06abdb743"
     },
     {
       "path": "prototype/common-engine-v2-audiofree/stories/generate-legacy-cursors.cjs",
@@ -1842,7 +1862,7 @@
     {
       "path": "prototype/common-engine-v2-audiofree/unified.html",
       "mode": "100644",
-      "gitBlob": "58dea3dc6a3e917a73e8db8a914fc5dfe5de2d7c"
+      "gitBlob": "90b06976cefeb432d806125ca50f0607fabe5804"
     },
     {
       "path": "prototype/common-engine-v2-audiofree/unified.js",
@@ -2829,5 +2849,14 @@
     "supportAndFeedback": "19.444444444444444%",
     "graphicFrame": "full and state-invariant",
     "verification": "Chromium PC and iPhone-equivalent portrait/landscape; not physical-device or independent QA approval"
+  },
+  "newStoryRegistration": {
+    "id": "S008",
+    "runtimeMaster": "290a645baadef70fc3534a5e64e50ef62df843de",
+    "sourceMaster": "03b1f23f0f3cceb24a6fd15478a859e7e559a5c8",
+    "storyBlob": "4b4bc1373dca987f3d2f9ed0de2db26d1b1207dc",
+    "package": "prototype/common-engine-v2-audiofree/stories/S008-master/story.json",
+    "implementationCommit": "4258a5e565aca83a9945d1b5e387a72c97e5400e",
+    "approval": "https://github.com/kwgkw452-collab/Quest/pull/64#issuecomment-7454506302"
   }
 }
