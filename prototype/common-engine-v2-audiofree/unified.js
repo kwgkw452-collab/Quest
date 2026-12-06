@@ -15,11 +15,12 @@ async function readLockedJSON(relative){
  return JSON.parse(new TextDecoder().decode(bytes));
 }
 const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),questionReturn:document.getElementById('question-return'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
-let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0;
+let catalog=[],runner=null,store=null,recognizer=null,documentCursor=0,documentLanguage='en',lastSceneAsset=null,sessionEpoch=0,advanceBusy=false,speechRequest=0,controlsEpoch=0;
 const showStatus=s=>{view.status.textContent=s;};
 const setText=(main,secondary='')=>{view.text.textContent=main;view.support.textContent=secondary;};
-const clearButtons=()=>{view.actions.replaceChildren();view.questionReturn.hidden=true;view.questionReturn.onclick=null;};
-const addButton=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',action);view.actions.append(b);return b;};
+// Retire every rendered control, including captured utility callbacks, on repaint.
+const clearButtons=()=>{++controlsEpoch;view.actions.replaceChildren();view.questionReturn.hidden=true;view.questionReturn.onclick=null;};
+const addButton=(label,action)=>{const generation=controlsEpoch,b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>{if(generation===controlsEpoch&&b.isConnected&&!b.disabled)action();});view.actions.append(b);return b;};
 const report=e=>{view.log.textContent+=JSON.stringify(e)+'\n';view.log.scrollTop=view.log.scrollHeight;};
 const error=e=>{report({error:String(e)});setText('エラー：'+String(e?.message||e));clearButtons();addButton('保存地点から再試行',()=>void reset(true));};
 function setBackdrop(asset){
@@ -52,15 +53,15 @@ function paintQuestion(v){
  setText(v.goalJa,v.displayText);
  view.support.scrollTop=0;
  clearButtons();
- const owner=runner,epoch=sessionEpoch,cursor=owner.state();
+ const owner=runner,epoch=sessionEpoch,generation=controlsEpoch,cursor=owner.state();
  const isCurrent=()=>{
-  if(epoch!==sessionEpoch||owner!==runner)return false;
+  if(epoch!==sessionEpoch||owner!==runner||generation!==controlsEpoch)return false;
   const state=owner.state();
   return state.status==='QUESTION'&&state.scene===cursor.scene&&state.index===cursor.index;
  };
  for(const action of v.actions){
   const [label,handler]=questionActions[action];
-  const invoke=()=>{if(!isCurrent()||!handler)return;try{handler();}catch(e){error(e);}};
+  const invoke=()=>{if(!isCurrent()||!handler||(action==='return'&&view.questionReturn.onclick!==invoke))return;try{handler();}catch(e){error(e);}};
   if(action==='return'){
    view.questionReturn.textContent=label;
    view.questionReturn.onclick=invoke;
