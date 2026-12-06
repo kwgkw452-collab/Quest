@@ -1,7 +1,6 @@
-/* Eigo DE Quest V2: one reference-stage UI for every Story.
-   Heights are REFERENCE (1560x720) pixels, not device CSS pixels.
-   108/1560*100 = 6.9230769 cqw; 140/1560*100 = 8.9743589 cqw.
-   The game and dialogue scale as ONE stage; no portrait-specific relocation. */
+/* Shared V2: dialogue height is a fraction of the full Graphic frame.
+   Normal/Support0: 15%; Support1–3/recognition feedback: 140/720.
+   Graphic and dialogue share one 13:6 stage and one scale. */
 *{box-sizing:border-box}
 body{background:#0c1523;color:#f5f8ff;font:16px/1.5 system-ui,sans-serif;margin:0}
 main{max-width:1584px;margin:auto;padding:12px}
@@ -15,11 +14,9 @@ select{margin:4px 0 12px;max-width:100%;background:#27374b;color:#fff}
   border:1px solid #43536a;container-type:inline-size;
 }
 #backdrop{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}
-#backdrop:has(+ #dialogue){bottom:6.9230769cqw}
-#backdrop:has(+ #dialogue.threeRow){bottom:8.9743589cqw}
 #dialogue{
  position:absolute;bottom:0;left:3%;right:3%;
- height:6.9230769cqw;min-height:6.9230769cqw;max-height:6.9230769cqw;
+ height:15%;min-height:15%;max-height:15%;
  background:rgba(7,15,30,.94);display:grid;
  /* Dialogue/secondary documents retain their two-row layout; questions own full-width rows. */
  grid-template-columns:fit-content(55%) minmax(0,1fr);
@@ -28,7 +25,7 @@ select{margin:4px 0 12px;max-width:100%;background:#27374b;color:#fff}
  overflow:hidden;
 }
 #dialogue.threeRow{
- height:8.9743589cqw;min-height:8.9743589cqw;max-height:8.9743589cqw;
+ height:19.444444444444444%;min-height:19.444444444444444%;max-height:19.444444444444444%;
  grid-template-columns:minmax(0,1fr);
  grid-template-rows:auto minmax(0,1fr) auto;
  padding-block:0.1282051cqw;row-gap:0.1282051cqw;
