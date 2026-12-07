@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "repository": "kwgkw452-collab/Quest",
+  "productionBranch": "s005-fixed-195-stage-clean-test",
+  "policy": "FAIL_CLOSED",
+  "versions": [
+    {
+      "id": "engine-v2-certified",
+      "sha": "c8ec26ecdc9a91961b2d9c7077a44928ad701299",
+      "kind": "certified-baseline",
+      "qa": "PASS",
+      "director": "NOT_A_PRODUCTION_MERGE_APPROVAL",
+      "note": "S005-S007 non-audio engine QA reference; not blanket authorization for later changes"
+    },
+    {
+      "id": "pico-support-working-reference",
+      "sha": "a870dd1ddf49c4513cf5b438f73b879befa67a0f",
+      "kind": "historical-reference",
+      "qa": "UNVERIFIED",
+      "director": "HOLD"
+    },
+    {
+      "id": "pico-restore-contract-20261206",
+      "sha": "b1204824a736dbf5868be0a049d7447ee1fc1796",
+      "kind": "contract",
+      "qa": "NOT_APPLICABLE",
+      "director": "AUTHORIZATION_LIMITED_TO_PR64"
+    },
+    {
+      "id": "pico-restore-pr64-v3",
+      "sha": "2e73dbd76dc280dfcfae205dd4f62a15cf5736f3",
+      "kind": "candidate",
+      "pr": 64,
+      "qa": "HOLD",
+      "director": "HOLD",
+      "note": "Observed 2026-12-08; never treat candidate test PASS as independent QA certification"
+    }
+  ]
+}
