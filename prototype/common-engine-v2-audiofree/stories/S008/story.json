@@ -1,0 +1,1147 @@
+{
+  "schemaVersion": 1,
+  "id": "S008",
+  "title": "Long River Village & The Dream Monster",
+  "entry": "scene01",
+  "sceneOrder": [
+    "scene01",
+    "scene02",
+    "scene03",
+    "scene04",
+    "scene05",
+    "scene06",
+    "scene07",
+    "scene08",
+    "scene09",
+    "scene10",
+    "scene11",
+    "scene12",
+    "scene13",
+    "scene14",
+    "scene15",
+    "scene16"
+  ],
+  "scenes": {
+    "scene01": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g01.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "We are here! Long River Village!",
+          "supportText": "着いたよ！ ロングリバー村だ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Look at the river. It is beautiful.",
+          "supportText": "川を見て。きれいね。"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "And I am hungry!",
+          "supportText": "それに、おなかがすいた！"
+        },
+        {
+          "type": "goto",
+          "to": "scene02"
+        }
+      ]
+    },
+    "scene02": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g02.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Villager",
+          "text": "Are you looking for the dream monster?",
+          "supportText": "夢をかなえるモンスターを探しているの？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "The dream monster?",
+          "supportText": "夢をかなえるモンスター？"
+        },
+        {
+          "type": "line",
+          "speaker": "Villager",
+          "text": "He can make any dream come true.",
+          "supportText": "どんな夢でもかなえてくれるのさ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "Let's find him!",
+          "supportText": "探してみよう！"
+        },
+        {
+          "type": "goto",
+          "to": "scene03"
+        }
+      ]
+    },
+    "scene03": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g03.png"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q01"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "What monster?",
+          "supportText": "どんなモンスター？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "He can make any dream come true.",
+          "supportText": "そのモンスターは、どんな夢でもかなえられるの。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Really? I don't know.",
+          "supportText": "本当かい？ 知らないなあ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Ask the people in the village.",
+          "supportText": "村の人たちに聞いてごらん。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Thank you.",
+          "supportText": "ありがとう。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Good luck!",
+          "supportText": "幸運を祈るよ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I'll take a picture of the river.",
+          "supportText": "川の写真を撮ろうっと。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "This river is beautiful!",
+          "supportText": "この川はきれいね！"
+        },
+        {
+          "type": "goto",
+          "to": "scene04"
+        }
+      ]
+    },
+    "scene04": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g04.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "What is your dream?",
+          "supportText": "あなたの夢は何？"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q02"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "I want to cook well again.",
+          "supportText": "もう一度、上手に料理を作りたい。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I want to take wonderful pictures around the world.",
+          "supportText": "世界中ですてきな写真を撮りたいな。"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "Food!",
+          "supportText": "食べ物！"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "I'm a robot.",
+          "supportText": "ぼくはロボットだよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "How about a big rice ball?",
+          "supportText": "大きなおにぎりはどうだ？"
+        },
+        {
+          "type": "goto",
+          "to": "scene05"
+        }
+      ]
+    },
+    "scene05": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g05.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Do you know the dream monster?",
+          "supportText": "夢をかなえるモンスターを知っている？"
+        },
+        {
+          "type": "line",
+          "speaker": "Old Villager",
+          "text": "A kind monster helped me.",
+          "supportText": "親切なモンスターが手伝ってくれたよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Old Villager",
+          "text": "Look at my chair.",
+          "supportText": "私の椅子を見て。"
+        },
+        {
+          "type": "line",
+          "speaker": "Old Villager",
+          "text": "The monster fixed it.",
+          "supportText": "あのモンスターが直してくれたんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "Where is he now?",
+          "supportText": "今はどこにいるの？"
+        },
+        {
+          "type": "line",
+          "speaker": "Old Villager",
+          "text": "I don't know. Ask the fisherman.",
+          "supportText": "知らないなあ。釣り人に聞いてごらん。"
+        },
+        {
+          "type": "goto",
+          "to": "scene06"
+        }
+      ]
+    },
+    "scene06": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g06.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Do you know the dream monster?",
+          "supportText": "夢をかなえるモンスターを知っている？"
+        },
+        {
+          "type": "line",
+          "speaker": "Fisherman",
+          "text": "I was lost in the forest.",
+          "supportText": "森で道に迷ったんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Fisherman",
+          "text": "He helped me. I found my way home.",
+          "supportText": "彼が助けてくれたよ。家に帰る道が分かったんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "Let's go to the forest!",
+          "supportText": "森に行こう！"
+        },
+        {
+          "type": "goto",
+          "to": "scene07"
+        }
+      ]
+    },
+    "scene07": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g07.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "Oh, no! I cannot move this cart.",
+          "supportText": "ああ、困った！ この荷車が動かせない。"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q03"
+        },
+        {
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "Yes, please.",
+          "supportText": "ええ、お願いします。"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q04"
+        },
+        {
+          "type": "goto",
+          "to": "scene08"
+        }
+      ]
+    },
+    "scene08": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g08.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "I can hold it!",
+          "supportText": "支えられるぞ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Here is the wheel.",
+          "supportText": "車輪はここだよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Let's pick these up.",
+          "supportText": "これを拾おう。"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "We can do it together!",
+          "supportText": "みんなでできるよ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "Thank you, everyone!",
+          "supportText": "みんな、ありがとう！"
+        },
+        {
+          "type": "goto",
+          "to": "scene09"
+        }
+      ]
+    },
+    "scene09": {
+      "steps": [
+        {
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "I am hungry.",
+          "supportText": "おなかがすきました。"
+        },
+        {
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "I have some food.",
+          "supportText": "食べ物を少し持っています。"
+        },
+        {
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "Can you cook for me?",
+          "supportText": "私に料理を作ってくれますか？"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Well... All right. I can try.",
+          "supportText": "うーん……いいですよ。やってみます。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I can help you.",
+          "supportText": "私も手伝うよ。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g09.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Here you are.",
+          "supportText": "どうぞ。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g10.png"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q05"
+        },
+        {
+          "type": "line",
+          "speaker": "Traveler",
+          "text": "Yes! It's very good!",
+          "supportText": "はい！ とてもおいしいです！"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "More, please!",
+          "supportText": "おかわり！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I love it!",
+          "supportText": "大好きな味よ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Really? Thank you!",
+          "supportText": "本当？ ありがとう！"
+        },
+        {
+          "type": "goto",
+          "to": "scene10"
+        }
+      ]
+    },
+    "scene10": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g11.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "Where is the monster?",
+          "supportText": "モンスターはどこだろう？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "We cannot find him.",
+          "supportText": "見つからないね。"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Let's go back to the village.",
+          "supportText": "村に戻ろう。"
+        },
+        {
+          "type": "goto",
+          "to": "scene11"
+        }
+      ]
+    },
+    "scene11": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g12.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Let's look at my pictures.",
+          "supportText": "写真を見てみよう。"
+        },
+        {
+          "type": "line",
+          "speaker": "Villager",
+          "text": "Oh! I know him!",
+          "supportText": "ああ！ その人を知っているよ！"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g13.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Villager",
+          "text": "He is the dream monster!",
+          "supportText": "その人が夢をかなえるモンスターだよ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "We met him this morning!",
+          "supportText": "今朝、会った人だ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Let's go back!",
+          "supportText": "戻ろう！"
+        },
+        {
+          "type": "goto",
+          "to": "scene12"
+        }
+      ]
+    },
+    "scene12": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g14.png"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q06"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Me?",
+          "supportText": "わしかい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "You are the dream monster. People say so.",
+          "supportText": "あなたが夢をかなえるモンスターなのね。みんながそう言っているわ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Oh! I don't know that.",
+          "supportText": "えっ！ そのことは知らないよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "What is your dream?",
+          "supportText": "あなたの夢は何かな？"
+        },
+        {
+          "type": "line",
+          "speaker": "Player",
+          "text": "I want to protect everyone.",
+          "supportText": "私はみんなを守りたい。"
+        },
+        {
+          "type": "goto",
+          "to": "scene13"
+        }
+      ]
+    },
+    "scene13": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g15.png"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q07"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Did you help someone today?",
+          "supportText": "今日、誰かを助けたかい？"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g07.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "We met a traveler.",
+          "supportText": "旅人に会ったね。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g08.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "We all helped him.",
+          "supportText": "みんなでその人を助けたわ。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g15.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "You helped someone. You can do it again.",
+          "supportText": "人を助けたんだね。またできるよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Player",
+          "text": "Yes. We can help people.",
+          "supportText": "うん。私たちは人を助けられる。"
+        },
+        {
+          "type": "goto",
+          "to": "scene14"
+        }
+      ]
+    },
+    "scene14": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g16.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "What is your dream?",
+          "supportText": "あなたの夢は何かな？"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "I want to cook well again.",
+          "supportText": "もう一度、上手に料理を作りたい。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Did you cook today?",
+          "supportText": "今日、料理を作ったかい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Yes, I did.",
+          "supportText": "うん、作ったよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Did everyone like your food?",
+          "supportText": "みんな、料理を気に入ったかい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Yes, they did.",
+          "supportText": "うん、気に入ってくれたよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Then you can cook well!",
+          "supportText": "それなら、上手に料理を作れているじゃないか！"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "Oh...",
+          "supportText": "ああ……。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g09.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "I cooked for everyone.",
+          "supportText": "みんなに料理を作ったんだ。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g10.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "And we all loved it.",
+          "supportText": "それに、みんな大好きだったわ。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g16.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Bernie",
+          "text": "I want to cook again tomorrow!",
+          "supportText": "明日も料理を作りたい！"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "What is your dream, Meg?",
+          "supportText": "メグ、君の夢は何だい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I want to take wonderful pictures around the world.",
+          "supportText": "世界中ですてきな写真を撮りたいな。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "What pictures did you take today?",
+          "supportText": "今日はどんな写真を撮ったんだい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Pictures of the river, the village and my friends.",
+          "supportText": "川と村、それから友だちの写真よ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Can I see them?",
+          "supportText": "見せてもらえるかな？"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Of course!",
+          "supportText": "もちろん！"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Wow! These are wonderful pictures!",
+          "supportText": "わあ！ すてきな写真だね！"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "You don't need a special event.",
+          "supportText": "特別な出来事がなくてもいいんだよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Wonderful things are all around you.",
+          "supportText": "すてきなものは身の回りにたくさんあるんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Oh... You're right!",
+          "supportText": "あっ……本当ね！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "I love these pictures!",
+          "supportText": "この写真、大好き！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "You helped many people, too.",
+          "supportText": "あなたもたくさんの人を助けたのよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "You are the dream monster!",
+          "supportText": "あなたが夢をかなえるモンスターなのよ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Really?",
+          "supportText": "本当かい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "I'm very happy.",
+          "supportText": "とてもうれしいよ。"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q08"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Me, too.",
+          "supportText": "わしもだよ。"
+        },
+        {
+          "type": "goto",
+          "to": "scene15"
+        }
+      ]
+    },
+    "scene15": {
+      "steps": [
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "How about my dream?",
+          "supportText": "おれの夢は？"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Are you hungry?",
+          "supportText": "おなかがすいているのかい？"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "Yes! Very hungry!",
+          "supportText": "うん！ とっても！"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Here is a very big rice ball.",
+          "supportText": "ほら、とても大きなおにぎりだよ。"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g17.png"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q09"
+        },
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g18.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Kong",
+          "text": "My dream came true!",
+          "supportText": "おれの夢がかなった！"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Smile, Kong!",
+          "supportText": "笑って、コング！"
+        },
+        {
+          "type": "goto",
+          "to": "scene16"
+        }
+      ]
+    },
+    "scene16": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "images/008/s008_g19.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Thank you for today.",
+          "supportText": "今日はありがとう。"
+        },
+        {
+          "type": "challenge",
+          "id": "S008_Q10"
+        },
+        {
+          "type": "line",
+          "speaker": "Dream Monster",
+          "text": "Good luck!",
+          "supportText": "幸運を祈るよ！"
+        },
+        {
+          "type": "line",
+          "speaker": "Villager",
+          "text": "A traveler came from the north.",
+          "supportText": "北から旅人が来た。"
+        },
+        {
+          "type": "line",
+          "speaker": "Villager",
+          "text": "He said, “The river looks strange.”",
+          "supportText": "その人は「川の様子がおかしい」と言っていた。"
+        },
+        {
+          "type": "line",
+          "speaker": "Meg",
+          "text": "Strange?",
+          "supportText": "変だった？"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "What does that mean?",
+          "supportText": "どういうこと？"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "Let's go.",
+          "supportText": "行こう。"
+        },
+        {
+          "type": "setFlag",
+          "key": "s008Completed",
+          "value": true
+        },
+        {
+          "type": "end",
+          "result": "completed"
+        }
+      ]
+    }
+  },
+  "challenges": {
+    "S008_Q01": {
+      "goalJa": "モンスターはどこにいますか？",
+      "modelEn": "Where is the monster?",
+      "hints": [
+        "場所を聞く言葉は Where。「モンスター」は monster だよ。",
+        "Where is ...? の後に the monster を続けよう。",
+        "Where is the monster?（モンスターはどこにいますか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Where is the monster?",
+          "Where's the monster?"
+        ],
+        "excludeExact": [
+          "Where is the hotel?",
+          "I am the monster."
+        ],
+        "fullPatterns": [
+          "(?:where(?: is|'s) (?:(?:a|an|the) )?monster)"
+        ]
+      }
+    },
+    "S008_Q02": {
+      "goalJa": "私はみんなを守りたい。",
+      "modelEn": "I want to protect everyone.",
+      "hints": [
+        "「私は〜したい」は I want to。「守る」は protect だよ。",
+        "I want to protect ... に「みんな」を表す everyone を続けよう。",
+        "I want to protect everyone.（私はみんなを守りたい。）"
+      ],
+      "rule": {
+        "accept": [
+          "I want to protect everyone."
+        ],
+        "excludeExact": [
+          "I do not want to protect everyone.",
+          "I want to hurt everyone."
+        ]
+      }
+    },
+    "S008_Q03": {
+      "goalJa": "手伝いましょうか？",
+      "modelEn": "Can we help you?",
+      "hints": [
+        "手伝いを申し出るときは help を使えるよ。",
+        "Can we help ...? の相手は you だよ。",
+        "Can we help you?（手伝いましょうか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Can we help you?",
+          "Can I help you?",
+          "May I help you?",
+          "Could we help you?"
+        ],
+        "excludeExact": [
+          "Can you help us?",
+          "We cannot help you."
+        ]
+      }
+    },
+    "S008_Q04": {
+      "goalJa": "私たちはあなたを助けることができます。",
+      "modelEn": "We can help you.",
+      "hints": [
+        "「できる」は can。「助ける」は help だよ。",
+        "We can help ... の後に相手の you を続けよう。",
+        "We can help you.（私たちはあなたを助けることができます。）"
+      ],
+      "rule": {
+        "accept": [
+          "We can help you.",
+          "I can help you."
+        ],
+        "excludeExact": [
+          "We cannot help you.",
+          "You can help us."
+        ]
+      }
+    },
+    "S008_Q05": {
+      "goalJa": "この料理はおいしいですか？",
+      "modelEn": "Is it delicious?",
+      "hints": [
+        "「おいしい」は delicious や good だよ。料理を指す it も使えるよ。",
+        "「それはおいしいですか」は Is it ...? で聞けるよ。",
+        "Is it delicious? / Is this dish good?（この料理はおいしいですか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Is it delicious?"
+        ],
+        "excludeExact": [
+          "Can you cook for me?",
+          "Please cook for me.",
+          "Is it not delicious?",
+          "Do you not like it?"
+        ],
+        "fullPatterns": [
+          "(?:is (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|does (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) taste (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|do you like (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking))|do you think (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) is (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good))"
+        ]
+      }
+    },
+    "S008_Q06": {
+      "goalJa": "あなたがそのモンスターですか？",
+      "modelEn": "Are you the monster?",
+      "hints": [
+        "「あなたは〜ですか」は Are you ...? だよ。",
+        "Are you の後に the monster を続けよう。",
+        "Are you the monster?（あなたがそのモンスターですか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Are you the monster?"
+        ],
+        "excludeExact": [
+          "Where is the monster?",
+          "Are you the fisherman?"
+        ],
+        "fullPatterns": [
+          "(?:are you (?:(?:a|an|the) )?monster)"
+        ]
+      }
+    },
+    "S008_Q07": {
+      "goalJa": "私たちを助けてくれますか？（私たちを助けてください。）",
+      "modelEn": "Can you help us?",
+      "hints": [
+        "相手に頼むときは help us。「私たちを」だよ。",
+        "Can you help ...? に us を続けよう。Please help us. でも伝わるよ。",
+        "Can you help us? / Please help us.（私たちを助けてください。）"
+      ],
+      "rule": {
+        "accept": [
+          "Can you help us?",
+          "Could you help us?",
+          "Please help us.",
+          "Help us, please."
+        ],
+        "excludeExact": [
+          "Can we help you?",
+          "Do not help us."
+        ]
+      }
+    },
+    "S008_Q08": {
+      "goalJa": "私たちはたくさんのことを学びました。",
+      "modelEn": "We learned a lot.",
+      "hints": [
+        "「学んだ」は learned だよ。",
+        "We learned ... の後に「たくさん」の a lot を続けよう。",
+        "We learned a lot.（私たちはたくさんのことを学びました。）"
+      ],
+      "rule": {
+        "accept": [
+          "We learned a lot.",
+          "We learned many things."
+        ],
+        "excludeExact": [
+          "We learned nothing.",
+          "You learned a lot."
+        ]
+      }
+    },
+    "S008_Q09": {
+      "goalJa": "食べ物をありがとう！",
+      "modelEn": "Thank you for the food!",
+      "hints": [
+        "お礼は Thank you。「食べ物」は food だよ。",
+        "Thank you for ... に the food を続けよう。",
+        "Thank you for the food!（食べ物をありがとう！）"
+      ],
+      "rule": {
+        "accept": [
+          "Thank you for the food.",
+          "Thanks for the food."
+        ],
+        "excludeExact": [
+          "Thank you for the picture.",
+          "Give me food."
+        ],
+        "fullPatterns": [
+          "(?:thank you for (?:(?:a|an|the) )?food|thanks for (?:(?:a|an|the) )?food)"
+        ]
+      }
+    },
+    "S008_Q10": {
+      "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+      "modelEn": "Good luck!",
+      "hints": [
+        "別れに Good luck! と言ってみよう。",
+        "Good の後は luck。Take care. でも別れの気持ちを伝えられるよ。",
+        "Good luck!（元気でね！ 幸運を祈るよ。）"
+      ],
+      "rule": {
+        "accept": [
+          "Good luck.",
+          "Take care.",
+          "Goodbye.",
+          "See you."
+        ],
+        "excludeExact": [
+          "Good morning.",
+          "Bad luck."
+        ]
+      }
+    }
+  },
+  "saveKeys": {
+    "s008Completed": "boolean"
+  }
+}
