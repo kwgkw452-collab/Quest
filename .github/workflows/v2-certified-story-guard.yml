@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - recovery/v2-certified-pr61-20261208
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -40,3 +41,5 @@ jobs:
             exit 1
           }
           echo "Certified V2 runtime unchanged: $BASE"
+      - name: Check exact certified Git blobs against registry
+        run: node tools/version-manager/check-certified.cjs --json
