@@ -36,8 +36,14 @@ function createRunner(pack,{recognize,judge,cancelSpeech,storage,onEvent,initial
   return emit(result);
  }
  function documentDone(){if(status!=='DOCUMENT')throw Error('NOT_DOCUMENT');status='READY';feature=null;index++;return emit({type:'document-complete'});}
+ function skipQuestion(){
+  if(status!=='QUESTION')return emit({type:'stale'});
+  serial++;communication.cancel();communication=null;
+  index++;status='READY';
+  return emit({type:'question-skipped'});
+ }
  function back(){if(advancing)return emit({type:'ignored',reason:'save-in-progress'});serial++;communication?.cancel();battle?.cancel();communication=null;battle=null;feature=null;status='RETURNED';return emit({type:'return'});}
- return {advance,talk,support,stopSpeech,documentDone,returnToAdventure:back,state,snapshot};
+ return {advance,talk,support,stopSpeech,documentDone,skipQuestion,returnToAdventure:back,state,snapshot};
 }
 module.exports={createRunner};
 

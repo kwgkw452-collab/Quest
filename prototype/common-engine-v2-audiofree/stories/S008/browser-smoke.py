@@ -215,11 +215,61 @@ def main(browser, base):
     print('S008 Chromium: 16 scenes, 106 lines, 19 PNGs, flashback/restoration, 10 ACCEPT, REJECT, UNKNOWN, Pico 1/2/3/3, 108/140 layout, save reload and S007 save isolation')
 
 
+def rescue(browser, base):
+    narrative = [step for scene in PACK['sceneOrder'] for step in PACK['scenes'][scene]['steps']
+                 if step['type'] in ('line', 'challenge', 'end')]
+    for reload_after_first in (True, False):
+        page = browser.new_page()
+        page.add_init_script("""window.SpeechRecognition = class {
+            start() {queueMicrotask(() => {
+                this.onresult?.({results: [[{transcript: 'banana'}]]});
+                this.onend?.();
+            });}
+            abort() {}
+        };""")
+        page.goto(base + PLAYER + '?story=S008')
+        button = lambda name: page.get_by_role('button', name=name, exact=True)
+        skipped = 0
+        for i, step in enumerate(narrative):
+            if step['type'] == 'line':
+                expect(page.locator('#text')).to_contain_text(step['text'])
+                button('次へ').click()
+            elif step['type'] == 'challenge':
+                question = PACK['challenges'][step['id']]
+                expect(page.locator('#text')).to_have_text(question['goalJa'])
+                expect(page.locator('#support')).to_be_empty()
+                if skipped == 1:
+                    button('話す').click()
+                    expect(page.locator('#support')).to_contain_text('banana')
+                if skipped == 2:
+                    for hint in question['hints']:
+                        button('ピコサポート').click()
+                        expect(page.locator('#support')).to_have_text('ピコ：' + hint)
+                button('冒険に戻る').click()
+                expect(page.locator('#text')).to_contain_text(narrative[i+1]['text'])
+                skipped += 1
+                if reload_after_first:
+                    page.reload()
+                    expect(page.locator('#text')).to_contain_text(narrative[i+2]['text'])
+                    break
+            else:
+                expect(page.locator('#text')).to_have_text('このStoryをクリアしました。')
+        if not reload_after_first:
+            event_types = [json.loads(line)['type'] for line in page.locator('#log').text_content().splitlines()]
+            assert skipped == event_types.count('question-skipped') == 10, (skipped, event_types)
+            assert 'accepted' not in event_types
+        else:
+            assert skipped == 1
+        page.close()
+    print('S008 RESCUE PASS: no speech, wrong speech, support 3, reload and all ten skips')
+
+
 if __name__ == '__main__':
     with server() as base, sync_playwright() as playwright:
         chrome = which('google-chrome') or which('chromium')
         browser = playwright.chromium.launch(executable_path=chrome, args=['--no-sandbox'])
         try:
             main(browser, base)
+            rescue(browser, base)
         finally:
             browser.close()
