@@ -27,7 +27,7 @@ with sync_playwright() as p:
    if digest==hashlib.sha256((HERE/name).read_bytes()).hexdigest():files[name]={'url':r.url,'sha256':digest}
  assert len(files)==4,files
  def inspect(q,stage,listening=False):
-  page.wait_for_function('()=>{const b=document.querySelector("#question-return"),r=b.getBoundingClientRect();return !b.hidden&&r.top>=0&&r.bottom<=innerHeight}')
+  page.wait_for_function('()=>{const b=document.querySelector("#question-return"),r=b.getBoundingClientRect();const g=document.querySelector(".game").getBoundingClientRect();return !b.hidden&&r.top>=0&&r.bottom<=innerHeight&&g.top>=-1&&g.bottom<=innerHeight}')
   d=page.evaluate('()=>__visible()');assert not d['hidden'] and d['display']!='none' and d['visibility']=='visible' and float(d['opacity'])>0
   assert d['rect']['x']>=0 and d['rect']['right']<=d['width'] and d['rect']['top']>=0 and d['rect']['bottom']<=d['height'] and d['hit'],d
   assert all(t['scroll']<=t['client']+1 for t in d['textMetrics']),d['textMetrics']

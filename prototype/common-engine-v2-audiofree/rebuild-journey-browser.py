@@ -18,7 +18,7 @@ def events(page):return [json.loads(s) for s in page.locator('#log').text_conten
 def click(page,label):
  rev=int(page.locator('#dialogue').get_attribute('data-revision'));page.get_by_role('button',name=label,exact=True).click();page.wait_for_function('(n)=>Number(document.querySelector("#dialogue").dataset.revision)>n',arg=rev,timeout=30000)
 def visible_rescue(page):
- d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {hidden:b.hidden,display:s.display,y:r.y,bottom:r.bottom,h:innerHeight,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,outside:!b.closest(".game")}}');assert not d['hidden'] and d['display']!='none' and 0<=d['y']<d['bottom']<=d['h'] and d['hit'] and d['outside'],d
+ d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {hidden:b.hidden,display:s.display,y:r.y,bottom:r.bottom,h:innerHeight,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,outside:!b.closest(".game")}}');assert not d['hidden'] and d['display']!='none' and 0<=d['y']<d['bottom']<=d['h'] and d['hit'] and not d['outside'],d
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_EXECUTABLE') or shutil.which('google-chrome') or shutil.which('chromium'),args=['--no-sandbox'])
  report=[]
