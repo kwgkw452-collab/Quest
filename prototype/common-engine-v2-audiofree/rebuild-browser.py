@@ -34,8 +34,8 @@ with sync_playwright() as p:
   assert all(t['scroll']<=t['client']+1 for t in d['textMetrics']),d['textMetrics']
   assert not d['outsideGame'] and not d['belowGame'];assert [a['text'] for a in d['actions']]==['話す','ピコサポート'];assert d['actions'][0]['disabled']==listening and not d['actions'][1]['disabled']
   assert d['question']['goalJa']==q['goalJa'] and page.locator('#text').inner_text()==q['goalJa'];assert d['question']['supportStage']==stage
-  ratio=(140/720 if stage or d['question']['feedbackJa'] else 108/720);assert abs(d['dialogue']['height']/(d['stage']['height']-2)-ratio)<.002
-  assert abs(d['dialogue']['height']*1560/d['clientWidth']-(140 if stage or d['question']['feedbackJa'] else 108))<=.25
+  ratio=(140/720 if d['question']['displayMode'] in ['feedback','notice'] else 108/720);assert abs(d['dialogue']['height']/(d['stage']['height']-2)-ratio)<.002
+  assert abs(d['dialogue']['height']*1560/d['clientWidth']-(140 if d['question']['displayMode'] in ['feedback','notice'] else 108))<=.25
   assert abs(d['background']['height']-(d['stage']['height']-2))<.1 and abs(d['background']['width']-(d['stage']['width']-2))<.1
   assert d['stage']['top']>=-1 and d['stage']['bottom']<=d['height'],d
   return d

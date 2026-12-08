@@ -23,7 +23,7 @@ function createPicoSupport({onEvent=()=>{}}={}){
   if(input.mode==='story')model={...model,kind:opened?'story-support':'story',text:language==='ja'&&input.japanese?input.japanese:input.english,buttons:opened?[control('NEXT'),control('SHOW_ENGLISH'),control('SHOW_JAPANESE',!input.japanese),control('REPLAY',true)]:[control('NEXT'),control('OPEN_SUPPORT')]};
   if(input.mode==='question'){
    const listening=input.speech.state==='listening',hint=stage?'ピコ：'+input.hints[stage-1]:'',feedback=dismissedFeedback?'':input.speech.feedbackJa||'';
-   model={...model,kind:'question',text:input.goalJa,secondary:input.notice||feedback||[hint,listening?'聞き取り中…':''].filter(Boolean).join('　'),buttons:[control('REQUEST_SPEECH',listening),control('OPEN_SUPPORT')],rescue:control('SKIP_QUESTION'),threeRow:!!(stage||feedback||input.notice),supportStage:stage,displayMode:input.notice?'notice':feedback?'feedback':listening?'listening':stage?'support':'normal'};
+   model={...model,kind:'question',text:input.goalJa,secondary:input.notice||feedback||[hint,listening?'聞き取り中…':''].filter(Boolean).join('　'),buttons:[control('REQUEST_SPEECH',listening),control('OPEN_SUPPORT')],rescue:control('SKIP_QUESTION'),threeRow:!!(feedback||input.notice),supportStage:stage,displayMode:input.notice?'notice':feedback?'feedback':listening?'listening':stage?'support':'normal'};
   }
   screen=freeze({...model,apiVersion:API_VERSION,version:VERSION,key:input.key,revision:++revision,dialogueHeight:model.threeRow?140:108});return screen;
  }

@@ -21,7 +21,7 @@ test('ordinary policy has exactly two/four controls; replay freeze and missing t
 });
 for(const listening of [false,true])for(const stage of [0,1,2,3])for(const feedback of [false,true])test(`screen policy listening=${listening} stage=${stage} feedback=${feedback} ignores obsolete domain actions`,()=>{
  const q={state:listening?'LISTENING':'READY',supportStage:stage,goalJa:'目標',displayText:'original',feedbackJa:feedback?'feedback':null,actions:['stop','restart','invented']};
- const m=projectPico({state:{status:'QUESTION',question:q}});assert.deepEqual(words(m),['話す','ピコサポート']);assert.equal(m.buttons[0].disabled,listening);assert.equal(m.rescue.label,'冒険に戻る');assert.equal(m.threeRow,!!(stage||feedback));assert.equal(m.text,'目標');assert.equal(m.secondary,feedback?'feedback':[(stage?'ピコ：original':''),listening?'聞き取り中…':''].filter(Boolean).join('　'));assert(!Object.hasOwn(SCREEN_COMMANDS,'stop'));
+ const m=projectPico({state:{status:'QUESTION',question:q}});assert.deepEqual(words(m),['話す','ピコサポート']);assert.equal(m.buttons[0].disabled,listening);assert.equal(m.rescue.label,'冒険に戻る');assert.equal(m.threeRow,!!feedback);assert.equal(m.text,'目標');assert.equal(m.secondary,feedback?'feedback':[(stage?'ピコ：original':''),listening?'聞き取り中…':''].filter(Boolean).join('　'));assert(!Object.hasOwn(SCREEN_COMMANDS,'stop'));
 });
 for(const id of ['S005','S006','S007','S008']){
  const p=require('./stories/'+id+'/story.json');

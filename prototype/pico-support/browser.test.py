@@ -18,13 +18,14 @@ with sync_playwright() as p:
   for mode in ['Question','Listening','REJECT','UNKNOWN','NextQuestion']:
    page.get_by_role('button',name=mode,exact=True).click()
    for stage in [0,1,2,3,3]:
+    if not stage:page.screenshot(path=str(OUT/f'standalone-{w}x{h}-{mode}-initial.png'))
     if stage:page.get_by_role('button',name='ピコサポート',exact=True).click()
     assert int(page.locator('#dialogue').get_attribute('data-support-stage'))==stage
     # The same question preserves support; the next key resets it below.
     if mode=='Listening':assert page.get_by_role('button',name='話す',exact=True).is_disabled()
     d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),d=document.querySelector("#dialogue").getBoundingClientRect(),s=document.querySelector("#stage").getBoundingClientRect();return {rect:r.toJSON(),hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,height:innerHeight,dialogue:d.height,stageWidth:s.width,overlap:r.bottom>d.top}}')
     assert d['hit'] and 0<=d['rect']['top']<d['rect']['bottom']<=h and not d['overlap'],d
-    expected=140 if stage or mode in ['REJECT','UNKNOWN'] else 108
+    expected=140 if not stage and mode in ['REJECT','UNKNOWN'] else 108
     assert abs(d['dialogue']*1560/d['stageWidth']-expected)<.25,d
     assert page.evaluate('()=>{const s=document.querySelector("#support"),a=document.querySelector("#actions").getBoundingClientRect(),r=s.getBoundingClientRect();return !s.textContent||r.bottom<=a.top+.5}')
     assert not page.get_by_role('button',name='聞き取りをやめる',exact=True).count()
