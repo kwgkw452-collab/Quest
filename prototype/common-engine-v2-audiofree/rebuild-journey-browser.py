@@ -46,7 +46,7 @@ with sync_playwright() as p:
       click(page,'英文を見る');assert page.locator('#text').inner_text()==before
      click(page,'次へ')
     elif kind=='question':
-     assert buttons==['話す','ピコサポート'];visible_rescue(page);state=page.evaluate('()=>__runner.state().question');assert state['supportStage']==0;goal=page.locator('#text').inner_text();qid=next(e['id'] for e in reversed(events(page)) if e['type']=='challenge');assert qid==qs[question];question+=1
+     assert buttons==['話す','ピコサポート'];visible_rescue(page);state=page.evaluate('()=>__runner.state().question');assert state['supportStage']==0;assert page.locator('#dialogue').get_attribute('data-support-stage')=='0';goal=page.locator('#text').inner_text();qid=next(e['id'] for e in reversed(events(page)) if e['type']=='challenge');assert qid==qs[question];question+=1
      if args.mode=='full':
       for level in [1,2,3,3]:
        click(page,'ピコサポート');assert page.locator('#text').inner_text()==goal;assert page.locator('#support').inner_text()=='ピコ：'+pack['challenges'][qid]['hints'][level-1]

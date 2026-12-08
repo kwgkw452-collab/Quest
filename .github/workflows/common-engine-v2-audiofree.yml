@@ -3,12 +3,14 @@ on:
   pull_request:
     paths:
       - 'prototype/common-engine-v2-audiofree/**'
+      - 'prototype/pico-support/**'
       - '.github/workflows/common-engine-v2-audiofree.yml'
   push:
     branches:
       - common-engine-v2-audiofree-integration-20261125
     paths:
       - 'prototype/common-engine-v2-audiofree/**'
+      - 'prototype/pico-support/**'
       - '.github/workflows/common-engine-v2-audiofree.yml'
 permissions:
   contents: read

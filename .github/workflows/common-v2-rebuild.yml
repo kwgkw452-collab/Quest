@@ -1,7 +1,7 @@
 name: Common V2 rebuild current-contract regressions
 on:
   pull_request:
-    paths: ['prototype/common-engine-v2-audiofree/**', '.github/workflows/common-v2-rebuild.yml']
+    paths: ['prototype/pico-support/**', 'prototype/common-engine-v2-audiofree/**', '.github/workflows/common-v2-rebuild.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
         with: {ref: '${{ github.event.pull_request.head.sha || github.sha }}', fetch-depth: 0}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - run: node --test prototype/common-engine-v2-audiofree/rebuild.test.cjs prototype/common-engine-v2-audiofree/approved-pico-parity.test.cjs prototype/common-engine-v2-audiofree/legacy-save.test.cjs prototype/common-engine-v2-audiofree/stories/S008/story.test.cjs
+      - run: node --test prototype/pico-support/contract.test.cjs prototype/common-engine-v2-audiofree/pico-integration.test.cjs prototype/common-engine-v2-audiofree/rebuild.test.cjs prototype/common-engine-v2-audiofree/approved-pico-parity.test.cjs prototype/common-engine-v2-audiofree/legacy-save.test.cjs prototype/common-engine-v2-audiofree/stories/S008/story.test.cjs
       - run: node prototype/common-engine-v2-audiofree/check-runtime-isolation.cjs
       - run: node prototype/common-engine-v2-audiofree/stories/generate-legacy-cursors.cjs --check
       - run: node tests/speech-mode-audio-isolation-v1-phase1.test.js && node tests/speech-mode-audio-isolation-v1-phase2.test.js

@@ -26,6 +26,7 @@ with sync_playwright() as p:
     assert d['hit'] and 0<=d['rect']['top']<d['rect']['bottom']<=h and not d['overlap'],d
     expected=140 if stage or mode in ['REJECT','UNKNOWN'] else 108
     assert abs(d['dialogue']*1560/d['stageWidth']-expected)<.25,d
+    assert page.evaluate('()=>{const s=document.querySelector("#support"),a=document.querySelector("#actions").getBoundingClientRect(),r=s.getBoundingClientRect();return !s.textContent||r.bottom<=a.top+.5}')
     assert not page.get_by_role('button',name='聞き取りをやめる',exact=True).count()
     report.append({'viewport':[w,h],'mode':mode,'stage':stage,**d})
    page.screenshot(path=str(OUT/f'standalone-{w}x{h}-{mode}.png'));page.get_by_role('button',name='冒険に戻る',exact=True).click();assert json.loads(page.locator('#events').inner_text().splitlines()[-1])['type']=='SKIP_QUESTION'

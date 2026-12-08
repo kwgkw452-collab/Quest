@@ -1,14 +1,17 @@
 /* Pico 1.x: reference coordinates 1560×720. Host provides one inline-size container. */
-.pico-dialogue{box-sizing:border-box;position:absolute;inset:auto 0 0;height:6.9230769cqw;min-height:6.9230769cqw;max-height:6.9230769cqw;overflow:hidden;background:rgba(7,15,30,.94);color:#f5f8ff;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;padding:.3846154cqw 1.025641cqw;gap:.1923077cqw;font-family:system-ui,sans-serif}
-.pico-dialogue.threeRow{height:8.9743589cqw;min-height:8.9743589cqw;max-height:8.9743589cqw;grid-template-rows:auto minmax(0,1fr) auto;padding-block:.1282051cqw;row-gap:.1282051cqw}
+.pico-dialogue{box-sizing:border-box;position:absolute;inset:auto 0 0;height:6.9230769cqw;min-height:6.9230769cqw;max-height:6.9230769cqw;overflow:hidden;background:rgba(7,15,30,.94);color:#f5f8ff;display:grid;grid-template-columns:fit-content(55%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;padding:.3846154cqw 1.025641cqw;gap:.1923077cqw;font-family:system-ui,sans-serif}
+.pico-dialogue.threeRow{height:8.9743589cqw;min-height:8.9743589cqw;max-height:8.9743589cqw;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-block:.1282051cqw;row-gap:.1282051cqw}
 .pico-dialogue #text,.pico-dialogue #support{min-width:0;min-height:0;max-height:100%;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5}
-.pico-dialogue #text{grid-row:1;font-size:1.5384615cqw;font-weight:600}
-.pico-dialogue #support{grid-row:2;font-size:1.3461538cqw;color:#ffdf91}
+.pico-dialogue #text{grid-column:1;grid-row:1;font-size:1.5384615cqw;font-weight:600}
+.pico-dialogue #support{grid-column:2;grid-row:1;font-size:1.3461538cqw;color:#ffdf91}
 .pico-dialogue #support:empty{display:none}
-.pico-dialogue #actions{grid-row:2;display:flex;flex-flow:row nowrap;justify-content:flex-start;align-items:center;gap:.7692308cqw;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden}
+.pico-dialogue #actions{grid-column:1/-1;grid-row:2;display:flex;flex-flow:row nowrap;justify-content:flex-start;align-items:center;gap:.7692308cqw;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden}
 .pico-dialogue.threeRow #actions{grid-row:3}
 .pico-dialogue #actions button{box-sizing:border-box;flex:0 0 auto;font:1.2820513cqw/1 system-ui,sans-serif;white-space:nowrap;background:#acd8ff;color:#061b33;border:0;border-radius:.3846154cqw;padding:.3846154cqw .7692308cqw;cursor:pointer}
 .pico-dialogue #actions button:hover{background:#e0f1ff}
 .pico-dialogue #actions button:disabled{opacity:.5;cursor:not-allowed}
 [data-pico-rescue]{box-sizing:border-box;position:absolute;z-index:2;top:8px;right:8px;min-height:44px;padding:9px 12px;font:700 16px/1.5 system-ui,sans-serif;border-radius:8px;background:#f5f8ff;color:#061b33;border:2px solid #5c91bf;box-shadow:0 2px 8px #0008;cursor:pointer}
 [data-pico-rescue][hidden]{display:none}
+
+.pico-dialogue:not(.threeRow):has(#support:empty) #text{grid-column:1/-1}
+.pico-dialogue.threeRow #support{grid-column:1;grid-row:2}

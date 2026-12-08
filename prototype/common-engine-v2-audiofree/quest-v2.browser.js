@@ -309,31 +309,29 @@ module.exports={createRunner};
 },
 "screen-model.cjs":function(module,exports,require){
 'use strict';
-// The only product control policy. Legacy Communication.actions is not an input.
-const LABELS=Object.freeze({next:'次へ',pico:'ピコサポート',english:'英文を見る',japanese:'日本語を見る',replay:'もう一度聞く',talk:'話す',rescue:'冒険に戻る',back:'冒険に戻る',resume:'冒険を再開',restart:'最初からやり直す',retry:'保存地点から再試行','document-next':'次の文','document-done':'読み終えた','document-language':'日本語'});
+// Non-Pico host screens only. Story/Communication presentation comes from Pico API 1.
+const {EVENTS}=require('../pico-support/index.js');
+const LABELS=Object.freeze({...EVENTS,talk:'英単語を話す',back:'冒険に戻る',resume:'冒険を再開',restart:'最初からやり直す',retry:'保存地点から再試行','document-next':'次の文','document-done':'読み終えた','document-language':'日本語'});
 function button(id,disabled=false,label=LABELS[id]){if(!Object.hasOwn(LABELS,id))throw Error('UNKNOWN_SCREEN_COMMAND');return Object.freeze({id,label,disabled,title:id==='replay'?'音響凍結中':''});}
-function projectScreen({phase='ready',state,event,line,opened=false,language='en',documentCursor=0,documentLanguage='en',notice='',error=''}={}){
+function projectScreen({phase='ready',state,event,line,pico=null,documentCursor=0,documentLanguage='en',notice='',error=''}={}){
  let result;
  if(phase==='loading')result={kind:'loading',text:'Storyを読み込み中…',secondary:'',buttons:[]};
  else if(phase==='error')result={kind:'error',text:'エラー：'+error,secondary:'',buttons:[button('retry')]};
- else if(state?.status==='QUESTION'){
-  const q=state.question,listening=q.state==='LISTENING';
-  result={kind:'question',text:q.goalJa,secondary:notice||q.displayText||'',threeRow:!!(q.supportStage||q.feedbackJa||notice),buttons:[button('talk',listening),button('pico')],rescue:button('rescue')};
- }else if(state?.status==='BATTLE'){
+ else if(pico)result={...pico,pico:true};
+ else if(state?.status==='QUESTION')throw Error('PICO_ADAPTER_REQUIRED');
+ else if(state?.status==='BATTLE'){
   const b=state.battle;result={kind:'battle',text:b.prompt||'単語を言おう',secondary:b.status==='LISTENING'?'聞き取り中…':b.feedback||'',buttons:[button('talk',b.status==='LISTENING','英単語を話す'),button('back')]};
  }else if(state?.status==='DOCUMENT'){
   const content=state.feature.content,lines=content.lines||[],item=lines[documentCursor];
   result={kind:'document',text:(content.title||'文書')+(lines.length?' ('+(documentCursor+1)+' / '+lines.length+')':''),secondary:item?(documentLanguage==='ja'?item.japanese:item.english)||'':(content.body||[]).join('\n'),buttons:lines.length?[button('document-language',false,documentLanguage==='en'?'日本語':'English'),button(documentCursor<lines.length-1?'document-next':'document-done'),button('back')]:[button('document-done')]};
  }else if(state?.status==='RETURNED')result={kind:'returned',text:'冒険に戻りました。',secondary:'再開するStoryを選択できます。保存地点がある場合は、そこから再開します。',buttons:[button('resume'),button('restart')]};
  else if(state?.status==='ENDED')result={kind:'end',text:'このStoryをクリアしました。',secondary:JSON.stringify(state.flags),buttons:[]};
- else if(line){
-  const english=(line.speaker?line.speaker+'：':'')+line.text;
-  result={kind:opened?'story-support':'story',text:language==='ja'&&line.supportText?line.supportText:english,secondary:'',buttons:opened?[button('next'),button('english'),button('japanese',!line.supportText),button('replay',true)]:[button('next'),button('pico')]};
- }else result={kind:'ready',text:'処理状態：'+(event?.type||'ready'),secondary:'',buttons:state?.status==='READY'?[button('next')]:[]};
+ else if(line)throw Error('PICO_ADAPTER_REQUIRED');
+ else result={kind:'ready',text:'処理状態：'+(event?.type||'ready'),secondary:'',buttons:[]};
  return Object.freeze({...result,threeRow:!!result.threeRow,buttons:Object.freeze(result.buttons),scene:state?.scene||'',status:state?.status||phase});
 }
 function allows(screen,id){return [...screen.buttons,...(screen.rescue?[screen.rescue]:[])].some(b=>b.id===id&&!b.disabled);}
-module.exports={projectScreen,allows,SCREEN_COMMANDS:LABELS,PLAYER_UI_VERSION:1};
+module.exports={projectScreen,allows,SCREEN_COMMANDS:LABELS,PLAYER_UI_VERSION:2};
 
 },
 "graphic-view.cjs":function(module,exports,require){
@@ -362,25 +360,31 @@ module.exports={createGraphicView,backdropBeforeCursor};
 "player-view.cjs":function(module,exports,require){
 'use strict';
 const {SCREEN_COMMANDS}=require('./screen-model.cjs');
+const {createView:createPicoView}=require('../pico-support/index.js');
 function createPlayerView({document,window}){
- const node=id=>document.getElementById(id),actions=node('actions'),rescue=node('question-return'),surface=node('play-surface');
+ const node=id=>document.getElementById(id),root=node('dialogue'),surface=node('play-surface');
+ const pico=createPicoView({document,root,rescueRoot:document.querySelector('.game')});
  let revision=0,kind='';
  const reveal=()=>{if(kind==='question')surface.scrollIntoView({block:'nearest',inline:'nearest'});};
  const observer=new window.ResizeObserver(reveal);observer.observe(surface);window.addEventListener('resize',reveal);
  function render(model,dispatch){
-  const lease=++revision;kind=model.kind;node('dialogue').className=model.threeRow?'threeRow':'twoRow';node('dialogue').dataset.screen=model.kind;node('dialogue').dataset.revision=String(lease);
-  node('text').textContent=model.text;node('support').textContent=model.secondary||'';node('support').scrollTop=0;actions.replaceChildren();rescue.hidden=true;rescue.onclick=null;
-  const configure=(b,control)=>{
-   if(!Object.hasOwn(SCREEN_COMMANDS,control.id))throw Error('UNKNOWN_SCREEN_COMMAND');
-   b.textContent=control.label;b.disabled=control.disabled;b.title=control.title||'';b.dataset.command=control.id;
-   b.onclick=()=>{if(lease===revision&&b.isConnected&&!b.disabled)void dispatch(control.id);};
-  };
-  for(const control of model.buttons){const b=document.createElement('button');configure(b,control);actions.append(b);}
-  if(model.rescue){configure(rescue,model.rescue);rescue.hidden=false;}
+  const lease=++revision;kind=model.kind;
+  if(model.pico)pico.render(model,id=>{if(lease===revision)void dispatch(id);});
+  else{
+   pico.hide();root.className='host-dialogue '+(model.threeRow?'threeRow':'twoRow');root.replaceChildren();
+   for(const id of ['text','support','actions']){const el=document.createElement('div');el.id=id;root.append(el);}
+   node('text').textContent=model.text;node('support').textContent=model.secondary||'';
+   for(const c of model.buttons){
+    if(!Object.hasOwn(SCREEN_COMMANDS,c.id))throw Error('UNKNOWN_SCREEN_COMMAND');
+    const b=document.createElement('button');b.textContent=c.label;b.disabled=c.disabled;b.title=c.title||'';b.dataset.command=c.id;
+    b.onclick=()=>{if(lease===revision&&b.isConnected&&!b.disabled)void dispatch(c.id);};node('actions').append(b);
+   }
+  }
+  root.dataset.screen=model.kind;root.dataset.revision=String(lease);
   node('status').textContent=model.status==='loading'?'Story: LOADING / 音楽・Voice: OFF':'Scene: '+model.scene+' / '+model.status+' / 音楽・Voice: OFF';
   reveal();
  }
- function dispose(){++revision;observer.disconnect();window.removeEventListener('resize',reveal);}
+ function dispose(){++revision;pico.dispose();observer.disconnect();window.removeEventListener('resize',reveal);}
  return {render,dispose};
 }
 module.exports={createPlayerView};
@@ -391,19 +395,20 @@ module.exports={createPlayerView};
 const {createRunner}=require('./runner.cjs');
 const {createSaveStore}=require('./save.cjs');
 const {projectScreen,allows}=require('./screen-model.cjs');
+const {createPicoAdapter}=require('./pico-adapter.cjs');
 const {backdropBeforeCursor}=require('./graphic-view.cjs');
 function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:runnerFactory=createRunner,createStore=pack=>createSaveStore({key:'quest.v2.test.'+pack.id}),createSpeech,onScreen=()=>{},onEvent=()=>{},onGraphic=()=>{}}){
  let active=null,epoch=0,revision=0,phase='loading',fault='',screen=projectScreen({phase});
  const current=c=>active===c&&c.epoch===epoch;
  function publish(){
-  const c=active;screen=projectScreen({phase,state:c?.runner.state(),event:c?.event,line:c?.line,opened:c?.opened,language:c?.language,documentCursor:c?.documentCursor,documentLanguage:c?.documentLanguage,notice:c?.notice,error:fault});
+  const c=active;const pico=c?.pico.sync({state:c.runner.state(),line:c.line,event:c.event,notice:c.notice});screen=projectScreen({phase,pico,state:c?.runner.state(),event:c?.event,line:c?.line,documentCursor:c?.documentCursor,documentLanguage:c?.documentLanguage,notice:c?.notice,error:fault});
   const lease=++revision;onScreen(screen,id=>dispatch(id,lease));
  }
  function failed(c,e){if(c&&!current(c))return;fault=String(e?.message||e);onEvent({type:'error',error:fault});if(c?.runner.state().status==='QUESTION'){c.notice='保存または処理を完了できませんでした。もう一度操作してください。';phase='ready';}else phase='error';publish();}
  async function accept(c,event){
   if(!current(c)||event.type==='stale')return;
   c.event=event;
-  if(event.type==='line'){c.line=event;c.opened=false;c.language='en';}
+  if(event.type==='line'){c.line=event;}
   if(event.type==='document'){c.documentCursor=0;c.documentLanguage='en';if(event.content.card)onGraphic(event.content.card);}
   if(['line','accepted','complete','document-complete'].includes(event.type)&&c.runner.state().status==='READY'){
    c.pendingCheckpoint=event;await c.store.write(c.runner.snapshot());if(!current(c))return;c.pendingCheckpoint=null;
@@ -421,7 +426,8 @@ function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:
    const store=createStore(pack),speech=createSpeech();let saved=resume?store.read():null;
    if(resume&&!saved)saved=await loadLegacy(pack);
    if(version!==epoch){speech.cancel();return;}
-   const c={epoch:version,id,pack,store,speech,request:0,work:false,line:null,event:null,opened:false,language:'en',documentCursor:0,documentLanguage:'en',notice:'',backdrop:null,pendingCheckpoint:null};
+   const c={epoch:version,id,pack,store,speech,request:0,work:false,line:null,event:null,documentCursor:0,documentLanguage:'en',notice:'',backdrop:null,pendingCheckpoint:null};
+   c.pico=createPicoAdapter({pack,session:String(version)});
    c.runner=runnerFactory(pack,{recognize:speech.recognize,cancelSpeech:speech.cancel,storage:store,initialSnapshot:saved||undefined,onEvent:e=>{
     if(!current(c))return;onEvent(e);if(e.type==='scene'&&e.asset){c.backdrop=e.asset;onGraphic(e.asset);}
    }});
@@ -438,16 +444,19 @@ function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:
    return load(c?.id||lastRequested,{resume:true});
   }
   if(!c)return {type:'ignored'};
+  if(screen.pico){
+   const intent=c.pico.act(id);if(!intent)return {type:'ignored'};
+   onEvent({type:'pico-action',event:intent});
+   if(['OPEN_SUPPORT','SHOW_ENGLISH','SHOW_JAPANESE'].includes(intent.type)){
+    if(screen.kind==='question'){++c.request;c.runner.stopSpeech();}
+    publish();return;
+   }
+   id={NEXT:'next',REQUEST_SPEECH:'talk',SKIP_QUESTION:'rescue'}[intent.type];
+  }
   if(id==='talk'){
    const request=++c.request;
    try{const pending=c.runner.talk();publish();const e=await pending;if(current(c)&&request===c.request){++revision;await accept(c,e);}}
    catch(e){if(current(c)&&request===c.request)failed(c,e);}return;
-  }
-  if(id==='pico'&&screen.kind==='question'){
-   ++c.request;c.runner.stopSpeech();await accept(c,c.runner.support());return;
-  }
-  if(['pico','english','japanese'].includes(id)){
-   if(id==='pico')c.opened=true;else c.language=id==='japanese'?'ja':'en';publish();return;
   }
   c.work=true;++revision;
   try{
@@ -464,6 +473,87 @@ function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:
  return {load:open,dispatch,screen:()=>screen,state:()=>active?.runner.state()||null,dispose:()=>{++epoch;++revision;active?.runner.returnToAdventure();active?.speech.cancel();active=null;}};
 }
 module.exports={createPlayerController};
+
+},
+"pico-adapter.cjs":function(module,exports,require){
+'use strict';
+// Only the host translates authored data/domain observations into the public Pico API.
+const Pico=require('../pico-support/index.js');
+if(Pico.API_VERSION!==1||Pico.VERSION!=='1.0.0')throw Error('PICO_DEPENDENCY_VERSION_MISMATCH');
+function createPicoAdapter({pack,session}){
+ const pico=Pico.createPicoSupport();
+ function sync({state,line,event,notice=''}){
+  const base={apiVersion:1,key:session+'/'+state.scene+'/'+state.index};
+  if(state.status==='QUESTION'){
+   const step=pack.scenes[state.scene].steps[state.index],q=pack.challenges[step.id],observation=state.question;
+   return pico.update({...base,mode:'question',goalJa:q.goalJa,hints:q.hints,notice,speech:{state:observation.state==='LISTENING'?'listening':'ready',recognizedText:observation.recognizedText,feedbackJa:observation.feedbackJa,decision:event?.type||null}});
+  }
+  if(state.status==='READY'&&line)return pico.update({...base,mode:'story',english:(line.speaker?line.speaker+'：':'')+line.text,japanese:line.supportText});
+  pico.update({...base,mode:'inactive'});return null;
+ }
+ return {sync,act:type=>pico.act(type),screen:pico.screen,reset:pico.reset};
+}
+module.exports={createPicoAdapter};
+
+},
+"../pico-support/index.js":function(module,exports,require){
+/* Pico Support 1.0.0 — no Story runner, storage, Judge or speech dependency. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PicoSupport=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const VERSION='1.0.0',API_VERSION=1;
+const EVENTS=Object.freeze({NEXT:'次へ',OPEN_SUPPORT:'ピコサポート',SHOW_ENGLISH:'英文を見る',SHOW_JAPANESE:'日本語を見る',REPLAY:'もう一度聞く',REQUEST_SPEECH:'話す',SKIP_QUESTION:'冒険に戻る'});
+const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
+const copy=x=>JSON.parse(JSON.stringify(x));
+function validate(input){
+ if(input?.apiVersion!==API_VERSION)throw Error('PICO_API_VERSION_MISMATCH');
+ if(!['story','question','inactive'].includes(input.mode))throw Error('PICO_INVALID_MODE');
+ if(typeof input.key!=='string'||!input.key)throw Error('PICO_CONTEXT_KEY_REQUIRED');
+ if(input.mode==='story'&&typeof input.english!=='string')throw Error('PICO_ENGLISH_REQUIRED');
+ if(input.mode==='question'){
+  if(typeof input.goalJa!=='string'||!Array.isArray(input.hints)||input.hints.length!==3||input.hints.some(h=>typeof h!=='string'))throw Error('PICO_QUESTION_REQUIRES_GOAL_AND_THREE_HINTS');
+  if(!['ready','listening'].includes(input.speech?.state))throw Error('PICO_INVALID_SPEECH_STATE');
+ }
+}
+function createPicoSupport({onEvent=()=>{}}={}){
+ let input=null,opened=false,language='en',stage=0,revision=0,screen=null,dismissedFeedback=false;
+ const control=(type,disabled=false)=>({id:type,label:EVENTS[type],disabled,title:type==='REPLAY'?'音響凍結中':''});
+ function project(){
+  let model={kind:'inactive',text:'',secondary:'',buttons:[],rescue:null,threeRow:false,supportStage:0,displayMode:'normal'};
+  if(input.mode==='story')model={...model,kind:opened?'story-support':'story',text:language==='ja'&&input.japanese?input.japanese:input.english,buttons:opened?[control('NEXT'),control('SHOW_ENGLISH'),control('SHOW_JAPANESE',!input.japanese),control('REPLAY',true)]:[control('NEXT'),control('OPEN_SUPPORT')]};
+  if(input.mode==='question'){
+   const listening=input.speech.state==='listening',hint=stage?'ピコ：'+input.hints[stage-1]:'',feedback=dismissedFeedback?'':input.speech.feedbackJa||'';
+   model={...model,kind:'question',text:input.goalJa,secondary:input.notice||feedback||[hint,listening?'聞き取り中…':''].filter(Boolean).join('　'),buttons:[control('REQUEST_SPEECH',listening),control('OPEN_SUPPORT')],rescue:control('SKIP_QUESTION'),threeRow:!!(stage||feedback||input.notice),supportStage:stage,displayMode:input.notice?'notice':feedback?'feedback':listening?'listening':stage?'support':'normal'};
+  }
+  screen=freeze({...model,apiVersion:API_VERSION,version:VERSION,key:input.key,revision:++revision,dialogueHeight:model.threeRow?140:108});return screen;
+ }
+ function update(next){
+  validate(next);const incoming=copy(next);
+  if(!input||input.key!==incoming.key||input.mode!==incoming.mode){opened=false;language='en';stage=0;dismissedFeedback=false;}
+  else if(JSON.stringify(input.speech)!==JSON.stringify(incoming.speech))dismissedFeedback=false;
+  input=incoming;return project();
+ }
+ function act(type,lease=screen?.revision){
+  if(!screen||lease!==screen.revision||![...screen.buttons,...(screen.rescue?[screen.rescue]:[])].some(b=>b.id===type&&!b.disabled))return null;
+  if(type==='OPEN_SUPPORT'){if(input.mode==='story')opened=true;else{stage=Math.min(stage+1,3);dismissedFeedback=true;}}
+  if(type==='SHOW_ENGLISH')language='en';if(type==='SHOW_JAPANESE')language='ja';
+  const event=freeze({apiVersion:API_VERSION,type,key:input.key,revision:screen.revision});project();onEvent(event);return event;
+ }
+ return Object.freeze({update,act,screen:()=>screen,reset:()=>{input=null;screen=null;opened=false;language='en';stage=0;++revision;}});
+}
+function createView({document,root,rescueRoot}){
+ if(!root||!rescueRoot)throw Error('PICO_MOUNT_REQUIRED');
+ const rescue=document.createElement('button');rescue.id='question-return';rescue.dataset.picoRescue='';rescue.hidden=true;rescueRoot.append(rescue);let lease=0;
+ function hide(){++lease;rescue.hidden=true;rescue.onclick=null;root.removeAttribute('data-pico-version');root.removeAttribute('data-support-stage');root.removeAttribute('data-display-mode');}
+ function render(screen,onAction){
+  const token=++lease;root.className='pico-dialogue '+(screen.threeRow?'threeRow':'twoRow');root.dataset.picoVersion=VERSION;root.dataset.supportStage=String(screen.supportStage);root.dataset.displayMode=screen.displayMode;root.replaceChildren();
+  const text=document.createElement('div'),support=document.createElement('div'),actions=document.createElement('div');text.id='text';support.id='support';actions.id='actions';text.textContent=screen.text;support.textContent=screen.secondary;root.append(text,support,actions);
+  const configure=(b,c)=>{b.textContent=c.label;b.disabled=c.disabled;b.title=c.title||'';b.dataset.command=c.id;b.onclick=()=>{if(token===lease&&b.isConnected&&!b.disabled)onAction(c.id,screen.revision);};};
+  screen.buttons.forEach(c=>{const b=document.createElement('button');configure(b,c);actions.append(b);});rescue.hidden=!screen.rescue;rescue.onclick=null;if(screen.rescue)configure(rescue,screen.rescue);
+ }
+ return Object.freeze({render,hide,dispose:()=>{hide();rescue.remove();}});
+}
+return Object.freeze({VERSION,API_VERSION,EVENTS,createPicoSupport,createView});
+});
 
 }};
 const cache={};

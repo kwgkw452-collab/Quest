@@ -2,19 +2,20 @@
 const {createRunner}=require('./runner.cjs');
 const {createSaveStore}=require('./save.cjs');
 const {projectScreen,allows}=require('./screen-model.cjs');
+const {createPicoAdapter}=require('./pico-adapter.cjs');
 const {backdropBeforeCursor}=require('./graphic-view.cjs');
 function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:runnerFactory=createRunner,createStore=pack=>createSaveStore({key:'quest.v2.test.'+pack.id}),createSpeech,onScreen=()=>{},onEvent=()=>{},onGraphic=()=>{}}){
  let active=null,epoch=0,revision=0,phase='loading',fault='',screen=projectScreen({phase});
  const current=c=>active===c&&c.epoch===epoch;
  function publish(){
-  const c=active;screen=projectScreen({phase,state:c?.runner.state(),event:c?.event,line:c?.line,opened:c?.opened,language:c?.language,documentCursor:c?.documentCursor,documentLanguage:c?.documentLanguage,notice:c?.notice,error:fault});
+  const c=active;const pico=c?.pico.sync({state:c.runner.state(),line:c.line,event:c.event,notice:c.notice});screen=projectScreen({phase,pico,state:c?.runner.state(),event:c?.event,line:c?.line,documentCursor:c?.documentCursor,documentLanguage:c?.documentLanguage,notice:c?.notice,error:fault});
   const lease=++revision;onScreen(screen,id=>dispatch(id,lease));
  }
  function failed(c,e){if(c&&!current(c))return;fault=String(e?.message||e);onEvent({type:'error',error:fault});if(c?.runner.state().status==='QUESTION'){c.notice='保存または処理を完了できませんでした。もう一度操作してください。';phase='ready';}else phase='error';publish();}
  async function accept(c,event){
   if(!current(c)||event.type==='stale')return;
   c.event=event;
-  if(event.type==='line'){c.line=event;c.opened=false;c.language='en';}
+  if(event.type==='line'){c.line=event;}
   if(event.type==='document'){c.documentCursor=0;c.documentLanguage='en';if(event.content.card)onGraphic(event.content.card);}
   if(['line','accepted','complete','document-complete'].includes(event.type)&&c.runner.state().status==='READY'){
    c.pendingCheckpoint=event;await c.store.write(c.runner.snapshot());if(!current(c))return;c.pendingCheckpoint=null;
@@ -32,7 +33,8 @@ function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:
    const store=createStore(pack),speech=createSpeech();let saved=resume?store.read():null;
    if(resume&&!saved)saved=await loadLegacy(pack);
    if(version!==epoch){speech.cancel();return;}
-   const c={epoch:version,id,pack,store,speech,request:0,work:false,line:null,event:null,opened:false,language:'en',documentCursor:0,documentLanguage:'en',notice:'',backdrop:null,pendingCheckpoint:null};
+   const c={epoch:version,id,pack,store,speech,request:0,work:false,line:null,event:null,documentCursor:0,documentLanguage:'en',notice:'',backdrop:null,pendingCheckpoint:null};
+   c.pico=createPicoAdapter({pack,session:String(version)});
    c.runner=runnerFactory(pack,{recognize:speech.recognize,cancelSpeech:speech.cancel,storage:store,initialSnapshot:saved||undefined,onEvent:e=>{
     if(!current(c))return;onEvent(e);if(e.type==='scene'&&e.asset){c.backdrop=e.asset;onGraphic(e.asset);}
    }});
@@ -49,16 +51,19 @@ function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:
    return load(c?.id||lastRequested,{resume:true});
   }
   if(!c)return {type:'ignored'};
+  if(screen.pico){
+   const intent=c.pico.act(id);if(!intent)return {type:'ignored'};
+   onEvent({type:'pico-action',event:intent});
+   if(['OPEN_SUPPORT','SHOW_ENGLISH','SHOW_JAPANESE'].includes(intent.type)){
+    if(screen.kind==='question'){++c.request;c.runner.stopSpeech();}
+    publish();return;
+   }
+   id={NEXT:'next',REQUEST_SPEECH:'talk',SKIP_QUESTION:'rescue'}[intent.type];
+  }
   if(id==='talk'){
    const request=++c.request;
    try{const pending=c.runner.talk();publish();const e=await pending;if(current(c)&&request===c.request){++revision;await accept(c,e);}}
    catch(e){if(current(c)&&request===c.request)failed(c,e);}return;
-  }
-  if(id==='pico'&&screen.kind==='question'){
-   ++c.request;c.runner.stopSpeech();await accept(c,c.runner.support());return;
-  }
-  if(['pico','english','japanese'].includes(id)){
-   if(id==='pico')c.opened=true;else c.language=id==='japanese'?'ja':'en';publish();return;
   }
   c.work=true;++revision;
   try{

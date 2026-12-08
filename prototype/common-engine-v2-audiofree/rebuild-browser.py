@@ -11,7 +11,7 @@ init='''let api;Object.defineProperty(window,'QuestV2',{configurable:true,get(){
 window.SpeechRecognition=class {start(){window.__asr=this;window.__lateResult=this.onresult;window.__lateEnd=this.onend;}abort(){}};
 const timer=window.setTimeout;window.setTimeout=(f,ms,...a)=>timer(f,ms===12000&&window.__mode==='timeout'?200:ms,...a);
 window.__finish=(type,text)=>{if(type==='final')__asr.onresult?.({results:[[{transcript:text}]],resultIndex:0});else __asr.onerror?.({error:type})};
-window.__visible=()=>{const b=document.querySelector('#question-return'),r=b.getBoundingClientRect(),s=getComputedStyle(b),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2),game=document.querySelector('.game'),g=game.getBoundingClientRect(),d=document.querySelector('#dialogue').getBoundingClientRect(),bg=document.querySelector('#backdrop').getBoundingClientRect();return {hidden:b.hidden,display:s.display,visibility:s.visibility,opacity:s.opacity,rect:r.toJSON(),height:innerHeight,width:innerWidth,hit:hit===b||b.contains(hit),outsideGame:!game.contains(b),belowGame:r.top>=g.bottom,stage:g.toJSON(),clientWidth:game.clientWidth,dialogue:d.toJSON(),background:bg.toJSON(),textMetrics:['text','support'].map(id=>{const e=document.getElementById(id);return {id,scroll:e.scrollHeight,client:e.clientHeight}}),question:__runner.state().question,status:__runner.state().status,actions:[...document.querySelectorAll('#actions button')].map(x=>({text:x.textContent,disabled:x.disabled,rect:x.getBoundingClientRect().toJSON()}))}};'''
+window.__visible=()=>{const b=document.querySelector('#question-return'),r=b.getBoundingClientRect(),s=getComputedStyle(b),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2),game=document.querySelector('.game'),g=game.getBoundingClientRect(),d=document.querySelector('#dialogue').getBoundingClientRect(),bg=document.querySelector('#backdrop').getBoundingClientRect();return {hidden:b.hidden,display:s.display,visibility:s.visibility,opacity:s.opacity,rect:r.toJSON(),height:innerHeight,width:innerWidth,hit:hit===b||b.contains(hit),outsideGame:!game.contains(b),belowGame:r.top>=g.bottom,stage:g.toJSON(),clientWidth:game.clientWidth,dialogue:d.toJSON(),background:bg.toJSON(),textMetrics:['text','support'].map(id=>{const e=document.getElementById(id);return {id,scroll:e.scrollHeight,client:e.clientHeight}}),question:{...__runner.state().question,supportStage:Number(document.querySelector("#dialogue").dataset.supportStage),displayMode:document.querySelector("#dialogue").dataset.displayMode,displayText:document.querySelector("#support").textContent},status:__runner.state().status,actions:[...document.querySelectorAll('#actions button')].map(x=>({text:x.textContent,disabled:x.disabled,rect:x.getBoundingClientRect().toJSON()}))}};'''
 negatives={'s007.communication.1':'goodbye','s007.communication.3':'run fast','s007.communication.5':'move','s007.communication.6':'worry','s007.communication.7':'leave','s007.communication.8':'go now','s007.communication.9':'shout','s007.communication.10':'bad photo'}
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_EXECUTABLE') or __import__('shutil').which('google-chrome') or __import__('shutil').which('chromium'));ctx=browser.new_context(viewport={'width':844,'height':390});ctx.add_init_script(init);page=ctx.new_page();responses=[];page.on('response',lambda r:responses.append(r));errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(base+'?story='+story,wait_until='load')
@@ -20,14 +20,15 @@ with sync_playwright() as p:
  files={}
  for r in responses:
   name=Path(urlparse(r.url).path).name
-  if name in ['unified.html','unified.js','unified.css','quest-v2.browser.js'] and r.status==200:
+  if name in ['unified.html','unified.js','unified.css','quest-v2.browser.js','pico.css'] and r.status==200:
    try:body=r.body()
    except:continue
    digest=hashlib.sha256(body).hexdigest()
-   if digest==hashlib.sha256((HERE/name).read_bytes()).hexdigest():files[name]={'url':r.url,'sha256':digest}
- assert len(files)==4,files
+   if digest==hashlib.sha256(((HERE.parent/'pico-support'/name) if name=='pico.css' else (HERE/name)).read_bytes()).hexdigest():files[name]={'url':r.url,'sha256':digest}
+ assert len(files)==5,files
  def inspect(q,stage,listening=False):
   page.wait_for_function('()=>{const b=document.querySelector("#question-return"),r=b.getBoundingClientRect();const g=document.querySelector(".game").getBoundingClientRect();return !b.hidden&&r.top>=0&&r.bottom<=innerHeight&&g.top>=-1&&g.bottom<=innerHeight}')
+  assert page.evaluate('()=>__runner.state().question.supportStage')==0,'host legacy hint state must remain unused'
   d=page.evaluate('()=>__visible()');assert not d['hidden'] and d['display']!='none' and d['visibility']=='visible' and float(d['opacity'])>0
   assert d['rect']['x']>=0 and d['rect']['right']<=d['width'] and d['rect']['top']>=0 and d['rect']['bottom']<=d['height'] and d['hit'],d
   assert all(t['scroll']<=t['client']+1 for t in d['textMetrics']),d['textMetrics']
