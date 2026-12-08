@@ -542,15 +542,41 @@ function createPicoSupport({onEvent=()=>{}}={}){
 }
 function createView({document,root,rescueRoot}){
  if(!root||!rescueRoot)throw Error('PICO_MOUNT_REQUIRED');
- const rescue=document.createElement('button');rescue.id='question-return';rescue.dataset.picoRescue='';rescue.hidden=true;rescueRoot.append(rescue);let lease=0;
- function hide(){++lease;rescue.hidden=true;rescue.onclick=null;root.removeAttribute('data-pico-version');root.removeAttribute('data-support-stage');root.removeAttribute('data-display-mode');}
+ const win=document.defaultView,layout=document.createElement('div'),rescue=document.createElement('button');
+ layout.dataset.picoOperationLayout='';rescueRoot.before(layout);layout.append(rescueRoot,rescue);
+ rescue.id='question-return';rescue.dataset.picoRescue='';rescue.hidden=true;
+ let lease=0,active=false,frame=0;
+ function place(){
+  frame=0;if(!active)return;
+  const gap=8,v=win.visualViewport,top=v?.offsetTop||0,left=v?.offsetLeft||0,height=v?.height||win.innerHeight,width=v?.width||win.innerWidth;
+  const button=rescue.getBoundingClientRect(),band=button.height+2*gap;
+  // Two protected bands guarantee one visible choice while the operation area is visible.
+  // Cap the whole reference stage uniformly; never cover or rescale an individual Graphic.
+  layout.style.setProperty('--pico-rescue-band',band+'px');
+  layout.style.setProperty('--pico-operation-max-width',Math.max(1,height-2*band-4)*13/6+'px');
+  const stage=rescueRoot.getBoundingClientRect(),box=layout.getBoundingClientRect();
+  const below=stage.bottom+gap,above=stage.top-gap-button.height;
+  const fits=y=>y>=top+gap&&y+button.height<=top+height-gap;
+  const placement=fits(below)?'below':fits(above)?'above':stage.bottom<=top?'below':'above';
+  const y=placement==='below'?below:above;
+  const minX=Math.max(stage.left+gap,left+gap),maxX=Math.min(stage.right-gap-button.width,left+width-gap-button.width);
+  rescue.style.top=y-box.top+'px';rescue.style.left=Math.max(minX,maxX)-box.left+'px';
+  rescue.dataset.picoPlacement=placement;
+ }
+ function schedule(){if(active&&!frame)frame=win.requestAnimationFrame(place);}
+ const observer=new win.ResizeObserver(schedule);observer.observe(rescueRoot);observer.observe(rescue);
+ win.addEventListener('scroll',schedule,{passive:true,capture:true});win.addEventListener('resize',schedule);
+ win.visualViewport?.addEventListener('resize',schedule);win.visualViewport?.addEventListener('scroll',schedule);
+ function hide(){++lease;active=false;if(frame)win.cancelAnimationFrame(frame);frame=0;rescue.hidden=true;rescue.onclick=null;layout.removeAttribute('data-question');root.removeAttribute('data-pico-version');root.removeAttribute('data-support-stage');root.removeAttribute('data-display-mode');}
  function render(screen,onAction){
   const token=++lease;root.className='pico-dialogue '+(screen.threeRow?'threeRow':'twoRow');root.dataset.picoVersion=VERSION;root.dataset.supportStage=String(screen.supportStage);root.dataset.displayMode=screen.displayMode;root.replaceChildren();
   const text=document.createElement('div'),support=document.createElement('div'),actions=document.createElement('div');text.id='text';support.id='support';actions.id='actions';text.textContent=screen.text;support.textContent=screen.secondary;root.append(text,support,actions);
   const configure=(b,c)=>{b.textContent=c.label;b.disabled=c.disabled;b.title=c.title||'';b.dataset.command=c.id;b.onclick=()=>{if(token===lease&&b.isConnected&&!b.disabled)onAction(c.id,screen.revision);};};
-  screen.buttons.forEach(c=>{const b=document.createElement('button');configure(b,c);actions.append(b);});rescue.hidden=!screen.rescue;rescue.onclick=null;if(screen.rescue)configure(rescue,screen.rescue);
+  screen.buttons.forEach(c=>{const b=document.createElement('button');configure(b,c);actions.append(b);});rescue.hidden=!screen.rescue;rescue.onclick=null;active=!!screen.rescue;
+  if(active){layout.dataset.question='';configure(rescue,screen.rescue);place();}else layout.removeAttribute('data-question');
  }
- return Object.freeze({render,hide,dispose:()=>{hide();rescue.remove();}});
+ function dispose(){hide();observer.disconnect();win.removeEventListener('scroll',schedule,true);win.removeEventListener('resize',schedule);win.visualViewport?.removeEventListener('resize',schedule);win.visualViewport?.removeEventListener('scroll',schedule);rescue.remove();if(layout.parentNode)layout.replaceWith(rescueRoot);}
+ return Object.freeze({render,hide,dispose});
 }
 return Object.freeze({VERSION,API_VERSION,EVENTS,createPicoSupport,createView});
 });

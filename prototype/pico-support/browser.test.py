@@ -23,7 +23,7 @@ with sync_playwright() as p:
     assert int(page.locator('#dialogue').get_attribute('data-support-stage'))==stage
     # The same question preserves support; the next key resets it below.
     if mode=='Listening':assert page.get_by_role('button',name='話す',exact=True).is_disabled()
-    d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),d=document.querySelector("#dialogue").getBoundingClientRect(),s=document.querySelector("#stage").getBoundingClientRect();return {rect:r.toJSON(),hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,height:innerHeight,dialogue:d.height,stageWidth:s.width,overlap:r.bottom>d.top}}')
+    d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),d=document.querySelector("#dialogue").getBoundingClientRect(),s=document.querySelector("#stage").getBoundingClientRect();return {rect:r.toJSON(),hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,height:innerHeight,dialogue:d.height,stageWidth:s.width,overlap:Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>.5&&Math.min(r.right,s.right)-Math.max(r.left,s.left)>.5}}')
     assert d['hit'] and 0<=d['rect']['top']<d['rect']['bottom']<=h and not d['overlap'],d
     expected=140 if not stage and mode in ['REJECT','UNKNOWN'] else 108
     assert abs(d['dialogue']*1560/d['stageWidth']-expected)<.25,d

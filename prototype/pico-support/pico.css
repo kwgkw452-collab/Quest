@@ -10,7 +10,11 @@
 .pico-dialogue #actions button{box-sizing:border-box;flex:0 0 auto;font:1.2820513cqw/1 system-ui,sans-serif;white-space:nowrap;background:#acd8ff;color:#061b33;border:0;border-radius:.3846154cqw;padding:.3846154cqw .7692308cqw;cursor:pointer}
 .pico-dialogue #actions button:hover{background:#e0f1ff}
 .pico-dialogue #actions button:disabled{opacity:.5;cursor:not-allowed}
-[data-pico-rescue]{box-sizing:border-box;position:absolute;z-index:2;top:8px;right:8px;min-height:44px;padding:9px 12px;font:700 16px/1.5 system-ui,sans-serif;border-radius:8px;background:#f5f8ff;color:#061b33;border:2px solid #5c91bf;box-shadow:0 2px 8px #0008;cursor:pointer}
+/* The Graphic stage is protected; rescue occupies a reserved band outside it.
+   Both bands have measured button height + 8px clearance on each edge. */
+[data-pico-operation-layout]{box-sizing:border-box;position:relative;width:100%;margin-inline:auto}
+[data-pico-operation-layout][data-question]{max-width:var(--pico-operation-max-width,100%);padding-block:var(--pico-rescue-band,62px)}
+[data-pico-rescue]{box-sizing:border-box;position:absolute;z-index:2;top:8px;left:8px;min-height:44px;padding:9px 12px;font:700 16px/1.5 system-ui,sans-serif;border-radius:8px;background:#f5f8ff;color:#061b33;border:2px solid #5c91bf;box-shadow:0 2px 8px #0008;cursor:pointer}
 [data-pico-rescue][hidden]{display:none}
 
 .pico-dialogue:not(.threeRow):has(#support:empty) #text{grid-column:1/-1}

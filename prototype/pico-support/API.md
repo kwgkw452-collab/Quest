@@ -49,7 +49,17 @@ Pico never advances on ACCEPT or SKIP itself. It does not import a runner, Judge
 
 `createView({document,root,rescueRoot})` renders the returned screen using `render(screen,onAction)`, with `onAction(type,screenRevision)`; `hide()` retires callbacks/hides rescue and `dispose()` removes it. `root` is the dialogue mount, `rescueRoot` is the reference stage. Both may be supplied by a minimal standalone HTML host. Load `pico.css`.
 
-The view alone creates Pico text, hints, buttons, names, disabled state and independent rescue. The host must not also render a legacy Pico UI. Rescue is inside the stage at top/right with a >=44 CSS-pixel target. Bottom dialogue is 108 reference pixels, 140 only for visible feedback/notice requiring the third row; opening hints alone stays 108, controls left aligned. The host supplies stage containment and viewport fitting; it owns Graphics. `data-pico-version`, `data-support-stage`, `data-display-mode` describe rendered state and support browser contract checks. `hidden` rescue remains absent outside questions. Standard mounts keep existing accessible `text/support/actions/question-return` IDs; mount one view per document.
+The view alone creates Pico text, hints, buttons, names, disabled state and independent rescue. The host must not also render a legacy Pico UI. `createView` wraps the supplied reference stage in one private Pico operation layout; it does not change the authored Graphic, backdrop rendering or game logic. Normal Story adds no bands or stage size cap. `dispose` restores the original stage node.
+
+### Communication rescue placement contract
+
+The **entire Graphic/reference stage is a protected rectangle**, including Goal, hints and speech controls. Rescue never paints over that rectangle. During a question, Pico reserves a full-width band above and below it, each `measured rescue height + 2 × 8px`. The button retains its physical >=44px touch target. The whole 1560×720 stage is uniformly fitted to a maximum height of `visual viewport height − 2 bands − 4px rounding clearance`; no individual Graphic is resized or cropped. On narrow portrait screens, available width remains the limiting size.
+
+The view measures the stage and actual visual viewport on render, scroll, resize and observed size changes. It prefers the **below-stage band**, next to the Goal/speech area. If that full button would leave the viewport, it chooses the above-stage band. The two-band height budget guarantees at least one complete band can be visible while the stage/operation area is in view. A page scrolled entirely away from the game is outside this visibility condition. Horizontal placement uses the intersection of stage width and visual viewport with 8px clearance.
+
+Position is absolute **within Pico's reserved operation layout**, never `position:fixed`. Scroll does not alter input, hint state, focus, Story or Save, and the view never scrolls the page to make its own button visible. The existing host may reveal its play surface on render; subsequent ordinary wheel scrolling must also preserve rescue visibility without that reveal. `data-pico-placement` exposes the chosen band for DOM diagnostics.
+
+Bottom dialogue remains 108 reference pixels, 140 only for visible feedback/notice requiring the third row; hints alone stay108 and controls stay left aligned. `data-pico-version`, `data-support-stage`, `data-display-mode` describe rendered state. Rescue remains hidden outside questions. Standard mounts keep existing accessible `text/support/actions/question-return` IDs; mount one view per document.
 
 ## Versioning
 
