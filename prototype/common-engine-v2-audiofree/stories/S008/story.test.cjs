@@ -12,14 +12,18 @@ const {createSaveStore} = require('../../save.cjs');
 const pack = require('./story.json');
 const corpus = require('./qa-corpus.json');
 const catalog = require('../catalog.json');
+const artwork = require('../../../../docs/implementation/common-v2-rebuild-20261209/ARTWORK_REFERENCE.json');
 
-test('S008 catalog, V2 schema and original graphic bytes', () => {
+test('S008 catalog, V2 schema and Director-corrected 27b Graphic bytes', () => {
   assert.deepEqual(validate(pack), []);
   const entry = catalog.stories.find(s => s.id === pack.id);
   assert.equal(entry.path, './S008/story.json');
   assert.equal(entry.legacySave, false);
   assert.equal(Object.keys(corpus.graphics).length, 19);
-  for (const [name, sha] of Object.entries(corpus.graphics)) {
+  assert.equal(artwork.sourceSHA, '27b7857676434347a48be4008e1a150e20b99fd9');
+  assert.equal(Object.keys(artwork.graphics).length, 19);
+  assert.notEqual(artwork.graphics['s008_g01.png'], corpus.graphics['s008_g01.png'], 'obsolete pre-safe-area art cannot be accepted');
+  for (const [name, sha] of Object.entries(artwork.graphics)) {
     const bytes = readFileSync(resolve(__dirname, '../../../../images/008', name));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), sha, name);
     assert.equal(bytes.readUInt32BE(16), 1560);

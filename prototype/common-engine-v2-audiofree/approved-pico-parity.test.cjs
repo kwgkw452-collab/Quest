@@ -43,9 +43,12 @@ for(const storyId of ['S005','S006','S007']){
  });
 }
 test('common UI never adds an invented generic English support prompt',()=>{
- const src=fs.readFileSync(path.join(__dirname,'unified.js'),'utf8');
+ const src=['unified.js','screen-model.cjs','player-controller.cjs','player-view.cjs'].map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n');
  assert(!src.includes('How would you say this in English?'));
  const engine=fs.readFileSync(path.join(__dirname,'communication.cjs'),'utf8');
  assert(engine.includes("supportText?'ピコ：'+supportText:''"));
- assert(src.includes('setText(v.goalJa,v.displayText)'));
+ const {projectScreen}=require('./screen-model.cjs');
+ const q={state:'READY',goalJa:'author goal',displayText:'author hint',supportStage:1,feedbackJa:null};
+ const screen=projectScreen({state:{status:'QUESTION',question:q}});
+ assert.equal(screen.text,q.goalJa);assert.equal(screen.secondary,q.displayText);
 });

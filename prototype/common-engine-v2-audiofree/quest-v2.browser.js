@@ -160,7 +160,7 @@ module.exports={validate};
 "speech-browser.cjs":function(module,exports,require){
 'use strict';
 // No dependency on AudioManager; only browser SpeechRecognition. No implicit text fallback.
-function createBrowserSpeech({env=(typeof window==='undefined'?{}:window),language='en-US',timeoutMs=12000}={}){
+function createBrowserSpeech({env=(typeof window==='undefined'?{}:window),language='en-US',timeoutMs=12000,settleOnTerminalEvent=false}={}){
  let seq=0,live=null;
  function cancel(){if(!live)return;const x=live;live=null;x.finish({status:'cancelled'});try{x.instance.abort();}catch{}}
  function recognize({attemptId,lang=language}={}){
@@ -172,8 +172,8 @@ function createBrowserSpeech({env=(typeof window==='undefined'?{}:window),langua
    const instance=new Cls();let ended=false,choice=null,timer=null;
    const finish=value=>{if(ended)return;ended=true;if(timer!==null)clearTimeout(timer);if(live?.id===id)live=null;instance.onresult=null;instance.onerror=null;instance.onend=null;resolve({...value,attemptId});};
    live={id,instance,finish};instance.lang=lang;instance.interimResults=false;instance.continuous=false;instance.maxAlternatives=3;
-   instance.onresult=event=>{const a=event.results?.[event.resultIndex??0];const texts=[];for(let k=0;k<(a?.length||0);k++){const s=a[k]?.transcript;if(typeof s==='string'&&s.trim())texts.push(s.trim());}if(texts.length)choice={status:'final',text:texts[0],alternatives:texts};};
-   instance.onerror=event=>{const code=event?.error;choice={status:code==='not-allowed'||code==='service-not-allowed'?'permission-denied':code==='no-speech'?'no-speech':'error',reason:code||'unknown'};};
+   instance.onresult=event=>{const a=event.results?.[event.resultIndex??0];if(settleOnTerminalEvent&&a?.isFinal===false)return;const texts=[];for(let k=0;k<(a?.length||0);k++){const s=a[k]?.transcript;if(typeof s==='string'&&s.trim())texts.push(s.trim());}if(texts.length){choice={status:'final',text:texts[0],alternatives:texts};if(settleOnTerminalEvent){finish(choice);try{instance.abort();}catch{}}}};
+   instance.onerror=event=>{const code=event?.error;choice={status:code==='not-allowed'||code==='service-not-allowed'?'permission-denied':code==='no-speech'?'no-speech':'error',reason:code||'unknown'};if(settleOnTerminalEvent){finish(choice);try{instance.abort();}catch{}}};
    instance.onend=()=>finish(choice||{status:'no-speech'});
    try{instance.start();if(!ended&&Number.isFinite(timeoutMs)&&timeoutMs>0)timer=setTimeout(()=>{finish({status:'timeout'});try{instance.abort();}catch{}},timeoutMs);}catch(e){finish({status:'error',reason:String(e?.message||e)});}
   });
@@ -255,7 +255,7 @@ const {createCommunication}=require('./communication.cjs');
 const {createVocabularyBattle}=require('./vocabulary-battle.cjs');
 function createRunner(pack,{recognize,judge,cancelSpeech,storage,onEvent,initialSnapshot}={}){
  const errors=validate(pack);if(errors.length)throw Error('INVALID_PACKAGE:'+errors.join(','));
- let scene=pack.entry,index=0,status='READY',communication=null,battle=null,feature=null,serial=0,advancing=false;
+ let scene=pack.entry,index=0,status='READY',communication=null,battle=null,feature=null,serial=0,advancing=false,skipping=false;
  let flags={};let events=[];
  if(initialSnapshot){if(initialSnapshot.storyId!==pack.id||initialSnapshot.schemaVersion!==1)throw Error('SAVE_MISMATCH');if(!pack.scenes[initialSnapshot.scene]||!Number.isInteger(initialSnapshot.index)||initialSnapshot.index<0||initialSnapshot.index>=pack.scenes[initialSnapshot.scene].steps.length)throw Error('INVALID_SAVE_CURSOR');if(initialSnapshot.status!=='READY')throw Error('UNSAFE_RESUME_STATE');if(!initialSnapshot.flags||typeof initialSnapshot.flags!=='object'||Array.isArray(initialSnapshot.flags)||Object.entries(initialSnapshot.flags).some(([k,v])=>!Object.prototype.hasOwnProperty.call(pack.saveKeys||{},k)||typeof v!==pack.saveKeys[k]))throw Error('INVALID_SAVE_FLAGS');scene=initialSnapshot.scene;index=initialSnapshot.index;flags={...initialSnapshot.flags};}
  const emit=e=>{events.push(e);onEvent?.(e);return e;};
@@ -280,27 +280,193 @@ function createRunner(pack,{recognize,judge,cancelSpeech,storage,onEvent,initial
   }throw Error('RUNAWAY_STORY');} finally {advancing=false;}
  }
  const stopSpeech=()=>{if(status!=='QUESTION')throw Error('NOT_QUESTION');return communication.stopListening();};
- const support=()=>{if(status!=='QUESTION')throw Error('NOT_QUESTION');return emit({type:'hint',view:communication.support()});};
- async function talk(){if(status!=='QUESTION'&&status!=='BATTLE')throw Error('NOT_SPEECH_STEP');const previous=serial;const target=status==='QUESTION'?communication:battle;const result=await target.speak();if(serial!==previous||!['QUESTION','BATTLE'].includes(status))return emit({type:'stale'});
+ const support=()=>{if(skipping)throw Error('QUESTION_LEAVE_IN_PROGRESS');if(status!=='QUESTION')throw Error('NOT_QUESTION');return emit({type:'hint',view:communication.support()});};
+ async function talk(){if(skipping)throw Error('QUESTION_LEAVE_IN_PROGRESS');if(status!=='QUESTION'&&status!=='BATTLE')throw Error('NOT_SPEECH_STEP');const previous=serial;const target=status==='QUESTION'?communication:battle;const result=await target.speak();if(serial!==previous||!['QUESTION','BATTLE'].includes(status))return emit({type:'stale'});
   if(result.type==='accepted'&&status==='QUESTION'){status='READY';communication=null;index++;return emit(result);}
   if(result.type==='complete'){status='READY';battle=null;index++;return emit(result);}
   return emit(result);
  }
  function documentDone(){if(status!=='DOCUMENT')throw Error('NOT_DOCUMENT');status='READY';feature=null;index++;return emit({type:'document-complete'});}
- function skipQuestion(){
-  if(status!=='QUESTION')return emit({type:'stale'});
-  serial++;communication.cancel();communication=null;
-  index++;status='READY';
-  return emit({type:'question-skipped'});
+ async function skipQuestion(){
+  if(status!=='QUESTION'||skipping)return emit({type:'stale'});
+  skipping=true;const token=++serial,target=communication;
+  target.stopListening();
+  const next={...snapshot(),index:index+1,status:'READY'};
+  try{
+   if(storage)await storage.write(next);
+   if(serial!==token||status!=='QUESTION')return emit({type:'stale'});
+   target.cancel();communication=null;index++;status='READY';
+   return emit({type:'question-skipped'});
+  }finally{skipping=false;}
  }
+
  function back(){if(advancing)return emit({type:'ignored',reason:'save-in-progress'});serial++;communication?.cancel();battle?.cancel();communication=null;battle=null;feature=null;status='RETURNED';return emit({type:'return'});}
  return {advance,talk,support,stopSpeech,documentDone,skipQuestion,returnToAdventure:back,state,snapshot};
 }
 module.exports={createRunner};
 
 
+},
+"screen-model.cjs":function(module,exports,require){
+'use strict';
+// The only product control policy. Legacy Communication.actions is not an input.
+const LABELS=Object.freeze({next:'次へ',pico:'ピコサポート',english:'英文を見る',japanese:'日本語を見る',replay:'もう一度聞く',talk:'話す',rescue:'冒険に戻る',back:'冒険に戻る',resume:'冒険を再開',restart:'最初からやり直す',retry:'保存地点から再試行','document-next':'次の文','document-done':'読み終えた','document-language':'日本語'});
+function button(id,disabled=false,label=LABELS[id]){if(!Object.hasOwn(LABELS,id))throw Error('UNKNOWN_SCREEN_COMMAND');return Object.freeze({id,label,disabled,title:id==='replay'?'音響凍結中':''});}
+function projectScreen({phase='ready',state,event,line,opened=false,language='en',documentCursor=0,documentLanguage='en',notice='',error=''}={}){
+ let result;
+ if(phase==='loading')result={kind:'loading',text:'Storyを読み込み中…',secondary:'',buttons:[]};
+ else if(phase==='error')result={kind:'error',text:'エラー：'+error,secondary:'',buttons:[button('retry')]};
+ else if(state?.status==='QUESTION'){
+  const q=state.question,listening=q.state==='LISTENING';
+  result={kind:'question',text:q.goalJa,secondary:notice||q.displayText||'',threeRow:!!(q.supportStage||q.feedbackJa||notice),buttons:[button('talk',listening),button('pico')],rescue:button('rescue')};
+ }else if(state?.status==='BATTLE'){
+  const b=state.battle;result={kind:'battle',text:b.prompt||'単語を言おう',secondary:b.status==='LISTENING'?'聞き取り中…':b.feedback||'',buttons:[button('talk',b.status==='LISTENING','英単語を話す'),button('back')]};
+ }else if(state?.status==='DOCUMENT'){
+  const content=state.feature.content,lines=content.lines||[],item=lines[documentCursor];
+  result={kind:'document',text:(content.title||'文書')+(lines.length?' ('+(documentCursor+1)+' / '+lines.length+')':''),secondary:item?(documentLanguage==='ja'?item.japanese:item.english)||'':(content.body||[]).join('\n'),buttons:lines.length?[button('document-language',false,documentLanguage==='en'?'日本語':'English'),button(documentCursor<lines.length-1?'document-next':'document-done'),button('back')]:[button('document-done')]};
+ }else if(state?.status==='RETURNED')result={kind:'returned',text:'冒険に戻りました。',secondary:'再開するStoryを選択できます。保存地点がある場合は、そこから再開します。',buttons:[button('resume'),button('restart')]};
+ else if(state?.status==='ENDED')result={kind:'end',text:'このStoryをクリアしました。',secondary:JSON.stringify(state.flags),buttons:[]};
+ else if(line){
+  const english=(line.speaker?line.speaker+'：':'')+line.text;
+  result={kind:opened?'story-support':'story',text:language==='ja'&&line.supportText?line.supportText:english,secondary:'',buttons:opened?[button('next'),button('english'),button('japanese',!line.supportText),button('replay',true)]:[button('next'),button('pico')]};
+ }else result={kind:'ready',text:'処理状態：'+(event?.type||'ready'),secondary:'',buttons:state?.status==='READY'?[button('next')]:[]};
+ return Object.freeze({...result,threeRow:!!result.threeRow,buttons:Object.freeze(result.buttons),scene:state?.scene||'',status:state?.status||phase});
+}
+function allows(screen,id){return [...screen.buttons,...(screen.rescue?[screen.rescue]:[])].some(b=>b.id===id&&!b.disabled);}
+module.exports={projectScreen,allows,SCREEN_COMMANDS:LABELS,PLAYER_UI_VERSION:1};
+
+},
+"graphic-view.cjs":function(module,exports,require){
+'use strict';
+function backdropBeforeCursor(pack,snapshot){
+ if(!snapshot)return null;
+ const last=pack.sceneOrder.indexOf(snapshot.scene);if(last<0)return null;
+ let asset=null;
+ for(let n=0;n<=last;n++){
+  const name=pack.sceneOrder[n],steps=pack.scenes[name].steps,limit=n===last?Math.min(snapshot.index,steps.length):steps.length;
+  for(let i=0;i<limit;i++)if(steps[i].type==='scene')asset=steps[i].asset;
+ }
+ return asset;
+}
+function createGraphicView({element,baseURL}){
+ function set(asset){
+  if(!asset){element.style.backgroundImage='';element.removeAttribute('aria-label');return;}
+  if(typeof asset!=='string'||!/^images\/\d{3}\/[\w./-]+\.png(?:\?v=[\w.-]+)?$/.test(asset)||asset.split('?')[0].split('/').includes('..'))throw Error('INVALID_ASSET');
+  element.style.backgroundImage='url("'+new URL('../../'+asset,baseURL).href+'")';element.setAttribute('aria-label',asset);
+ }
+ return {set};
+}
+module.exports={createGraphicView,backdropBeforeCursor};
+
+},
+"player-view.cjs":function(module,exports,require){
+'use strict';
+const {SCREEN_COMMANDS}=require('./screen-model.cjs');
+function createPlayerView({document,window}){
+ const node=id=>document.getElementById(id),actions=node('actions'),rescue=node('question-return'),surface=node('play-surface');
+ let revision=0,kind='';
+ const reveal=()=>{if(kind==='question')surface.scrollIntoView({block:'nearest',inline:'nearest'});};
+ const observer=new window.ResizeObserver(reveal);observer.observe(surface);window.addEventListener('resize',reveal);
+ function render(model,dispatch){
+  const lease=++revision;kind=model.kind;node('dialogue').className=model.threeRow?'threeRow':'twoRow';node('dialogue').dataset.screen=model.kind;node('dialogue').dataset.revision=String(lease);
+  node('text').textContent=model.text;node('support').textContent=model.secondary||'';node('support').scrollTop=0;actions.replaceChildren();rescue.hidden=true;rescue.onclick=null;
+  const configure=(b,control)=>{
+   if(!Object.hasOwn(SCREEN_COMMANDS,control.id))throw Error('UNKNOWN_SCREEN_COMMAND');
+   b.textContent=control.label;b.disabled=control.disabled;b.title=control.title||'';b.dataset.command=control.id;
+   b.onclick=()=>{if(lease===revision&&b.isConnected&&!b.disabled)void dispatch(control.id);};
+  };
+  for(const control of model.buttons){const b=document.createElement('button');configure(b,control);actions.append(b);}
+  if(model.rescue){configure(rescue,model.rescue);rescue.hidden=false;}
+  node('status').textContent=model.status==='loading'?'Story: LOADING / 音楽・Voice: OFF':'Scene: '+model.scene+' / '+model.status+' / 音楽・Voice: OFF';
+  reveal();
+ }
+ function dispose(){++revision;observer.disconnect();window.removeEventListener('resize',reveal);}
+ return {render,dispose};
+}
+module.exports={createPlayerView};
+
+},
+"player-controller.cjs":function(module,exports,require){
+'use strict';
+const {createRunner}=require('./runner.cjs');
+const {createSaveStore}=require('./save.cjs');
+const {projectScreen,allows}=require('./screen-model.cjs');
+const {backdropBeforeCursor}=require('./graphic-view.cjs');
+function createPlayerController({loadPack,loadLegacy=async()=>null,createRunner:runnerFactory=createRunner,createStore=pack=>createSaveStore({key:'quest.v2.test.'+pack.id}),createSpeech,onScreen=()=>{},onEvent=()=>{},onGraphic=()=>{}}){
+ let active=null,epoch=0,revision=0,phase='loading',fault='',screen=projectScreen({phase});
+ const current=c=>active===c&&c.epoch===epoch;
+ function publish(){
+  const c=active;screen=projectScreen({phase,state:c?.runner.state(),event:c?.event,line:c?.line,opened:c?.opened,language:c?.language,documentCursor:c?.documentCursor,documentLanguage:c?.documentLanguage,notice:c?.notice,error:fault});
+  const lease=++revision;onScreen(screen,id=>dispatch(id,lease));
+ }
+ function failed(c,e){if(c&&!current(c))return;fault=String(e?.message||e);onEvent({type:'error',error:fault});if(c?.runner.state().status==='QUESTION'){c.notice='保存または処理を完了できませんでした。もう一度操作してください。';phase='ready';}else phase='error';publish();}
+ async function accept(c,event){
+  if(!current(c)||event.type==='stale')return;
+  c.event=event;
+  if(event.type==='line'){c.line=event;c.opened=false;c.language='en';}
+  if(event.type==='document'){c.documentCursor=0;c.documentLanguage='en';if(event.content.card)onGraphic(event.content.card);}
+  if(['line','accepted','complete','document-complete'].includes(event.type)&&c.runner.state().status==='READY'){
+   c.pendingCheckpoint=event;await c.store.write(c.runner.snapshot());if(!current(c))return;c.pendingCheckpoint=null;
+  }
+  if(c.runner.state().status==='READY'&&['accepted','complete','document-complete','question-skipped'].includes(event.type)){await advance(c);return;}
+  phase='ready';publish();
+ }
+ async function advance(c){if(!current(c))return;const e=await c.runner.advance();if(current(c))await accept(c,e);}
+ async function load(id,{resume=true}={}){
+  const version=++epoch,old=active;active=null;++revision;phase='loading';fault='';onGraphic(null);publish();
+  try{
+   old?.runner.returnToAdventure();await old?.speech.cancel();
+   const pack=await loadPack(id);if(version!==epoch)return;
+   if(pack.id!==id)throw Error('CATALOG_ID_MISMATCH');
+   const store=createStore(pack),speech=createSpeech();let saved=resume?store.read():null;
+   if(resume&&!saved)saved=await loadLegacy(pack);
+   if(version!==epoch){speech.cancel();return;}
+   const c={epoch:version,id,pack,store,speech,request:0,work:false,line:null,event:null,opened:false,language:'en',documentCursor:0,documentLanguage:'en',notice:'',backdrop:null,pendingCheckpoint:null};
+   c.runner=runnerFactory(pack,{recognize:speech.recognize,cancelSpeech:speech.cancel,storage:store,initialSnapshot:saved||undefined,onEvent:e=>{
+    if(!current(c))return;onEvent(e);if(e.type==='scene'&&e.asset){c.backdrop=e.asset;onGraphic(e.asset);}
+   }});
+   if(!resume)store.clear();active=c;
+   c.backdrop=backdropBeforeCursor(pack,saved);onGraphic(c.backdrop);await advance(c);
+  }catch(e){if(version===epoch)failed(active,e);}
+ }
+ async function dispatch(id,lease=revision){
+  const c=active;if(lease!==revision||!allows(screen,id)||c?.work)return {type:'ignored'};
+  if(c)c.notice='';
+  if(id==='resume'||id==='restart')return load(c.id,{resume:id==='resume'});
+  if(id==='retry'){
+   if(c?.pendingCheckpoint){try{phase='ready';await accept(c,c.pendingCheckpoint);}catch(e){failed(c,e);}return;}
+   return load(c?.id||lastRequested,{resume:true});
+  }
+  if(!c)return {type:'ignored'};
+  if(id==='talk'){
+   const request=++c.request;
+   try{const pending=c.runner.talk();publish();const e=await pending;if(current(c)&&request===c.request){++revision;await accept(c,e);}}
+   catch(e){if(current(c)&&request===c.request)failed(c,e);}return;
+  }
+  if(id==='pico'&&screen.kind==='question'){
+   ++c.request;c.runner.stopSpeech();await accept(c,c.runner.support());return;
+  }
+  if(['pico','english','japanese'].includes(id)){
+   if(id==='pico')c.opened=true;else c.language=id==='japanese'?'ja':'en';publish();return;
+  }
+  c.work=true;++revision;
+  try{
+   if(id==='next')await advance(c);
+   else if(id==='rescue'){++c.request;await accept(c,await c.runner.skipQuestion());}
+   else if(id==='back'){++c.request;await accept(c,c.runner.returnToAdventure());}
+   else if(id==='document-language'){c.documentLanguage=c.documentLanguage==='en'?'ja':'en';onEvent({type:'document-language',language:c.documentLanguage,index:c.documentCursor});publish();}
+   else if(id==='document-next'){c.documentCursor++;onEvent({type:'document-page',index:c.documentCursor});publish();}
+   else if(id==='document-done'){const e=c.runner.documentDone();onGraphic(c.backdrop);await accept(c,e);}
+  }catch(e){failed(c,e);}finally{c.work=false;}
+ }
+ let lastRequested=null;
+ const open=(id,options)=>{lastRequested=id;return load(id,options);};
+ return {load:open,dispatch,screen:()=>screen,state:()=>active?.runner.state()||null,dispose:()=>{++epoch;++revision;active?.runner.returnToAdventure();active?.speech.cancel();active=null;}};
+}
+module.exports={createPlayerController};
+
 }};
 const cache={};
 function require(name){name=name.replace(/^\.\//,'');if(!factories[name])throw Error('Unknown module '+name);if(cache[name])return cache[name].exports;const module={exports:{}};cache[name]=module;factories[name](module,module.exports,require);return module.exports;}
-root.QuestV2={...require('runner.cjs'),...require('speech-browser.cjs'),...require('judge.cjs'),...require('save.cjs'),...require('legacy-save.cjs'),...require('schema.cjs')};
+root.QuestV2={...require('runner.cjs'),...require('speech-browser.cjs'),...require('judge.cjs'),...require('save.cjs'),...require('legacy-save.cjs'),...require('schema.cjs'),...require('screen-model.cjs'),...require('graphic-view.cjs'),...require('player-view.cjs'),...require('player-controller.cjs')};
 })(typeof window!=='undefined'?window:globalThis);
