@@ -29,7 +29,10 @@ const questionActions={
  talk:['話す',()=>void speech()],
  stop:['聞き取りをやめる',()=>{interruptSpeech();paintQuestion(runner.state().question);}],
  support:['ピコサポート',()=>{interruptSpeech();paint(runner.support());}],
- return:['冒険に戻る',()=>{interruptSpeech();paint(runner.returnToAdventure());}],
+ return:['冒険に戻る',()=>{
+  interruptSpeech();
+  paint(runner.state().storyId==='S008'?runner.skipQuestion():runner.returnToAdventure());
+ }],
 };
 function paintQuestion(v){
  view.dialogue.className=v.layoutMode;
@@ -73,7 +76,7 @@ function showDocument(content){
  addButton('冒険に戻る',()=>paint(runner.returnToAdventure()));
 }
 function checkpoint(event){
- if(!runner||!store||!['line','accepted','complete','document-complete'].includes(event.type))return;
+ if(!runner||!store||!['line','accepted','complete','document-complete','question-skipped'].includes(event.type))return;
  const snapshot=runner.snapshot();
  if(snapshot.status!=='READY')return;
  try{store.write(snapshot);}catch(e){report({warning:'CHECKPOINT_FAILED',reason:String(e?.message||e)});}
@@ -90,7 +93,7 @@ function paint(event){
  // Accepted Communication goes straight to the next authored dialogue.
  // No extra success screen or extra Next tap. A vocabulary Battle's intermediate
  // accepted word is handled above while status is still BATTLE; only completion advances.
- else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'){
+ else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'||event.type==='question-skipped'){
   void next();
  }
  else if(event.type==='end'){setText('このStoryをクリアしました。',JSON.stringify(event.flags));}
