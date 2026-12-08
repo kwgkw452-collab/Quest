@@ -64,16 +64,10 @@ jobs:
         run: python prototype/common-engine-v2-audiofree/browser-smoke.py
       - name: Run full real S007 migration in shared browser player with mocked SpeechRecognition
         run: python prototype/common-engine-v2-audiofree/s007-browser-smoke.py
-      - name: Run unified S005-S006 complete stories, save resume and race regressions
-        run: python prototype/common-engine-v2-audiofree/unified-fullflow-browser-smoke.py
-      - name: Run unified S007 complete story
-        run: python prototype/common-engine-v2-audiofree/unified-s007-browser-smoke.py
-      - name: Verify accepted English directly resumes next dialogue (S005-S007)
-        run: python prototype/common-engine-v2-audiofree/unified-success-browser-smoke.py
-      - name: Verify Pico Support and Return remain usable while SpeechRecognition hangs
-        run: python prototype/common-engine-v2-audiofree/unified-hung-mic-browser-smoke.py
-      - name: Validate unified V2 left-aligned scaled dialogue in real Chromium
-        run: python prototype/common-engine-v2-audiofree/unified-browser-smoke.py
+      # Canonical unified UI now runs in common-v2-rebuild.yml: all42 state
+      # cases, all four full/skip journeys, Save/legacy, and Monster boundaries.
+      # Historical unified-* scripts remain in Git as old-spec evidence; their
+      # abolished stop/three-action policy must not define the current player.
       - name: Run actual S005 and S006 in shared browser player with mock SpeechRecognition
         env:
           DIALOGUE_SCREENSHOTS: ${{ runner.temp }}/qa37-graphic
