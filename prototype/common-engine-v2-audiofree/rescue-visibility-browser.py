@@ -4,6 +4,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];OUT=Path(os.environ.get('REBUILD_EVIDENCE','/tmp/pr73-scroll-evidence'));OUT.mkdir(parents=True,exist_ok=True)
 module=ast.parse((HERE/'rebuild-browser.py').read_text());HOOK=next(ast.literal_eval(n.value) for n in module.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='init' for t in n.targets))
+# Hold the mocked recognition state while screenshots are collected. Real adapter/timeouts
+# remain covered by rebuild-browser.py and the unchanged compat journey.
+HOOK += """const originalAPI=Object.getOwnPropertyDescriptor(window,'QuestV2');Object.defineProperty(window,'QuestV2',{configurable:true,get:originalAPI.get,set(value){originalAPI.set(value);value.createBrowserSpeech=()=>{let pending=null;return {recognize:()=>new Promise(resolve=>{pending=resolve;window.__finish=(type,text)=>{const finish=pending;pending=null;finish?.({status:type,text})}}),cancel:()=>{const finish=pending;pending=null;finish?.({status:'cancelled'})}}}}});"""
+
 class H(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(ROOT)));threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -18,11 +22,14 @@ def click(page,selector):
  assert r and 0<=r['y'] and r['y']+r['height']<=height,('main control not visible',selector,r)
  old=page.locator('#dialogue').get_attribute('data-revision');page.mouse.click(r['x']+r['width']/2,r['y']+r['height']/2);page.wait_for_function('(old)=>document.querySelector("#dialogue").dataset.revision!==old',arg=old);settled(page)
 def inspect(page,name,records):
- settled(page);d=page.evaluate('()=>({...__visible(),scrollY,documentHeight:document.documentElement.scrollHeight,placement:document.querySelector("#question-return").dataset.picoPlacement,layout:document.querySelector("[data-pico-operation-layout]").getBoundingClientRect().toJSON()})')
+ settled(page);d=page.evaluate('()=>({...__visible(),scrollY,documentHeight:document.documentElement.scrollHeight,placement:document.querySelector("#question-return").dataset.picoPlacement,console:document.querySelector("[data-pico-console]").getBoundingClientRect().toJSON(),buttonPosition:getComputedStyle(document.querySelector("#question-return")).position,relativeToDialogue:document.querySelector("#question-return").getBoundingClientRect().top-document.querySelector("#dialogue").getBoundingClientRect().bottom})')
  assert not d['hidden'] and d['display']!='none' and d['visibility']=='visible' and d['hit'],d
  assert 0<=d['rect']['left']<d['rect']['right']<=d['width'] and 0<=d['rect']['top']<d['rect']['bottom']<=d['height'],d
- assert d['outsideGame'] and d['reservedLayout'];assert d['rect']['bottom']<=d['stage']['top']+.5 or d['rect']['top']>=d['stage']['bottom']-.5,('Graphic overlap',d)
+ assert d['outsideGame'] and d['reservedLayout'];assert d['rect']['top']>=d['stage']['bottom']-.5,('Graphic overlap',d)
+ assert d['buttonPosition']=='static' and d['placement']=='console';assert abs(d['relativeToDialogue']-8)<.5,d
+ for r in [d['dialogue'],*[x['rect'] for x in d['actions']]]:assert r['top']>=0 and r['bottom']<=d['height'],('operation console left viewport',d)
  assert [x['text'] for x in d['actions']]==['話す','ピコサポート'];assert not page.get_by_role('button',name='聞き取りをやめる',exact=True).count()
+ if '-listening-' in name:assert d['question']['state']=='LISTENING' and d['actions'][0]['disabled'],d
  assert d['rect']['height']>=44
  expected=140 if d['question']['displayMode'] in ['feedback','notice'] else 108
  assert abs(d['dialogue']['height']*1560/(d['stage']['width']-2)-expected)<.25,d
@@ -58,6 +65,7 @@ with sync_playwright() as p:
     wheel(page,height);down=inspect(page,prefix+'-'+phase+'-down',records)
     if natural['documentHeight']-height>natural['scrollY']+1:assert down['scrollY']>natural['scrollY'],'wheel must genuinely scroll, not be undone by the view'
     wheel(page,-2*height);up=inspect(page,prefix+'-'+phase+'-up',records);assert up['scrollY']<=down['scrollY']
+    assert max(d['relativeToDialogue'] for d in [natural,down,up])-min(d['relativeToDialogue'] for d in [natural,down,up])<.5
    wheel(page,height);final=inspect(page,prefix+'-rescue-after-down',records)
    # Click exactly where it is after the former failing scroll; no auto-scroll or correction.
    r=final['rect'];page.mouse.click(r['x']+r['width']/2,r['y']+r['height']/2);page.wait_for_function('()=>document.querySelector("#log").textContent.includes("question-skipped")');settled(page)

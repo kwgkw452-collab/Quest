@@ -5,8 +5,9 @@ function createPlayerView({document,window}){
  const node=id=>document.getElementById(id),root=node('dialogue'),surface=node('play-surface');
  const pico=createPicoView({document,root,rescueRoot:document.querySelector('.game')});
  let revision=0,kind='';
- const reveal=()=>{if(kind==='question')surface.scrollIntoView({block:'nearest',inline:'nearest'});};
- const observer=new window.ResizeObserver(reveal);observer.observe(surface);window.addEventListener('resize',reveal);
+ const panel=document.querySelector('.game');
+ const reveal=()=>{if(kind==='question')panel.scrollIntoView({block:'nearest',inline:'nearest'});};
+ const observer=new window.ResizeObserver(reveal);observer.observe(surface);observer.observe(panel);window.addEventListener('resize',reveal);
  function render(model,dispatch){
   const lease=++revision;kind=model.kind;
   if(model.pico)pico.render(model,id=>{if(lease===revision)void dispatch(id);});

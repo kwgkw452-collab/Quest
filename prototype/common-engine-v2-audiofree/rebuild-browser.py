@@ -32,7 +32,7 @@ with sync_playwright() as p:
   d=page.evaluate('()=>__visible()');assert not d['hidden'] and d['display']!='none' and d['visibility']=='visible' and float(d['opacity'])>0
   assert d['rect']['x']>=0 and d['rect']['right']<=d['width'] and d['rect']['top']>=0 and d['rect']['bottom']<=d['height'] and d['hit'],d
   assert all(t['scroll']<=t['client']+1 for t in d['textMetrics']),d['textMetrics']
-  assert d['outsideGame'] and d['reservedLayout'];assert d['rect']['bottom']<=d['stage']['top']+.5 or d['rect']['top']>=d['stage']['bottom']-.5;assert [a['text'] for a in d['actions']]==['話す','ピコサポート'];assert d['actions'][0]['disabled']==listening and not d['actions'][1]['disabled']
+  assert d['outsideGame'] and d['reservedLayout'];assert d['rect']['top']>=d['stage']['bottom']-.5;assert [a['text'] for a in d['actions']]==['話す','ピコサポート'];assert d['actions'][0]['disabled']==listening and not d['actions'][1]['disabled']
   assert d['question']['goalJa']==q['goalJa'] and page.locator('#text').inner_text()==q['goalJa'];assert d['question']['supportStage']==stage
   ratio=(140/720 if d['question']['displayMode'] in ['feedback','notice'] else 108/720);assert abs(d['dialogue']['height']/(d['stage']['height']-2)-ratio)<.002
   assert abs(d['dialogue']['height']*1560/d['clientWidth']-(140 if d['question']['displayMode'] in ['feedback','notice'] else 108))<=.25
