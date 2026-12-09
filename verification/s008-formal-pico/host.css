@@ -1,0 +1,2 @@
+/* Acceptance host: original formal screen; only required dialogue height tokens. */
+#game-stage #game #scene > #dialogue-box { --compact-two-row-height:108px; --compact-three-row-height:140px; }
