@@ -1,24 +1,2 @@
 /* Acceptance host: original formal screen; only required dialogue height tokens. */
 #game-stage #game #scene > #dialogue-box { --compact-two-row-height:108px; --compact-three-row-height:140px; }
-/* In the 108px question, Goal and controls share the first row;
-   the hint owns the full-width second row. Keep the formal fonts/control sizes. */
-#game-stage #game #scene > #dialogue-box.communication-dialogue:not(.communication-has-explanation) {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) max-content;
-  grid-template-rows:auto auto;
-  column-gap:18px;
-  row-gap:3px;
-  align-content:center;
-  align-items:center;
-}
-#game-stage .communication-dialogue:not(.communication-has-explanation) > .dialogue-primary {
-  grid-column:1;grid-row:1;
-}
-#game-stage .communication-dialogue:not(.communication-has-explanation) > .controls {
-  grid-column:2;grid-row:1;
-  height:50px;
-}
-#game-stage .communication-dialogue:not(.communication-has-explanation) > .dialogue-information {
-  grid-column:1/-1;grid-row:2;
-  overflow:visible;
-}
