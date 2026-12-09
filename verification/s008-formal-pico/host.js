@@ -1,6 +1,6 @@
 /* Acceptance-only presentation adapter. All gameplay/Pico state remains in fixed PR73. */
 (async function(){'use strict';
-const BASE='https://raw.githack.com/kwgkw452-collab/Quest/1b3b4b0dca193a60fc3a78abf4cf708182d8f065/';
+const BASE='https://raw.githack.com/kwgkw452-collab/Quest/31d5a6e89abf97d5ef9401fb54f3a3f1a421c3a4/';
 const api=window.QuestV2,dm=window.DialogManager,by=id=>document.getElementById(id),box=by('dialogue-box');
 const telemetry={sourceSHA:'1b3b4b0dca193a60fc3a78abf4cf708182d8f065',events:[],screen:null};window.S008Acceptance=telemetry;
 by('opening-layer').classList.add('hidden');
