@@ -10,12 +10,14 @@ let revision=0;
 function render(screen,dispatch){
  const lease=++revision;telemetry.screen=screen;
  if(screen.kind==='question'){
-  const support=screen.displayMode==='support'&&Boolean(screen.secondary);
+  // Once Pico Support was opened for this question, retain the 140px
+  // layout through listening and feedback until the next question.
+  const support=screen.supportStage>0;
   const expanded=screen.threeRow||support;
   dm.showCommunication('',screen.secondary||'',screen.text,{feedback:screen.displayMode==='feedback',support});
   box.classList.toggle('communication-has-explanation',expanded);
  }else dm.show('',[screen.text,screen.secondary].filter(Boolean).join('\n'));
- box.dataset.screen=screen.kind;box.dataset.dialogueHeight=String(screen.kind==='question'&&(screen.threeRow||screen.displayMode==='support'&&Boolean(screen.secondary))?140:108);
+ box.dataset.screen=screen.kind;box.dataset.dialogueHeight=String(screen.kind==='question'&&(screen.threeRow||screen.supportStage>0)?140:108);
  for(const control of [...screen.buttons,...(screen.rescue?[screen.rescue]:[])]){
   const button=dm.addControl(control.label,()=>{if(lease===revision&&!button.disabled)void dispatch(control.id);},{disabled:control.disabled});
   button.dataset.command=control.id;button.title=control.title||'';
