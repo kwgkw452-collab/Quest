@@ -1,0 +1,30 @@
+{
+  "repository": "kwgkw452-collab/Quest",
+  "targetBranch": "feature/pico-support-independent-20261209",
+  "baseSHA": "1b3b4b0dca193a60fc3a78abf4cf708182d8f065",
+  "picoSHA": "1b3b4b0dca193a60fc3a78abf4cf708182d8f065",
+  "production": {
+    "branch": "s005-fixed-195-stage-clean-test",
+    "sha": "70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f",
+    "original": "index.html",
+    "reused": [
+      "css/style.css",
+      "css/fixed-game-stage.css",
+      "css/dialogue-information.css",
+      "css/s006-ending.css",
+      "js/fixed-game-stage.js",
+      "engine/managers/dialog-manager.js",
+      "engine/core/story-events.js"
+    ]
+  },
+  "allowedNewFiles": [
+    "verification/s008-formal-pico/MANIFEST.json",
+    "verification/s008-formal-pico/index.html",
+    "verification/s008-formal-pico/host.js",
+    "verification/s008-formal-pico/host.css"
+  ],
+  "prohibited": "No existing file edits, Production merge, new engine, Pico/Story/Graphic changes or UI redesign",
+  "integration": "Original fixed-stage DOM/CSS and original DialogManager; presentation-only adapter consumes unchanged Pico screen model and existing controller. No unified.html or unified.js.",
+  "height": "108 normal / 140 feedback logical px; explicit host CSS tokens only",
+  "status": "Director approval HOLD"
+}
