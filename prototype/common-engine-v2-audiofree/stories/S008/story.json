@@ -965,11 +965,24 @@
       ],
       "rule": {
         "accept": [
-          "I want to protect everyone."
+          "I want to protect everyone.",
+          "I want to protect everybody.",
+          "I want to protect each person.",
+          "I want to protect every person.",
+          "I want to protect all of you.",
+          "I want to protect all of them.",
+          "I want to protect all the people.",
+          "I want to keep everyone safe.",
+          "I want to keep everybody safe.",
+          "I want to keep you all safe.",
+          "I want to keep all of them safe."
         ],
         "excludeExact": [
           "I do not want to protect everyone.",
           "I want to hurt everyone."
+        ],
+        "fullPatterns": [
+          "(?:i want to (?:protect (?:everyone|everybody|each person|every person|all(?: of)? (?:you|them|us|the people|people))|keep (?:everyone|everybody|each person|every person|all(?: of)? (?:you|them|us|the people|people)|you all|them all|us all) safe))"
         ]
       }
     },
@@ -1005,11 +1018,18 @@
       "rule": {
         "accept": [
           "We can help you.",
-          "I can help you."
+          "I can help you.",
+          "We will help you.",
+          "We'll help you.",
+          "We are able to help you.",
+          "We can give you a hand."
         ],
         "excludeExact": [
           "We cannot help you.",
           "You can help us."
+        ],
+        "fullPatterns": [
+          "(?:we(?: can| will|'ll| are able to) help you|i(?: can| will|'ll| am able to) help you|we can give you a hand)"
         ]
       }
     },
@@ -1023,7 +1043,13 @@
       ],
       "rule": {
         "accept": [
-          "Is it delicious?"
+          "Is it delicious?",
+          "Is it yummy?",
+          "Is this food yummy?",
+          "Does it taste yummy?",
+          "Is it good?",
+          "Does it taste good?",
+          "Do you like it?"
         ],
         "excludeExact": [
           "Can you cook for me?",
@@ -1068,12 +1094,29 @@
       ],
       "rule": {
         "accept": [
-          "Can our dreams come true?"
+          "Can our dreams come true?",
+          "Will our dreams come true?",
+          "Can our dreams really come true?",
+          "Can my dream come true?",
+          "Will my dream come true?",
+          "Do dreams come true?",
+          "Does a dream come true?",
+          "Can dreams come true?",
+          "Dream come true.",
+          "Dreams come true.",
+          "Dream comes true.",
+          "Can we make our dreams come true?"
         ],
         "excludeExact": [
           "Can you help us?",
           "Can we help you?",
           "Do not help us."
+        ],
+        "fullPatterns": [
+          "(?:(?:(?:can|could|will|would|do|does|did|may) )?(?:(?:my|our|your|their|the|a|an|all|every|any) )?dreams? (?:really )?comes? true|(?:can|could|will|would|do|does|did|may) (?:my|our|your|their|the|a|an|all|every|any) dreams? (?:really )?comes? true|(?:can|could|will|would) (?:we|i|you|they) make (?:(?:my|our|your|their|the|a|an|all|every|any) )?dreams? come true)"
+        ],
+        "rejectPatterns": [
+          "(?:.*\\b(?:not|never|cannot|no)\\b.*)"
         ]
       }
     },
@@ -1087,12 +1130,24 @@
       ],
       "rule": {
         "accept": [
-          "We are very happy, too."
+          "We are very happy, too.",
+          "We're very happy, too.",
+          "We are so happy, too.",
+          "We are really happy, too.",
+          "We're very happy as well.",
+          "We are very glad, too.",
+          "We're glad, too.",
+          "We are glad as well.",
+          "We are so glad, too.",
+          "We are really glad, too."
         ],
         "excludeExact": [
           "We learned a lot.",
           "We learned many things.",
           "We are not happy."
+        ],
+        "fullPatterns": [
+          "(?:we (?:are|re) (?:(?:very|so|really) )?(?:happy|glad) (?:too|as well))"
         ]
       }
     },
