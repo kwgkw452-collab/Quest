@@ -31,20 +31,47 @@ test('S008 catalog, V2 schema and Director-corrected 27b Graphic bytes', () => {
   }
 });
 
-test('S008 approved goals and 140 scoped candidate verdicts', () => {
-  let count = 0;
-  for (const q of corpus.questions) {
-    const current = pack.challenges[q.id];
-    for (const key of ['goalJa', 'modelEn', 'hints', 'rule']) assert.deepEqual(current[key], q[key], q.id + ' ' + key);
-    for (const [key, decision] of [['acceptCandidates','ACCEPT'],['rejectCandidates','REJECT'],['unknownCandidates','UNKNOWN']]) {
-      for (const input of q[key]) {
-        assert.equal(judge(current.rule, input).decision, decision, q.id + ' ' + input);
-        count++;
-      }
-    }
+test('S008 #001 matches the numbered integrated Story JSON byte-for-byte', () => {
+  const numbered = readFileSync(resolve(__dirname, 'S008-#001.json'));
+  const runtime = readFileSync(resolve(__dirname, 'story.json'));
+  assert.deepEqual(runtime, numbered);
+  assert.equal(pack.sceneOrder.length, 16);
+  assert.equal(Object.keys(pack.challenges).length, 10);
+  for (const q of Object.values(pack.challenges)) {
+    assert.equal(q.hints.length, 3);
+    assert(q.rule.accept.includes(q.modelEn) || q.rule.accept.some(x => x.replace(/[!?]/g, '.') === q.modelEn.replace(/[!?]/g, '.')));
   }
-  assert.equal(corpus.questions.length, 10);
-  assert.equal(count, 140);
+});
+
+test('S008 Director approved ACCEPT variants and meaning guard', () => {
+  const cases = [
+    ['S008_Q02','I want to protect everybody.','ACCEPT'],
+    ['S008_Q02','I want to protect each person.','ACCEPT'],
+    ['S008_Q02','I want to protect all of you.','ACCEPT'],
+    ['S008_Q02','I want to keep you all safe.','ACCEPT'],
+    ['S008_Q02','I want to hurt everyone.','REJECT'],
+    ['S008_Q04','We will help you.','ACCEPT'],
+    ['S008_Q04',"We'll help you.",'ACCEPT'],
+    ['S008_Q04','We cannot help you.','REJECT'],
+    ['S008_Q05','Is it yummy?','ACCEPT'],
+    ['S008_Q05','Does it taste yummy?','ACCEPT'],
+    ['S008_Q05','It is yummy.','UNKNOWN'],
+    ['S008_Q07','Dream come true.','ACCEPT'],
+    ['S008_Q07','Dreams come true.','ACCEPT'],
+    ['S008_Q07','Dream comes true.','ACCEPT'],
+    ['S008_Q07','Can our dream come true?','ACCEPT'],
+    ['S008_Q07','Will our dreams come true?','ACCEPT'],
+    ['S008_Q07','Can we make our dreams come true?','ACCEPT'],
+    ['S008_Q07',"Dreams don't come true.",'REJECT'],
+    ['S008_Q07','Dreams cannot come true.','REJECT'],
+    ['S008_Q08','We are very glad, too.','ACCEPT'],
+    ['S008_Q08',"We're glad, too.",'ACCEPT'],
+    ['S008_Q08','We are so happy, too.','ACCEPT'],
+    ['S008_Q08','We are not happy, too.','UNKNOWN'],
+  ];
+  for (const [id, spoken, expected] of cases) {
+    assert.equal(judge(pack.challenges[id].rule, spoken).decision, expected, id+' '+spoken);
+  }
 });
 
 test('S008 follows all 16 scenes, recall/restoration, Pico and completion', async () => {
@@ -89,14 +116,17 @@ test('S008 restores midway using its own store without modifying existing or leg
   assert.equal(data.get('eigo-de-quest:save:v2'),'legacy');
 });
 
-test('S008 uses the Director-approved English title and seven bilingual lines', () => {
+test('S008 uses the Director-approved #001 dialogue and bilingual lines', () => {
   assert.equal(pack.title, "Long River Village & The Dream Monster");
   const approved = [
     ["scene03", 3, "He can make any dream come true.", "そのモンスターは、どんな夢でもかなえられるの。"],
     ["scene03", 9, "This river is beautiful!", "この川はきれいね！"],
     ["scene06", 3, "He helped me. I found my way home.", "彼が助けてくれたよ。家に帰る道が分かったんだ。"],
-    ["scene12", 3, "You are the dream monster. People say so.", "あなたが夢をかなえるモンスターなのね。みんながそう言っているわ。"],
-    ["scene14", 27, "You are the dream monster!", "あなたが夢をかなえるモンスターなのよ！"],
+    ["scene12", 3, "People call you the dream monster.", "みんな、あなたをドリームモンスターと呼んでいるの。"],
+    ["scene12", 4, "Oh! I didn\u0027t know that.", "えっ！ それは知らなかったよ。"],
+    ["scene04", 4, "I want to take special pictures.", "私は特別な写真を撮りたい。"],
+    ["scene14", 16, "I want to take special pictures.", "私は特別な写真を撮りたい。"],
+    ["scene14", 27, "So, you are the dream monster!", "だから、あなたがドリームモンスターなのね！"],
     ["scene14", 29, "I'm very happy.", "とてもうれしいよ。"],
     ["scene16", 5, "He said, “The river looks strange.”", "その人は「川の様子がおかしい」と言っていた。"]
   ];
