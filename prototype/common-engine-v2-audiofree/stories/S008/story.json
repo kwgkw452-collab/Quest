@@ -177,8 +177,8 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "I want to take wonderful pictures around the world.",
-          "supportText": "世界中ですてきな写真を撮りたいな。"
+          "text": "I want to take special pictures.",
+          "supportText": "私は特別な写真を撮りたい。"
         },
         {
           "type": "line",
@@ -537,14 +537,14 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "You are the dream monster. People say so.",
-          "supportText": "あなたが夢をかなえるモンスターなのね。みんながそう言っているわ。"
+          "text": "People call you the dream monster.",
+          "supportText": "みんな、あなたをドリームモンスターと呼んでいるの。"
         },
         {
           "type": "line",
           "speaker": "Dream Monster",
-          "text": "Oh! I don't know that.",
-          "supportText": "えっ！ そのことは知らないよ。"
+          "text": "Oh! I didn't know that.",
+          "supportText": "えっ！ それは知らなかったよ。"
         },
         {
           "type": "line",
@@ -715,8 +715,8 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "I want to take wonderful pictures around the world.",
-          "supportText": "世界中ですてきな写真を撮りたいな。"
+          "text": "I want to take special pictures.",
+          "supportText": "私は特別な写真を撮りたい。"
         },
         {
           "type": "line",
@@ -781,8 +781,8 @@
         {
           "type": "line",
           "speaker": "Meg",
-          "text": "You are the dream monster!",
-          "supportText": "あなたが夢をかなえるモンスターなのよ！"
+          "text": "So, you are the dream monster!",
+          "supportText": "だから、あなたがドリームモンスターなのね！"
         },
         {
           "type": "line",
@@ -1037,63 +1037,62 @@
       }
     },
     "S008_Q06": {
-      "goalJa": "あなたがそのモンスターですか？",
-      "modelEn": "Are you the monster?",
+      "goalJa": "あなたがドリームモンスターなのですか？",
+      "modelEn": "Are you the dream monster?",
       "hints": [
         "「あなたは〜ですか」は Are you ...? だよ。",
-        "Are you の後に the monster を続けよう。",
-        "Are you the monster?（あなたがそのモンスターですか？）"
+        "Are you の後に the dream monster を続けよう。",
+        "Are you the dream monster?（あなたがドリームモンスターなのですか？）"
       ],
       "rule": {
         "accept": [
-          "Are you the monster?"
+          "Are you the dream monster?"
         ],
         "excludeExact": [
+          "Are you the monster?",
           "Where is the monster?",
           "Are you the fisherman?"
         ],
         "fullPatterns": [
-          "(?:are you (?:(?:a|an|the) )?monster)"
+          "(?:are you (?:the )?dream monster)"
         ]
       }
     },
     "S008_Q07": {
-      "goalJa": "私たちを助けてくれますか？（私たちを助けてください。）",
-      "modelEn": "Can you help us?",
+      "goalJa": "私たちの夢はかないますか？",
+      "modelEn": "Can our dreams come true?",
       "hints": [
-        "相手に頼むときは help us。「私たちを」だよ。",
-        "Can you help ...? に us を続けよう。Please help us. でも伝わるよ。",
-        "Can you help us? / Please help us.（私たちを助けてください。）"
+        "「私たちの夢」は our dreams だよ。",
+        "Can の後に our dreams come true を続けよう。",
+        "Can our dreams come true?（私たちの夢はかないますか？）"
       ],
       "rule": {
         "accept": [
-          "Can you help us?",
-          "Could you help us?",
-          "Please help us.",
-          "Help us, please."
+          "Can our dreams come true?"
         ],
         "excludeExact": [
+          "Can you help us?",
           "Can we help you?",
           "Do not help us."
         ]
       }
     },
     "S008_Q08": {
-      "goalJa": "私たちはたくさんのことを学びました。",
-      "modelEn": "We learned a lot.",
+      "goalJa": "私たちもとてもうれしいです。",
+      "modelEn": "We are very happy, too.",
       "hints": [
-        "「学んだ」は learned だよ。",
-        "We learned ... の後に「たくさん」の a lot を続けよう。",
-        "We learned a lot.（私たちはたくさんのことを学びました。）"
+        "「私たちはうれしい」は We are happy だよ。",
+        "「とても」は very、「〜も」は too を使おう。",
+        "We are very happy, too.（私たちもとてもうれしいです。）"
       ],
       "rule": {
         "accept": [
-          "We learned a lot.",
-          "We learned many things."
+          "We are very happy, too."
         ],
         "excludeExact": [
-          "We learned nothing.",
-          "You learned a lot."
+          "We learned a lot.",
+          "We learned many things.",
+          "We are not happy."
         ]
       }
     },
