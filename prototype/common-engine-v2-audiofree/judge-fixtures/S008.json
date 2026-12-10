@@ -1,0 +1,267 @@
+{
+  "sourceSHA": "7df4b7ea4e33fe8c8321419268e211e2581c1c20",
+  "sourcePath": "prototype/common-engine-v2-audiofree/stories/S008/story.json",
+  "challenges": {
+    "S008_Q01": {
+      "goalJa": "モンスターはどこにいますか？",
+      "modelEn": "Where is the monster?",
+      "hints": [
+        "場所を聞く言葉は Where。「モンスター」は monster だよ。",
+        "Where is ...? の後に the monster を続けよう。",
+        "Where is the monster?（モンスターはどこにいますか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Where is the monster?",
+          "Where's the monster?"
+        ],
+        "excludeExact": [
+          "Where is the hotel?",
+          "I am the monster."
+        ],
+        "fullPatterns": [
+          "(?:where(?: is|'s) (?:(?:a|an|the) )?monster)"
+        ]
+      }
+    },
+    "S008_Q02": {
+      "goalJa": "私はみんなを守りたい。",
+      "modelEn": "I want to protect everyone.",
+      "hints": [
+        "「私は〜したい」は I want to。「守る」は protect だよ。",
+        "I want to protect ... に「みんな」を表す everyone を続けよう。",
+        "I want to protect everyone.（私はみんなを守りたい。）"
+      ],
+      "rule": {
+        "accept": [
+          "I want to protect everyone.",
+          "I want to protect everybody.",
+          "I want to protect each person.",
+          "I want to protect every person.",
+          "I want to protect all of you.",
+          "I want to protect all of them.",
+          "I want to protect all the people.",
+          "I want to keep everyone safe.",
+          "I want to keep everybody safe.",
+          "I want to keep you all safe.",
+          "I want to keep all of them safe."
+        ],
+        "excludeExact": [
+          "I do not want to protect everyone.",
+          "I want to hurt everyone."
+        ],
+        "fullPatterns": [
+          "(?:i want to (?:protect (?:everyone|everybody|each person|every person|all(?: of)? (?:you|them|us|the people|people))|keep (?:everyone|everybody|each person|every person|all(?: of)? (?:you|them|us|the people|people)|you all|them all|us all) safe))"
+        ]
+      }
+    },
+    "S008_Q03": {
+      "goalJa": "手伝いましょうか？",
+      "modelEn": "Can we help you?",
+      "hints": [
+        "手伝いを申し出るときは help を使えるよ。",
+        "Can we help ...? の相手は you だよ。",
+        "Can we help you?（手伝いましょうか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Can we help you?",
+          "Can I help you?",
+          "May I help you?",
+          "Could we help you?"
+        ],
+        "excludeExact": [
+          "Can you help us?",
+          "We cannot help you."
+        ]
+      }
+    },
+    "S008_Q04": {
+      "goalJa": "私たちはあなたを助けることができます。",
+      "modelEn": "We can help you.",
+      "hints": [
+        "「できる」は can。「助ける」は help だよ。",
+        "We can help ... の後に相手の you を続けよう。",
+        "We can help you.（私たちはあなたを助けることができます。）"
+      ],
+      "rule": {
+        "accept": [
+          "We can help you.",
+          "I can help you.",
+          "We will help you.",
+          "We'll help you.",
+          "We are able to help you.",
+          "We can give you a hand."
+        ],
+        "excludeExact": [
+          "We cannot help you.",
+          "You can help us."
+        ],
+        "fullPatterns": [
+          "(?:we(?: can| will|'ll| are able to) help you|i(?: can| will|'ll| am able to) help you|we can give you a hand)"
+        ]
+      }
+    },
+    "S008_Q05": {
+      "goalJa": "この料理はおいしいですか？",
+      "modelEn": "Is it delicious?",
+      "hints": [
+        "「おいしい」は delicious や good だよ。料理を指す it も使えるよ。",
+        "「それはおいしいですか」は Is it ...? で聞けるよ。",
+        "Is it delicious? / Is this dish good?（この料理はおいしいですか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Is it delicious?",
+          "Is it yummy?",
+          "Is this food yummy?",
+          "Does it taste yummy?",
+          "Is it good?",
+          "Does it taste good?",
+          "Do you like it?"
+        ],
+        "excludeExact": [
+          "Can you cook for me?",
+          "Please cook for me.",
+          "Is it not delicious?",
+          "Do you not like it?"
+        ],
+        "fullPatterns": [
+          "(?:is (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|does (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) taste (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|do you like (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking))|do you think (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) is (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good))"
+        ]
+      }
+    },
+    "S008_Q06": {
+      "goalJa": "あなたがドリームモンスターなのですか？",
+      "modelEn": "Are you the dream monster?",
+      "hints": [
+        "「あなたは〜ですか」は Are you ...? だよ。",
+        "Are you の後に the dream monster を続けよう。",
+        "Are you the dream monster?（あなたがドリームモンスターなのですか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Are you the dream monster?"
+        ],
+        "excludeExact": [
+          "Are you the monster?",
+          "Where is the monster?",
+          "Are you the fisherman?"
+        ],
+        "fullPatterns": [
+          "(?:are you (?:the )?dream monster)"
+        ]
+      }
+    },
+    "S008_Q07": {
+      "goalJa": "私たちの夢はかないますか？",
+      "modelEn": "Can our dreams come true?",
+      "hints": [
+        "「私たちの夢」は our dreams だよ。",
+        "Can の後に our dreams come true を続けよう。",
+        "Can our dreams come true?（私たちの夢はかないますか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Can our dreams come true?",
+          "Will our dreams come true?",
+          "Can our dreams really come true?",
+          "Can my dream come true?",
+          "Will my dream come true?",
+          "Do dreams come true?",
+          "Does a dream come true?",
+          "Can dreams come true?",
+          "Dream come true.",
+          "Dreams come true.",
+          "Dream comes true.",
+          "Can we make our dreams come true?"
+        ],
+        "excludeExact": [
+          "Can you help us?",
+          "Can we help you?",
+          "Do not help us."
+        ],
+        "fullPatterns": [
+          "(?:(?:(?:can|could|will|would|do|does|did|may) )?(?:(?:my|our|your|their|the|a|an|all|every|any) )?dreams? (?:really )?comes? true|(?:can|could|will|would|do|does|did|may) (?:my|our|your|their|the|a|an|all|every|any) dreams? (?:really )?comes? true|(?:can|could|will|would) (?:we|i|you|they) make (?:(?:my|our|your|their|the|a|an|all|every|any) )?dreams? come true)"
+        ],
+        "rejectPatterns": [
+          "(?:.*\\b(?:not|never|cannot|no)\\b.*)"
+        ]
+      }
+    },
+    "S008_Q08": {
+      "goalJa": "私たちもとてもうれしいです。",
+      "modelEn": "We are very happy, too.",
+      "hints": [
+        "「私たちはうれしい」は We are happy だよ。",
+        "「とても」は very、「〜も」は too を使おう。",
+        "We are very happy, too.（私たちもとてもうれしいです。）"
+      ],
+      "rule": {
+        "accept": [
+          "We are very happy, too.",
+          "We're very happy, too.",
+          "We are so happy, too.",
+          "We are really happy, too.",
+          "We're very happy as well.",
+          "We are very glad, too.",
+          "We're glad, too.",
+          "We are glad as well.",
+          "We are so glad, too.",
+          "We are really glad, too."
+        ],
+        "excludeExact": [
+          "We learned a lot.",
+          "We learned many things.",
+          "We are not happy."
+        ],
+        "fullPatterns": [
+          "(?:we (?:are|re) (?:(?:very|so|really) )?(?:happy|glad) (?:too|as well))"
+        ]
+      }
+    },
+    "S008_Q09": {
+      "goalJa": "食べ物をありがとう！",
+      "modelEn": "Thank you for the food!",
+      "hints": [
+        "お礼は Thank you。「食べ物」は food だよ。",
+        "Thank you for ... に the food を続けよう。",
+        "Thank you for the food!（食べ物をありがとう！）"
+      ],
+      "rule": {
+        "accept": [
+          "Thank you for the food.",
+          "Thanks for the food."
+        ],
+        "excludeExact": [
+          "Thank you for the picture.",
+          "Give me food."
+        ],
+        "fullPatterns": [
+          "(?:thank you for (?:(?:a|an|the) )?food|thanks for (?:(?:a|an|the) )?food)"
+        ]
+      }
+    },
+    "S008_Q10": {
+      "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+      "modelEn": "Good luck!",
+      "hints": [
+        "別れに Good luck! と言ってみよう。",
+        "Good の後は luck。Take care. でも別れの気持ちを伝えられるよ。",
+        "Good luck!（元気でね！ 幸運を祈るよ。）"
+      ],
+      "rule": {
+        "accept": [
+          "Good luck.",
+          "Take care.",
+          "Goodbye.",
+          "See you."
+        ],
+        "excludeExact": [
+          "Good morning.",
+          "Bad luck."
+        ]
+      }
+    }
+  }
+}
