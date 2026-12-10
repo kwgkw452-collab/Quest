@@ -1,0 +1,802 @@
+{
+  "baseSHA": "c8ec26ecdc9a91961b2d9c7077a44928ad701299",
+  "specSHA": "7df4b7ea4e33fe8c8321419268e211e2581c1c20",
+  "entryPoints": {
+    "certified": "judge",
+    "minimalV2": "judgeMinimal"
+  },
+  "formal": [
+    {
+      "id": "ART-01",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you a dream monster?",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "ART-02",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you dream monster?",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "ART-03",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you an dream monster?",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "ART-04",
+      "registeredAccept": "Is the food good?",
+      "utterance": "Is food good?",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "NUM-01",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you the dream monsters?",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "NUM-02",
+      "registeredAccept": "Where is the monster?",
+      "utterance": "Where is the monsters?",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "NUM-03",
+      "registeredAccept": "Thank you for the food.",
+      "utterance": "Thank you for the foods.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "V3-01",
+      "registeredAccept": "Dream come true.",
+      "utterance": "Dream comes true.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "V3-02",
+      "registeredAccept": "He likes apples.",
+      "utterance": "He like apples.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "V3-03",
+      "registeredAccept": "She watches TV.",
+      "utterance": "She watch TV.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "V3-04",
+      "registeredAccept": "He studies English.",
+      "utterance": "He study English.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "V3-05",
+      "registeredAccept": "He goes home.",
+      "utterance": "He go home.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "NEG-01",
+      "registeredAccept": "We can help you.",
+      "utterance": "We cannot help you.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "NEG-02",
+      "registeredAccept": "We can help you.",
+      "utterance": "We can't help you.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "NEG-03",
+      "registeredAccept": "We will help you.",
+      "utterance": "We won't help you.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "NEG-04",
+      "registeredAccept": "I don't like it.",
+      "utterance": "I do not like it.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "NEG-05",
+      "registeredAccept": "I don't like it.",
+      "utterance": "I like it.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "NEG-06",
+      "registeredAccept": "I like it.",
+      "utterance": "I don't like it.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "NEG-07",
+      "registeredAccept": "He doesn't like it.",
+      "utterance": "He does not like it.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "NEG-08",
+      "registeredAccept": "He doesn't like it.",
+      "utterance": "He likes it.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "ROLE-01",
+      "registeredAccept": "We can help you.",
+      "utterance": "You can help us.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "ROLE-02",
+      "registeredAccept": "We can help you.",
+      "utterance": "I can help you.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "ROLE-03",
+      "registeredAccept": "Can we help you?",
+      "utterance": "Can you help us?",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "SCOPE-01",
+      "registeredAccept": "I learned a lot.",
+      "utterance": "I learned lot.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "SCOPE-02",
+      "registeredAccept": "I am happy.",
+      "utterance": "I was happy.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "SCOPE-03",
+      "registeredAccept": "I am happy.",
+      "utterance": "You am happy.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "SCOPE-04",
+      "registeredAccept": "This is good.",
+      "utterance": "Thi is good.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "SCOPE-05",
+      "registeredAccept": "The class is good.",
+      "utterance": "The clas is good.",
+      "expected": "NOT_ACCEPT",
+      "result": "UNKNOWN"
+    },
+    {
+      "id": "Q7-01",
+      "registeredAccept": "Dream come true.",
+      "utterance": "Dreams come true.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    },
+    {
+      "id": "Q7-02",
+      "registeredAccept": "Dream come true.",
+      "utterance": "Dream comes true.",
+      "expected": "ACCEPT",
+      "result": "ACCEPT"
+    }
+  ],
+  "s008": [
+    {
+      "id": "S008_Q01",
+      "accept": [
+        {
+          "text": "Where is the monster?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Where's the monster?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "Where is the hotel?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "I am the monster.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q02",
+      "accept": [
+        {
+          "text": "I want to protect everyone.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to protect everybody.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to protect each person.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to protect every person.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to protect all of you.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to protect all of them.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to protect all the people.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to keep everyone safe.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to keep everybody safe.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to keep you all safe.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I want to keep all of them safe.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "I do not want to protect everyone.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "I want to hurt everyone.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q03",
+      "accept": [
+        {
+          "text": "Can we help you?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Can I help you?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "May I help you?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Could we help you?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "Can you help us?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "We cannot help you.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q04",
+      "accept": [
+        {
+          "text": "We can help you.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "I can help you.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We will help you.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We'll help you.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We are able to help you.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We can give you a hand.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "We cannot help you.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "You can help us.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q05",
+      "accept": [
+        {
+          "text": "Is it delicious?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Is it yummy?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Is this food yummy?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Does it taste yummy?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Is it good?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Does it taste good?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Do you like it?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "Can you cook for me?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Please cook for me.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Is it not delicious?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Do you not like it?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q06",
+      "accept": [
+        {
+          "text": "Are you the dream monster?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "Are you the monster?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Where is the monster?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Are you the fisherman?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q07",
+      "accept": [
+        {
+          "text": "Can our dreams come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Will our dreams come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Can our dreams really come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Can my dream come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Will my dream come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Do dreams come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Does a dream come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Can dreams come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Dream come true.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Dreams come true.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Dream comes true.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Can we make our dreams come true?",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "Can you help us?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Can we help you?",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Do not help us.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q08",
+      "accept": [
+        {
+          "text": "We are very happy, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We're very happy, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We are so happy, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We are really happy, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We're very happy as well.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We are very glad, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We're glad, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We are glad as well.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We are so glad, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "We are really glad, too.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "We learned a lot.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "We learned many things.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "We are not happy.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q09",
+      "accept": [
+        {
+          "text": "Thank you for the food.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Thanks for the food.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "Thank you for the picture.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Give me food.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    {
+      "id": "S008_Q10",
+      "accept": [
+        {
+          "text": "Good luck.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Take care.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "Goodbye.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        },
+        {
+          "text": "See you.",
+          "decision": "ACCEPT",
+          "reason": "EXACT_VARIANT"
+        }
+      ],
+      "reject": [
+        {
+          "text": "Good morning.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        },
+        {
+          "text": "Bad luck.",
+          "decision": "REJECT",
+          "reason": "EXCLUDED_EXACT"
+        }
+      ],
+      "unknown": {
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    }
+  ],
+  "protectedPaths": [
+    {
+      "path": "prototype/common-engine-v2-audiofree/stories",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/save.cjs",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/communication.cjs",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/runner.cjs",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/speech-browser.cjs",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/vocabulary-battle.cjs",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.js",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.css",
+      "changed": false
+    },
+    {
+      "path": "prototype/common-engine-v2-audiofree/unified.html",
+      "changed": false
+    },
+    {
+      "path": "engine",
+      "changed": false
+    },
+    {
+      "path": "images",
+      "changed": false
+    },
+    {
+      "path": "audio",
+      "changed": false
+    }
+  ]
+}
