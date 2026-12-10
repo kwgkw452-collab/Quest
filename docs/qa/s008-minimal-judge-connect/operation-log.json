@@ -1,0 +1,6052 @@
+{
+  "recognition": "mocked native SpeechRecognition; actual UI pointer clicks",
+  "full": {
+    "events": [
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g01.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We are here! Long River Village!",
+        "supportText": "着いたよ！ ロングリバー村だ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene01/2",
+          "revision": 1
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene01/2",
+          "revision": 3
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Look at the river. It is beautiful.",
+        "supportText": "川を見て。きれいね。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene01/3",
+          "revision": 5
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "And I am hungry!",
+        "supportText": "それに、おなかがすいた！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene01/4",
+          "revision": 7
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene02"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g02.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "Are you looking for the dream monster?",
+        "supportText": "夢をかなえるモンスターを探しているの？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/2",
+          "revision": 9
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "The dream monster?",
+        "supportText": "夢をかなえるモンスター？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/3",
+          "revision": 11
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "He can make any dream come true.",
+        "supportText": "どんな夢でもかなえてくれるのさ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/4",
+          "revision": 13
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Let's find him!",
+        "supportText": "探してみよう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/5",
+          "revision": 15
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene03"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g03.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q01",
+        "view": {
+          "state": "READY",
+          "goalJa": "モンスターはどこにいますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene03/1",
+          "revision": 17
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "モンスターはどこにいますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "Where is not the monster?",
+          "feedbackJa": "Where is not the monster? と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "Where is not the monster? と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene03/1",
+          "revision": 20
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "モンスターはどこにいますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene03/1",
+          "revision": 23
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene03/1",
+          "revision": 25
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene03/1",
+          "revision": 27
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene03/1",
+          "revision": 29
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene03/1",
+          "revision": 31
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "モンスターはどこにいますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "Where is the monsters?"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What monster?",
+        "supportText": "どんなモンスター？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/3",
+          "revision": 34
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "He can make any dream come true.",
+        "supportText": "そのモンスターは、どんな夢でもかなえられるの。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/4",
+          "revision": 36
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Really? I don't know.",
+        "supportText": "本当かい？ 知らないなあ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/5",
+          "revision": 38
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Ask the people in the village.",
+        "supportText": "村の人たちに聞いてごらん。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/6",
+          "revision": 40
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Thank you.",
+        "supportText": "ありがとう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/7",
+          "revision": 42
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Good luck!",
+        "supportText": "幸運を祈るよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/8",
+          "revision": 44
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I'll take a picture of the river.",
+        "supportText": "川の写真を撮ろうっと。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/9",
+          "revision": 46
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "This river is beautiful!",
+        "supportText": "この川はきれいね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/10",
+          "revision": 48
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene04"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g04.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "What is your dream?",
+        "supportText": "あなたの夢は何？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/2",
+          "revision": 50
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q02",
+        "view": {
+          "state": "READY",
+          "goalJa": "私はみんなを守りたい。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene04/2",
+          "revision": 52
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "私はみんなを守りたい。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "I do not want to protect everyone.",
+          "feedbackJa": "I do not want to protect everyone. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "I do not want to protect everyone. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene04/2",
+          "revision": 55
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "私はみんなを守りたい。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene04/2",
+          "revision": 58
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene04/2",
+          "revision": 60
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene04/2",
+          "revision": 62
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene04/2",
+          "revision": 64
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene04/2",
+          "revision": 66
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "私はみんなを守りたい。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "I wants to protect everyone."
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I want to cook well again.",
+        "supportText": "もう一度、上手に料理を作りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/4",
+          "revision": 69
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I want to take special pictures.",
+        "supportText": "私は特別な写真を撮りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/5",
+          "revision": 71
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "Food!",
+        "supportText": "食べ物！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/6",
+          "revision": 73
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "I'm a robot.",
+        "supportText": "ぼくはロボットだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/7",
+          "revision": 75
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "How about a big rice ball?",
+        "supportText": "大きなおにぎりはどうだ？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/8",
+          "revision": 77
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene05"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g05.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Do you know the dream monster?",
+        "supportText": "夢をかなえるモンスターを知っている？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/2",
+          "revision": 79
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "A kind monster helped me.",
+        "supportText": "親切なモンスターが手伝ってくれたよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/3",
+          "revision": 81
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "Look at my chair.",
+        "supportText": "私の椅子を見て。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/4",
+          "revision": 83
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "The monster fixed it.",
+        "supportText": "あのモンスターが直してくれたんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/5",
+          "revision": 85
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Where is he now?",
+        "supportText": "今はどこにいるの？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/6",
+          "revision": 87
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "I don't know. Ask the fisherman.",
+        "supportText": "知らないなあ。釣り人に聞いてごらん。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/7",
+          "revision": 89
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene06"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g06.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Do you know the dream monster?",
+        "supportText": "夢をかなえるモンスターを知っている？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/2",
+          "revision": 91
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Fisherman",
+        "text": "I was lost in the forest.",
+        "supportText": "森で道に迷ったんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/3",
+          "revision": 93
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Fisherman",
+        "text": "He helped me. I found my way home.",
+        "supportText": "彼が助けてくれたよ。家に帰る道が分かったんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/4",
+          "revision": 95
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "Let's go to the forest!",
+        "supportText": "森に行こう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/5",
+          "revision": 97
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene07"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g07.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Oh, no! I cannot move this cart.",
+        "supportText": "ああ、困った！ この荷車が動かせない。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene07/2",
+          "revision": 99
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q03",
+        "view": {
+          "state": "READY",
+          "goalJa": "手伝いましょうか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/2",
+          "revision": 101
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "手伝いましょうか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "We cannot help you.",
+          "feedbackJa": "We cannot help you. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "We cannot help you. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/2",
+          "revision": 104
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "手伝いましょうか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "Can you help us?",
+          "feedbackJa": "Can you help us? と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "Can you help us? と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/2",
+          "revision": 107
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "手伝いましょうか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/2",
+          "revision": 110
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/2",
+          "revision": 112
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/2",
+          "revision": 114
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/2",
+          "revision": 116
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/2",
+          "revision": 118
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "手伝いましょうか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "Can we helps you?"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Yes, please.",
+        "supportText": "ええ、お願いします。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene07/4",
+          "revision": 121
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q04",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちはあなたを助けることができます。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/4",
+          "revision": 123
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちはあなたを助けることができます。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "We cannot help you.",
+          "feedbackJa": "We cannot help you. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "We cannot help you. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/4",
+          "revision": 126
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちはあなたを助けることができます。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "You can help us.",
+          "feedbackJa": "You can help us. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "You can help us. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/4",
+          "revision": 129
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちはあなたを助けることができます。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/4",
+          "revision": 132
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/4",
+          "revision": 134
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/4",
+          "revision": 136
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene07/4",
+          "revision": 138
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/4",
+          "revision": 140
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "私たちはあなたを助けることができます。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "We can helps you."
+      },
+      {
+        "type": "goto",
+        "scene": "scene08"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g08.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "I can hold it!",
+        "supportText": "支えられるぞ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/2",
+          "revision": 143
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Here is the wheel.",
+        "supportText": "車輪はここだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/3",
+          "revision": 145
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Let's pick these up.",
+        "supportText": "これを拾おう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/4",
+          "revision": 147
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We can do it together!",
+        "supportText": "みんなでできるよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/5",
+          "revision": 149
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Thank you, everyone!",
+        "supportText": "みんな、ありがとう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/6",
+          "revision": 151
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene09"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "I am hungry.",
+        "supportText": "おなかがすきました。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/1",
+          "revision": 153
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "I have some food.",
+        "supportText": "食べ物を少し持っています。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/2",
+          "revision": 155
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Can you cook for me?",
+        "supportText": "私に料理を作ってくれますか？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/3",
+          "revision": 157
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Well... All right. I can try.",
+        "supportText": "うーん……いいですよ。やってみます。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/4",
+          "revision": 159
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I can help you.",
+        "supportText": "私も手伝うよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/5",
+          "revision": 161
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g09.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Here you are.",
+        "supportText": "どうぞ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/7",
+          "revision": 163
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g10.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q05",
+        "view": {
+          "state": "READY",
+          "goalJa": "この料理はおいしいですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene09/8",
+          "revision": 165
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "この料理はおいしいですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "Is it not delicious?",
+          "feedbackJa": "Is it not delicious? と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "Is it not delicious? と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene09/8",
+          "revision": 168
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "この料理はおいしいですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene09/8",
+          "revision": 171
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene09/8",
+          "revision": 173
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene09/8",
+          "revision": 175
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene09/8",
+          "revision": 177
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene09/8",
+          "revision": 179
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "この料理はおいしいですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "Does it tastes good?"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Yes! It's very good!",
+        "supportText": "はい！ とてもおいしいです！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "More, please!",
+        "supportText": "おかわり！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/11",
+          "revision": 1
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I love it!",
+        "supportText": "大好きな味よ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/12",
+          "revision": 3
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Really? Thank you!",
+        "supportText": "本当？ ありがとう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/13",
+          "revision": 5
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene10"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g11.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Where is the monster?",
+        "supportText": "モンスターはどこだろう？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene10/2",
+          "revision": 7
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "We cannot find him.",
+        "supportText": "見つからないね。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene10/3",
+          "revision": 9
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Let's go back to the village.",
+        "supportText": "村に戻ろう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene10/4",
+          "revision": 11
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene11"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g12.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Let's look at my pictures.",
+        "supportText": "写真を見てみよう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/2",
+          "revision": 13
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "Oh! I know him!",
+        "supportText": "ああ！ その人を知っているよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/3",
+          "revision": 15
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g13.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "He is the dream monster!",
+        "supportText": "その人が夢をかなえるモンスターだよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/5",
+          "revision": 17
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We met him this morning!",
+        "supportText": "今朝、会った人だ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/6",
+          "revision": 19
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Let's go back!",
+        "supportText": "戻ろう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/7",
+          "revision": 21
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene12"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g14.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q06",
+        "view": {
+          "state": "READY",
+          "goalJa": "あなたがドリームモンスターなのですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene12/1",
+          "revision": 23
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "あなたがドリームモンスターなのですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "Are you not the dream monster?",
+          "feedbackJa": "Are you not the dream monster? と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "Are you not the dream monster? と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene12/1",
+          "revision": 26
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "あなたがドリームモンスターなのですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene12/1",
+          "revision": 29
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene12/1",
+          "revision": 31
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene12/1",
+          "revision": 33
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene12/1",
+          "revision": 35
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene12/1",
+          "revision": 37
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "あなたがドリームモンスターなのですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "Are you a dream monsters?"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Me?",
+        "supportText": "わしかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/3",
+          "revision": 40
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "People call you the dream monster.",
+        "supportText": "みんな、あなたをドリームモンスターと呼んでいるの。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/4",
+          "revision": 42
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Oh! I didn't know that.",
+        "supportText": "えっ！ それは知らなかったよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/5",
+          "revision": 44
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What is your dream?",
+        "supportText": "あなたの夢は何かな？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/6",
+          "revision": 46
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Player",
+        "text": "I want to protect everyone.",
+        "supportText": "私はみんなを守りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/7",
+          "revision": 48
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene13"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g15.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q07",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちの夢はかないますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene13/1",
+          "revision": 50
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちの夢はかないますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "Dreams don't come true.",
+          "feedbackJa": "Dreams don't come true. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "Dreams don't come true. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene13/1",
+          "revision": 53
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちの夢はかないますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene13/1",
+          "revision": 56
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene13/1",
+          "revision": 58
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene13/1",
+          "revision": 60
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene13/1",
+          "revision": 62
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene13/1",
+          "revision": 64
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "私たちの夢はかないますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "Can we makes our dreams come true?"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Did you help someone today?",
+        "supportText": "今日、誰かを助けたかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/3",
+          "revision": 67
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g07.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We met a traveler.",
+        "supportText": "旅人に会ったね。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/5",
+          "revision": 69
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g08.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "We all helped him.",
+        "supportText": "みんなでその人を助けたわ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/7",
+          "revision": 71
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g15.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "You helped someone. You can do it again.",
+        "supportText": "人を助けたんだね。またできるよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/9",
+          "revision": 73
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Player",
+        "text": "Yes. We can help people.",
+        "supportText": "うん。私たちは人を助けられる。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/10",
+          "revision": 75
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene14"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g16.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What is your dream?",
+        "supportText": "あなたの夢は何かな？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/2",
+          "revision": 77
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I want to cook well again.",
+        "supportText": "もう一度、上手に料理を作りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/3",
+          "revision": 79
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Did you cook today?",
+        "supportText": "今日、料理を作ったかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/4",
+          "revision": 81
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Yes, I did.",
+        "supportText": "うん、作ったよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/5",
+          "revision": 83
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Did everyone like your food?",
+        "supportText": "みんな、料理を気に入ったかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/6",
+          "revision": 85
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Yes, they did.",
+        "supportText": "うん、気に入ってくれたよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/7",
+          "revision": 87
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Then you can cook well!",
+        "supportText": "それなら、上手に料理を作れているじゃないか！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/8",
+          "revision": 89
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Oh...",
+        "supportText": "ああ……。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/9",
+          "revision": 91
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g09.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I cooked for everyone.",
+        "supportText": "みんなに料理を作ったんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/11",
+          "revision": 93
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g10.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "And we all loved it.",
+        "supportText": "それに、みんな大好きだったわ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/13",
+          "revision": 95
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g16.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I want to cook again tomorrow!",
+        "supportText": "明日も料理を作りたい！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/15",
+          "revision": 97
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What is your dream, Meg?",
+        "supportText": "メグ、君の夢は何だい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/16",
+          "revision": 99
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I want to take special pictures.",
+        "supportText": "私は特別な写真を撮りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/17",
+          "revision": 101
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What pictures did you take today?",
+        "supportText": "今日はどんな写真を撮ったんだい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/18",
+          "revision": 103
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Pictures of the river, the village and my friends.",
+        "supportText": "川と村、それから友だちの写真よ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/19",
+          "revision": 105
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Can I see them?",
+        "supportText": "見せてもらえるかな？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/20",
+          "revision": 107
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Of course!",
+        "supportText": "もちろん！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/21",
+          "revision": 109
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Wow! These are wonderful pictures!",
+        "supportText": "わあ！ すてきな写真だね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/22",
+          "revision": 111
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "You don't need a special event.",
+        "supportText": "特別な出来事がなくてもいいんだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/23",
+          "revision": 113
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Wonderful things are all around you.",
+        "supportText": "すてきなものは身の回りにたくさんあるんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/24",
+          "revision": 115
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Oh... You're right!",
+        "supportText": "あっ……本当ね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/25",
+          "revision": 117
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I love these pictures!",
+        "supportText": "この写真、大好き！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/26",
+          "revision": 119
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "You helped many people, too.",
+        "supportText": "あなたもたくさんの人を助けたのよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/27",
+          "revision": 121
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "So, you are the dream monster!",
+        "supportText": "だから、あなたがドリームモンスターなのね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/28",
+          "revision": 123
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Really?",
+        "supportText": "本当かい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/29",
+          "revision": 125
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "I'm very happy.",
+        "supportText": "とてもうれしいよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/30",
+          "revision": 127
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q08",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちもとてもうれしいです。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene14/30",
+          "revision": 129
+        }
+      },
+      {
+        "type": "rejected",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちもとてもうれしいです。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "We are not happy.",
+          "feedbackJa": "We are not happy. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "We are not happy. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene14/30",
+          "revision": 132
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちもとてもうれしいです。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene14/30",
+          "revision": 135
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene14/30",
+          "revision": 137
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene14/30",
+          "revision": 139
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene14/30",
+          "revision": 141
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene14/30",
+          "revision": 143
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "私たちもとてもうれしいです。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "We are very happy, too."
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Me, too.",
+        "supportText": "わしもだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/32",
+          "revision": 146
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene15"
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "How about my dream?",
+        "supportText": "おれの夢は？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/1",
+          "revision": 148
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Are you hungry?",
+        "supportText": "おなかがすいているのかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/2",
+          "revision": 150
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "Yes! Very hungry!",
+        "supportText": "うん！ とっても！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/3",
+          "revision": 152
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Here is a very big rice ball.",
+        "supportText": "ほら、とても大きなおにぎりだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/4",
+          "revision": 154
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g17.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q09",
+        "view": {
+          "state": "READY",
+          "goalJa": "食べ物をありがとう！",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene15/5",
+          "revision": 156
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "食べ物をありがとう！",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "Do not thank you for the food.",
+          "feedbackJa": "Do not thank you for the food. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "Do not thank you for the food. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene15/5",
+          "revision": 159
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "食べ物をありがとう！",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene15/5",
+          "revision": 162
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene15/5",
+          "revision": 164
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene15/5",
+          "revision": 166
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene15/5",
+          "revision": 168
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene15/5",
+          "revision": 170
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "食べ物をありがとう！",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "Thank you for the foods!"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g18.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "My dream came true!",
+        "supportText": "おれの夢がかなった！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/8",
+          "revision": 173
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Smile, Kong!",
+        "supportText": "笑って、コング！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/9",
+          "revision": 175
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene16"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g19.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Thank you for today.",
+        "supportText": "今日はありがとう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/2",
+          "revision": 177
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q10",
+        "view": {
+          "state": "READY",
+          "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene16/2",
+          "revision": 179
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "No good luck.",
+          "feedbackJa": "No good luck. と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "No good luck. と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene16/2",
+          "revision": 182
+        }
+      },
+      {
+        "type": "unknown",
+        "view": {
+          "state": "READY",
+          "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": "purple elephant xyz",
+          "feedbackJa": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "displayMode": "feedback",
+          "displayText": "purple elephant xyz と聞こえたよ。もう一度話してみよう。",
+          "layoutMode": "threeRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene16/2",
+          "revision": 185
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene16/2",
+          "revision": 187
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene16/2",
+          "revision": 189
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene16/2",
+          "revision": 191
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene16/2",
+          "revision": 193
+        }
+      },
+      {
+        "type": "accepted",
+        "view": {
+          "state": "ACCEPTED",
+          "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": []
+        },
+        "recognizedText": "Good luck!"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Good luck!",
+        "supportText": "幸運を祈るよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/4",
+          "revision": 196
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "A traveler came from the north.",
+        "supportText": "北から旅人が来た。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/5",
+          "revision": 198
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "He said, “The river looks strange.”",
+        "supportText": "その人は「川の様子がおかしい」と言っていた。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/6",
+          "revision": 200
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Strange?",
+        "supportText": "変だった？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/7",
+          "revision": 202
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "What does that mean?",
+        "supportText": "どういうこと？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/8",
+          "revision": 204
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Let's go.",
+        "supportText": "行こう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/9",
+          "revision": 206
+        }
+      },
+      {
+        "type": "flag",
+        "key": "s008Completed",
+        "value": true
+      },
+      {
+        "type": "end",
+        "result": "completed",
+        "flags": {
+          "s008Completed": true
+        }
+      }
+    ],
+    "judgeCalls": [
+      {
+        "id": "S008_Q01",
+        "profile": "minimal-v2",
+        "text": "Where is not the monster?",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q01",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q01",
+        "profile": "minimal-v2",
+        "text": "Where is the monsters?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q02",
+        "profile": "minimal-v2",
+        "text": "I do not want to protect everyone.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q02",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q02",
+        "profile": "minimal-v2",
+        "text": "I wants to protect everyone.",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "We cannot help you.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "Can you help us?",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "Can we helps you?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "We cannot help you.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "You can help us.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "We can helps you.",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q05",
+        "profile": "minimal-v2",
+        "text": "Is it not delicious?",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q05",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q05",
+        "profile": "minimal-v2",
+        "text": "Does it tastes good?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q06",
+        "profile": "minimal-v2",
+        "text": "Are you not the dream monster?",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q06",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q06",
+        "profile": "minimal-v2",
+        "text": "Are you a dream monsters?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q07",
+        "profile": "minimal-v2",
+        "text": "Dreams don't come true.",
+        "decision": "REJECT",
+        "reason": "DECLARED_CONFLICT"
+      },
+      {
+        "id": "S008_Q07",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q07",
+        "profile": "minimal-v2",
+        "text": "Can we makes our dreams come true?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q08",
+        "profile": "minimal-v2",
+        "text": "We are not happy.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q08",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q08",
+        "profile": "minimal-v2",
+        "text": "We are very happy, too.",
+        "decision": "ACCEPT",
+        "reason": "EXACT_VARIANT"
+      },
+      {
+        "id": "S008_Q09",
+        "profile": "minimal-v2",
+        "text": "Do not thank you for the food.",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q09",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q09",
+        "profile": "minimal-v2",
+        "text": "Thank you for the foods!",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q10",
+        "profile": "minimal-v2",
+        "text": "No good luck.",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q10",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q10",
+        "profile": "minimal-v2",
+        "text": "Good luck!",
+        "decision": "ACCEPT",
+        "reason": "EXACT_VARIANT"
+      }
+    ]
+  },
+  "skip": {
+    "events": [
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g01.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We are here! Long River Village!",
+        "supportText": "着いたよ！ ロングリバー村だ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "OPEN_SUPPORT",
+          "key": "1/scene01/2",
+          "revision": 1
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene01/2",
+          "revision": 3
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Look at the river. It is beautiful.",
+        "supportText": "川を見て。きれいね。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene01/3",
+          "revision": 5
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "And I am hungry!",
+        "supportText": "それに、おなかがすいた！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene01/4",
+          "revision": 7
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene02"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g02.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "Are you looking for the dream monster?",
+        "supportText": "夢をかなえるモンスターを探しているの？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/2",
+          "revision": 9
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "The dream monster?",
+        "supportText": "夢をかなえるモンスター？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/3",
+          "revision": 11
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "He can make any dream come true.",
+        "supportText": "どんな夢でもかなえてくれるのさ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/4",
+          "revision": 13
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Let's find him!",
+        "supportText": "探してみよう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene02/5",
+          "revision": 15
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene03"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g03.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q01",
+        "view": {
+          "state": "READY",
+          "goalJa": "モンスターはどこにいますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene03/1",
+          "revision": 17
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene03/1",
+          "revision": 19
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What monster?",
+        "supportText": "どんなモンスター？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/3",
+          "revision": 21
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "He can make any dream come true.",
+        "supportText": "そのモンスターは、どんな夢でもかなえられるの。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/4",
+          "revision": 23
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Really? I don't know.",
+        "supportText": "本当かい？ 知らないなあ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/5",
+          "revision": 25
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Ask the people in the village.",
+        "supportText": "村の人たちに聞いてごらん。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/6",
+          "revision": 27
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Thank you.",
+        "supportText": "ありがとう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/7",
+          "revision": 29
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Good luck!",
+        "supportText": "幸運を祈るよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/8",
+          "revision": 31
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I'll take a picture of the river.",
+        "supportText": "川の写真を撮ろうっと。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/9",
+          "revision": 33
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "This river is beautiful!",
+        "supportText": "この川はきれいね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene03/10",
+          "revision": 35
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene04"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g04.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "What is your dream?",
+        "supportText": "あなたの夢は何？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/2",
+          "revision": 37
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q02",
+        "view": {
+          "state": "READY",
+          "goalJa": "私はみんなを守りたい。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene04/2",
+          "revision": 39
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene04/2",
+          "revision": 41
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I want to cook well again.",
+        "supportText": "もう一度、上手に料理を作りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/4",
+          "revision": 43
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I want to take special pictures.",
+        "supportText": "私は特別な写真を撮りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/5",
+          "revision": 45
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "Food!",
+        "supportText": "食べ物！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/6",
+          "revision": 47
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "I'm a robot.",
+        "supportText": "ぼくはロボットだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/7",
+          "revision": 49
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "How about a big rice ball?",
+        "supportText": "大きなおにぎりはどうだ？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene04/8",
+          "revision": 51
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene05"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g05.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Do you know the dream monster?",
+        "supportText": "夢をかなえるモンスターを知っている？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/2",
+          "revision": 53
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "A kind monster helped me.",
+        "supportText": "親切なモンスターが手伝ってくれたよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/3",
+          "revision": 55
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "Look at my chair.",
+        "supportText": "私の椅子を見て。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/4",
+          "revision": 57
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "The monster fixed it.",
+        "supportText": "あのモンスターが直してくれたんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/5",
+          "revision": 59
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Where is he now?",
+        "supportText": "今はどこにいるの？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/6",
+          "revision": 61
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Old Villager",
+        "text": "I don't know. Ask the fisherman.",
+        "supportText": "知らないなあ。釣り人に聞いてごらん。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene05/7",
+          "revision": 63
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene06"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g06.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Do you know the dream monster?",
+        "supportText": "夢をかなえるモンスターを知っている？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/2",
+          "revision": 65
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Fisherman",
+        "text": "I was lost in the forest.",
+        "supportText": "森で道に迷ったんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/3",
+          "revision": 67
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Fisherman",
+        "text": "He helped me. I found my way home.",
+        "supportText": "彼が助けてくれたよ。家に帰る道が分かったんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/4",
+          "revision": 69
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "Let's go to the forest!",
+        "supportText": "森に行こう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene06/5",
+          "revision": 71
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene07"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g07.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Oh, no! I cannot move this cart.",
+        "supportText": "ああ、困った！ この荷車が動かせない。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene07/2",
+          "revision": 73
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q03",
+        "view": {
+          "state": "READY",
+          "goalJa": "手伝いましょうか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/2",
+          "revision": 75
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene07/2",
+          "revision": 77
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Yes, please.",
+        "supportText": "ええ、お願いします。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene07/4",
+          "revision": 79
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q04",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちはあなたを助けることができます。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene07/4",
+          "revision": 81
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene07/4",
+          "revision": 83
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "goto",
+        "scene": "scene08"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g08.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "I can hold it!",
+        "supportText": "支えられるぞ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/2",
+          "revision": 85
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Here is the wheel.",
+        "supportText": "車輪はここだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/3",
+          "revision": 87
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Let's pick these up.",
+        "supportText": "これを拾おう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/4",
+          "revision": 89
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We can do it together!",
+        "supportText": "みんなでできるよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/5",
+          "revision": 91
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Thank you, everyone!",
+        "supportText": "みんな、ありがとう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene08/6",
+          "revision": 93
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene09"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "I am hungry.",
+        "supportText": "おなかがすきました。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/1",
+          "revision": 95
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "I have some food.",
+        "supportText": "食べ物を少し持っています。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/2",
+          "revision": 97
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Can you cook for me?",
+        "supportText": "私に料理を作ってくれますか？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/3",
+          "revision": 99
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Well... All right. I can try.",
+        "supportText": "うーん……いいですよ。やってみます。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/4",
+          "revision": 101
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I can help you.",
+        "supportText": "私も手伝うよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/5",
+          "revision": 103
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g09.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Here you are.",
+        "supportText": "どうぞ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/7",
+          "revision": 105
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g10.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q05",
+        "view": {
+          "state": "READY",
+          "goalJa": "この料理はおいしいですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene09/8",
+          "revision": 107
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene09/8",
+          "revision": 109
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Traveler",
+        "text": "Yes! It's very good!",
+        "supportText": "はい！ とてもおいしいです！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "More, please!",
+        "supportText": "おかわり！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/11",
+          "revision": 1
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I love it!",
+        "supportText": "大好きな味よ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/12",
+          "revision": 3
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Really? Thank you!",
+        "supportText": "本当？ ありがとう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene09/13",
+          "revision": 5
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene10"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g11.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Where is the monster?",
+        "supportText": "モンスターはどこだろう？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene10/2",
+          "revision": 7
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "We cannot find him.",
+        "supportText": "見つからないね。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene10/3",
+          "revision": 9
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Let's go back to the village.",
+        "supportText": "村に戻ろう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene10/4",
+          "revision": 11
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene11"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g12.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Let's look at my pictures.",
+        "supportText": "写真を見てみよう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/2",
+          "revision": 13
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "Oh! I know him!",
+        "supportText": "ああ！ その人を知っているよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/3",
+          "revision": 15
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g13.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "He is the dream monster!",
+        "supportText": "その人が夢をかなえるモンスターだよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/5",
+          "revision": 17
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We met him this morning!",
+        "supportText": "今朝、会った人だ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/6",
+          "revision": 19
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Let's go back!",
+        "supportText": "戻ろう！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene11/7",
+          "revision": 21
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene12"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g14.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q06",
+        "view": {
+          "state": "READY",
+          "goalJa": "あなたがドリームモンスターなのですか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene12/1",
+          "revision": 23
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene12/1",
+          "revision": 25
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Me?",
+        "supportText": "わしかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/3",
+          "revision": 27
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "People call you the dream monster.",
+        "supportText": "みんな、あなたをドリームモンスターと呼んでいるの。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/4",
+          "revision": 29
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Oh! I didn't know that.",
+        "supportText": "えっ！ それは知らなかったよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/5",
+          "revision": 31
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What is your dream?",
+        "supportText": "あなたの夢は何かな？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/6",
+          "revision": 33
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Player",
+        "text": "I want to protect everyone.",
+        "supportText": "私はみんなを守りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene12/7",
+          "revision": 35
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene13"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g15.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q07",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちの夢はかないますか？",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene13/1",
+          "revision": 37
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene13/1",
+          "revision": 39
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Did you help someone today?",
+        "supportText": "今日、誰かを助けたかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/3",
+          "revision": 41
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g07.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "We met a traveler.",
+        "supportText": "旅人に会ったね。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/5",
+          "revision": 43
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g08.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "We all helped him.",
+        "supportText": "みんなでその人を助けたわ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/7",
+          "revision": 45
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g15.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "You helped someone. You can do it again.",
+        "supportText": "人を助けたんだね。またできるよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/9",
+          "revision": 47
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Player",
+        "text": "Yes. We can help people.",
+        "supportText": "うん。私たちは人を助けられる。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene13/10",
+          "revision": 49
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene14"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g16.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What is your dream?",
+        "supportText": "あなたの夢は何かな？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/2",
+          "revision": 51
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I want to cook well again.",
+        "supportText": "もう一度、上手に料理を作りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/3",
+          "revision": 53
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Did you cook today?",
+        "supportText": "今日、料理を作ったかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/4",
+          "revision": 55
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Yes, I did.",
+        "supportText": "うん、作ったよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/5",
+          "revision": 57
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Did everyone like your food?",
+        "supportText": "みんな、料理を気に入ったかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/6",
+          "revision": 59
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Yes, they did.",
+        "supportText": "うん、気に入ってくれたよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/7",
+          "revision": 61
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Then you can cook well!",
+        "supportText": "それなら、上手に料理を作れているじゃないか！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/8",
+          "revision": 63
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "Oh...",
+        "supportText": "ああ……。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/9",
+          "revision": 65
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g09.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I cooked for everyone.",
+        "supportText": "みんなに料理を作ったんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/11",
+          "revision": 67
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g10.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "And we all loved it.",
+        "supportText": "それに、みんな大好きだったわ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/13",
+          "revision": 69
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g16.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Bernie",
+        "text": "I want to cook again tomorrow!",
+        "supportText": "明日も料理を作りたい！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/15",
+          "revision": 71
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What is your dream, Meg?",
+        "supportText": "メグ、君の夢は何だい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/16",
+          "revision": 73
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I want to take special pictures.",
+        "supportText": "私は特別な写真を撮りたい。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/17",
+          "revision": 75
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "What pictures did you take today?",
+        "supportText": "今日はどんな写真を撮ったんだい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/18",
+          "revision": 77
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Pictures of the river, the village and my friends.",
+        "supportText": "川と村、それから友だちの写真よ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/19",
+          "revision": 79
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Can I see them?",
+        "supportText": "見せてもらえるかな？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/20",
+          "revision": 81
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Of course!",
+        "supportText": "もちろん！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/21",
+          "revision": 83
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Wow! These are wonderful pictures!",
+        "supportText": "わあ！ すてきな写真だね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/22",
+          "revision": 85
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "You don't need a special event.",
+        "supportText": "特別な出来事がなくてもいいんだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/23",
+          "revision": 87
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Wonderful things are all around you.",
+        "supportText": "すてきなものは身の回りにたくさんあるんだ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/24",
+          "revision": 89
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Oh... You're right!",
+        "supportText": "あっ……本当ね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/25",
+          "revision": 91
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "I love these pictures!",
+        "supportText": "この写真、大好き！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/26",
+          "revision": 93
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "You helped many people, too.",
+        "supportText": "あなたもたくさんの人を助けたのよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/27",
+          "revision": 95
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "So, you are the dream monster!",
+        "supportText": "だから、あなたがドリームモンスターなのね！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/28",
+          "revision": 97
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Really?",
+        "supportText": "本当かい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/29",
+          "revision": 99
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "I'm very happy.",
+        "supportText": "とてもうれしいよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/30",
+          "revision": 101
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q08",
+        "view": {
+          "state": "READY",
+          "goalJa": "私たちもとてもうれしいです。",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene14/30",
+          "revision": 103
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene14/30",
+          "revision": 105
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Me, too.",
+        "supportText": "わしもだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene14/32",
+          "revision": 107
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene15"
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "How about my dream?",
+        "supportText": "おれの夢は？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/1",
+          "revision": 109
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Are you hungry?",
+        "supportText": "おなかがすいているのかい？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/2",
+          "revision": 111
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "Yes! Very hungry!",
+        "supportText": "うん！ とっても！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/3",
+          "revision": 113
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Here is a very big rice ball.",
+        "supportText": "ほら、とても大きなおにぎりだよ。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/4",
+          "revision": 115
+        }
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g17.png"
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q09",
+        "view": {
+          "state": "READY",
+          "goalJa": "食べ物をありがとう！",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene15/5",
+          "revision": 117
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene15/5",
+          "revision": 119
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g18.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Kong",
+        "text": "My dream came true!",
+        "supportText": "おれの夢がかなった！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/8",
+          "revision": 121
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Smile, Kong!",
+        "supportText": "笑って、コング！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene15/9",
+          "revision": 123
+        }
+      },
+      {
+        "type": "goto",
+        "scene": "scene16"
+      },
+      {
+        "type": "scene",
+        "asset": "images/008/s008_g19.png"
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Thank you for today.",
+        "supportText": "今日はありがとう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/2",
+          "revision": 125
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "S008_Q10",
+        "view": {
+          "state": "READY",
+          "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+          "supportStage": 0,
+          "supportText": null,
+          "recognizedText": null,
+          "feedbackJa": null,
+          "displayMode": "normal",
+          "displayText": "",
+          "layoutMode": "twoRow",
+          "actions": [
+            "talk",
+            "support",
+            "return"
+          ]
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "REQUEST_SPEECH",
+          "key": "1/scene16/2",
+          "revision": 127
+        }
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "SKIP_QUESTION",
+          "key": "1/scene16/2",
+          "revision": 129
+        }
+      },
+      {
+        "type": "question-skipped"
+      },
+      {
+        "type": "stale"
+      },
+      {
+        "type": "line",
+        "speaker": "Dream Monster",
+        "text": "Good luck!",
+        "supportText": "幸運を祈るよ！",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/4",
+          "revision": 131
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "A traveler came from the north.",
+        "supportText": "北から旅人が来た。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/5",
+          "revision": 133
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Villager",
+        "text": "He said, “The river looks strange.”",
+        "supportText": "その人は「川の様子がおかしい」と言っていた。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/6",
+          "revision": 135
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Meg",
+        "text": "Strange?",
+        "supportText": "変だった？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/7",
+          "revision": 137
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "What does that mean?",
+        "supportText": "どういうこと？",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/8",
+          "revision": 139
+        }
+      },
+      {
+        "type": "line",
+        "speaker": "Pico",
+        "text": "Let's go.",
+        "supportText": "行こう。",
+        "voice": null,
+        "conversationHook": null
+      },
+      {
+        "type": "pico-action",
+        "event": {
+          "apiVersion": 1,
+          "type": "NEXT",
+          "key": "1/scene16/9",
+          "revision": 141
+        }
+      },
+      {
+        "type": "flag",
+        "key": "s008Completed",
+        "value": true
+      },
+      {
+        "type": "end",
+        "result": "completed",
+        "flags": {
+          "s008Completed": true
+        }
+      }
+    ],
+    "judgeCalls": []
+  }
+}

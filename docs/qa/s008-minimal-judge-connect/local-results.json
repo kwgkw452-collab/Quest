@@ -1,0 +1,374 @@
+{
+  "sourceBase": "7df4b7ea4e33fe8c8321419268e211e2581c1c20",
+  "judgeSource": "d2c416eed157180e90ab922fae8bfd7cb96579f3",
+  "storySource": "31d5a6e89abf97d5ef9401fb54f3a3f1a421c3a4",
+  "speech": "mocked browser SpeechRecognition, real Judge/runner/UI/Save/Graphic",
+  "full": {
+    "scenes": [
+      "scene01",
+      "scene02",
+      "scene03",
+      "scene04",
+      "scene05",
+      "scene06",
+      "scene07",
+      "scene08",
+      "scene09",
+      "scene10",
+      "scene11",
+      "scene12",
+      "scene13",
+      "scene14",
+      "scene15",
+      "scene16"
+    ],
+    "lines": 106,
+    "questions": [
+      "S008_Q01",
+      "S008_Q02",
+      "S008_Q03",
+      "S008_Q04",
+      "S008_Q05",
+      "S008_Q06",
+      "S008_Q07",
+      "S008_Q08",
+      "S008_Q09",
+      "S008_Q10"
+    ],
+    "accepted": 10,
+    "skipped": 0,
+    "calls": [
+      {
+        "id": "S008_Q01",
+        "profile": "minimal-v2",
+        "text": "Where is not the monster?",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q01",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q01",
+        "profile": "minimal-v2",
+        "text": "Where is the monsters?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q02",
+        "profile": "minimal-v2",
+        "text": "I do not want to protect everyone.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q02",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q02",
+        "profile": "minimal-v2",
+        "text": "I wants to protect everyone.",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "We cannot help you.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "Can you help us?",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q03",
+        "profile": "minimal-v2",
+        "text": "Can we helps you?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "We cannot help you.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "You can help us.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q04",
+        "profile": "minimal-v2",
+        "text": "We can helps you.",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q05",
+        "profile": "minimal-v2",
+        "text": "Is it not delicious?",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q05",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q05",
+        "profile": "minimal-v2",
+        "text": "Does it tastes good?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q06",
+        "profile": "minimal-v2",
+        "text": "Are you not the dream monster?",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q06",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q06",
+        "profile": "minimal-v2",
+        "text": "Are you a dream monsters?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q07",
+        "profile": "minimal-v2",
+        "text": "Dreams don't come true.",
+        "decision": "REJECT",
+        "reason": "DECLARED_CONFLICT"
+      },
+      {
+        "id": "S008_Q07",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q07",
+        "profile": "minimal-v2",
+        "text": "Can we makes our dreams come true?",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q08",
+        "profile": "minimal-v2",
+        "text": "We are not happy.",
+        "decision": "REJECT",
+        "reason": "EXCLUDED_EXACT"
+      },
+      {
+        "id": "S008_Q08",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q08",
+        "profile": "minimal-v2",
+        "text": "We are very happy, too.",
+        "decision": "ACCEPT",
+        "reason": "EXACT_VARIANT"
+      },
+      {
+        "id": "S008_Q09",
+        "profile": "minimal-v2",
+        "text": "Do not thank you for the food.",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q09",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q09",
+        "profile": "minimal-v2",
+        "text": "Thank you for the foods!",
+        "decision": "ACCEPT",
+        "reason": "GRAMMAR_VARIANT"
+      },
+      {
+        "id": "S008_Q10",
+        "profile": "minimal-v2",
+        "text": "No good luck.",
+        "decision": "UNKNOWN",
+        "reason": "POLARITY_MISMATCH"
+      },
+      {
+        "id": "S008_Q10",
+        "profile": "minimal-v2",
+        "text": "purple elephant xyz",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "S008_Q10",
+        "profile": "minimal-v2",
+        "text": "Good luck!",
+        "decision": "ACCEPT",
+        "reason": "EXACT_VARIANT"
+      }
+    ],
+    "assetHashes": {
+      "index.html": "7ffe28cc39d4a8277d9fcdc7a59301c1ef609d63ff7adad38bb39eec147b4a6c",
+      "host.css": "b979e0ad96f1aa1a681a858851e9de17f5fdb3fc630aac100d35ea8c14202d57",
+      "quest-v2.browser.js": "6efab28ef567251abad4f390a13fdaf61348bc85cd48c114e75da649f4536a32",
+      "host.js": "e24ab083220bcee2727f90c17175b5abd0a4dd6a0211a4e719b362f5315b4f7d"
+    },
+    "errors": []
+  },
+  "fullSaveReload": true,
+  "skip": {
+    "scenes": [
+      "scene01",
+      "scene02",
+      "scene03",
+      "scene04",
+      "scene05",
+      "scene06",
+      "scene07",
+      "scene08",
+      "scene09",
+      "scene10",
+      "scene11",
+      "scene12",
+      "scene13",
+      "scene14",
+      "scene15",
+      "scene16"
+    ],
+    "lines": 106,
+    "questions": [
+      "S008_Q01",
+      "S008_Q02",
+      "S008_Q03",
+      "S008_Q04",
+      "S008_Q05",
+      "S008_Q06",
+      "S008_Q07",
+      "S008_Q08",
+      "S008_Q09",
+      "S008_Q10"
+    ],
+    "accepted": 0,
+    "skipped": 10,
+    "errors": []
+  },
+  "skipSaveReload": true,
+  "extraViewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      667
+    ]
+  ],
+  "legacyProtection": [
+    {
+      "story": "S005",
+      "question": "s005.communication.1",
+      "result": {
+        "id": "s005.communication.1",
+        "profile": "legacy",
+        "text": "No, we don’t.",
+        "decision": "ACCEPT",
+        "reason": "EXACT_VARIANT"
+      }
+    },
+    {
+      "story": "S006",
+      "question": "s006.communication.1",
+      "result": {
+        "id": "s006.communication.1",
+        "profile": "legacy",
+        "text": "Can we help you?",
+        "decision": "ACCEPT",
+        "reason": "EXACT_VARIANT"
+      }
+    },
+    {
+      "story": "S007",
+      "question": "s007.communication.4",
+      "result": {
+        "id": "s007.communication.4",
+        "profile": "legacy",
+        "text": "Look at birds!",
+        "decision": "UNKNOWN",
+        "reason": "INSUFFICIENT_EVIDENCE"
+      }
+    }
+  ],
+  "newConnectionNodeTests": {
+    "pass": 35,
+    "fail": 0
+  },
+  "wholeNodeSuite": {
+    "pass": 391,
+    "fail": 2,
+    "inheritedFailEvidence": "inherited-lock-failures.json"
+  }
+}

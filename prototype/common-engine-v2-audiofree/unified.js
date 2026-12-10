@@ -8,7 +8,7 @@ async function readJSON(relative){const response=await fetch(new URL(relative,lo
 const entry=id=>{const result=catalog.find(x=>x.id===id);if(!result)throw Error('STORY_NOT_REGISTERED');return result;};
 player=api.createPlayerController({
  loadPack:id=>readJSON('./stories/'+entry(id).path.replace(/^\.\//,'')),
- createRunner:api.createRunner,
+ createRunner:(pack,options)=>api.createRunner(pack,{...options,judge:api.judgeForStory(pack.id)}),
  createStore:pack=>api.createSaveStore({storage,key:'quest.v2.test.'+pack.id}),
  createSpeech:()=>api.createBrowserSpeech({env:window,settleOnTerminalEvent:true}),
  loadLegacy:async pack=>{
