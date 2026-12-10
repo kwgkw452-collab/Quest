@@ -62,3 +62,7 @@ Whole Node suite:391 PASS /2 FAIL. Both failures compare today's already-approve
 ## Unverified / hold
 
 Physical iPhone Safari, actual microphone/ASR quality and independent QA final certification are separate work. Local/Synthetic Chrome PASS is not Director approval. Production merging is prohibited. Keep the new PR Draft and HOLD, and disclose the inherited CI failures.
+
+### Font-independent clipping measurement
+
+The first Linux CI formal-host run stopped on the initial Story Support screen: DOM Range font boxes included Noto CJK ascent/descent whitespace outside the line container, although its PNG showed complete visible text. The test now measures actual glyph ink with Canvas TextMetrics at the element's unchanged computed font/weight/size and DOM Range position. Unknown font measurements fail; the same container, viewport and button-overlap bounds remain mandatory. Raw font-box overflow is retained as `fontBoxOverflow` diagnostics. This changes the measurement, not the UI, font, height, expected text or acceptance criteria. Every ordinary Story line is now checked in addition to question states. The original failing CI image remains available on the PR's earlier run for comparison.

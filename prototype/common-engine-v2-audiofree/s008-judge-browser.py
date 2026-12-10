@@ -21,8 +21,30 @@ window.SpeechRecognition=class{start(){window.__asr=this;}abort(){}};
 window.__finish=text=>{const a=[{transcript:text}];a.isFinal=true;window.__asr.onresult?.({resultIndex:0,results:[a]});};"""
 METRICS="""()=>{const d=document.getElementById('dialogue-box'),b=d.getBoundingClientRect(),stage=document.getElementById('game-stage').getBoundingClientRect(),scale=stage.width/1560,controls=document.getElementById('controls').getBoundingClientRect(),fail=[],inside=(x,y)=>x.left>=y.left-.6&&x.right<=y.right+.6&&x.top>=y.top-.6&&x.bottom<=y.bottom+.6;
 const expected=d.dataset.dialogueHeight==='140'?140:108;if(Math.abs(b.height/scale-expected)>.3)fail.push('dialogue height');if(b.top<stage.top+580*scale-.6)fail.push('safe area');if(!inside(b,{left:0,top:0,right:innerWidth,bottom:innerHeight}))fail.push('viewport');
-for(const e of d.querySelectorAll('.dialogue-primary-goal,#message')){if(!e.textContent||e.hidden)continue;const r=document.createRange();r.selectNodeContents(e);for(const x of r.getClientRects()){if(!inside(x,b))fail.push('text outside');if(x.bottom>controls.top+.6&&x.top<controls.bottom-.6&&x.right>controls.left+.6&&x.left<controls.right-.6)fail.push('text overlap');for(let a=e;a&&a!==d;a=a.parentElement){if(['hidden','auto','scroll'].includes(getComputedStyle(a).overflowY)&&!inside(x,a.getBoundingClientRect()))fail.push('text clipped');}}}
-const buttons=[...document.querySelectorAll('#controls button')].map(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e;if(!inside(r,b)||!hit)fail.push('button visibility');return{text:e.textContent,disabled:e.disabled,hit,rect:r.toJSON()};});return{screen:S008Acceptance.screen,profile:__profile,dialogue:b.toJSON(),stage:stage.toJSON(),logicalHeight:b.height/scale,buttons,fail};}"""
+// Range font boxes include ascent/descent whitespace. Check painted glyph ink,
+// retaining the same clip/overlap bounds, instead of treating blank font padding as text.
+let fontBoxOverflow=0;const canvas=document.createElement('canvas'),context=canvas.getContext('2d');
+for(const e of d.querySelectorAll('.dialogue-primary-goal,#message')){
+ if(!e.textContent||e.hidden)continue;const style=getComputedStyle(e);context.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+ if(!context.font.includes(style.fontSize))fail.push('glyph font mismatch');
+ const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let node;
+ while(node=walker.nextNode()){let offset=0;for(const char of node.textContent){
+  const range=document.createRange();range.setStart(node,offset);offset+=char.length;range.setEnd(node,offset);
+  if(/\s/.test(char))continue;const r=range.getBoundingClientRect(),m=context.measureText(char);
+  if(!Number.isFinite(m.fontBoundingBoxAscent)||!Number.isFinite(m.actualBoundingBoxAscent)){fail.push('unmeasured glyph');continue;}
+  const baseline=r.top+m.fontBoundingBoxAscent*scale;
+  const ink={left:r.left-m.actualBoundingBoxLeft*scale,right:r.left+m.actualBoundingBoxRight*scale,top:baseline-m.actualBoundingBoxAscent*scale,bottom:baseline+m.actualBoundingBoxDescent*scale};
+  if(!inside(ink,b))fail.push('text ink outside');
+  if(ink.bottom>controls.top+.6&&ink.top<controls.bottom-.6&&ink.right>controls.left+.6&&ink.left<controls.right-.6)fail.push('text ink overlap');
+  for(let ancestor=e;ancestor&&ancestor!==d;ancestor=ancestor.parentElement){
+   if(['hidden','auto','scroll'].includes(getComputedStyle(ancestor).overflowY)){
+    if(!inside(r,ancestor.getBoundingClientRect()))fontBoxOverflow++;
+    if(!inside(ink,ancestor.getBoundingClientRect()))fail.push('text ink clipped');
+   }
+  }
+ }}
+}
+const buttons=[...document.querySelectorAll('#controls button')].map(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e;if(!inside(r,b)||!hit)fail.push('button visibility');return{text:e.textContent,disabled:e.disabled,hit,rect:r.toJSON()};});return{screen:S008Acceptance.screen,profile:__profile,dialogue:b.toJSON(),stage:stage.toJSON(),logicalHeight:b.height/scale,buttons,fontBoxOverflow,fail};}"""
 report={'url':URL,'speech':'mocked SpeechRecognition; real Judge/runner/UI/Save/Graphic','runs':[]}
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_EXECUTABLE') or shutil.which('google-chrome') or shutil.which('chromium'))
@@ -108,6 +130,7 @@ with sync_playwright() as p:
      assert current(page)['state']['status']=='READY'
     continue
    if kind in ['story','story-support']:
+    metrics.append(layout(page,mode+'-'+scene+'-line'+str(state['index']),False))
     ident=(scene,state['index']-1,PACK['scenes'][scene]['steps'][state['index']-1]['text']);lines.append(ident)
     if len(lines)==1:
      assert page.locator('#controls button').count()==2;click(page,'OPEN_SUPPORT');assert page.locator('#controls button').count()==4;layout(page,mode+'-story-support')
