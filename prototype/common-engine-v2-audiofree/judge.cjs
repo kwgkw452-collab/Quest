@@ -60,6 +60,12 @@ function evaluate(rule,utterance,minimal){
    if(typeof pattern!=='string'||pattern.length>1800||!pattern.startsWith('(?:')||!pattern.endsWith(')'))throw Error('INVALID_REJECT_PATTERN');
    if(new RegExp('^'+pattern+String.fromCharCode(36)).test(normalizeContractions(utterance)))return {decision:'REJECT',reason:'DECLARED_CONFLICT'};
   }
+  // Every positive path must respect the polarity of a registered ACCEPT,
+  // including legacy patterns/term rules that may otherwise be permissive.
+  if(minimal&&Array.isArray(rule.accept)&&rule.accept.length){
+   const negative=x=>normalizeGrammar(x).split(' ').some(word=>['not','never','no'].includes(word));
+   if(!rule.accept.some(model=>negative(model)===negative(utterance)))return {decision:'UNKNOWN',reason:'POLARITY_MISMATCH'};
+  }
   if(normList(rule.accept).includes(u))return {decision:'ACCEPT',reason:'EXACT_VARIANT'};
   // Only complete registered ACCEPT sentences use the shared grammar equivalence.
   const grammar=minimal?normalizeGrammar(utterance):null;

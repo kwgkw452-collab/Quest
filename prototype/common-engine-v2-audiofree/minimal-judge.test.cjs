@@ -82,3 +82,13 @@ test('browser bundle exposes both decision entries with equivalent results',()=>
   assert.equal(ctx.QuestV2.judge(rule,c.utterance).decision,legacyJudge(rule,c.utterance).decision,c.id);
  }
 });
+
+test('polarity guard covers declared positive fallbacks as well as grammar matching',()=>{
+ for(const [model,text,pattern] of [["I don't like it",'I like it','(?:i like it)'],['We can help you',"We can't help you","(?:we can't help you)"]]){
+  for(const extra of [{fullPatterns:[pattern]},{requireAll:['like','it']},{requireAll:['help','you']}]){
+   assert.notEqual(judge({accept:[model],...extra},text).decision,'ACCEPT');
+  }
+ }
+ assert.equal(judge({accept:["I don't like it",'I like it']},'I like it').decision,'ACCEPT');
+ assert.equal(judge({accept:["I don't like it",'I like it']},"I don't like it").decision,'ACCEPT');
+});

@@ -20,7 +20,7 @@ The existing `createCommunication(question, {judge: judgeMinimal, recognize, can
 ## Implementation
 
 - Compare complete registered ACCEPTs and utterances using identical normalization.
-- Preserve token order, pronouns, copulas, past tense and negation. Expand contractions with negation intact. No unconditional negative rejection.
+- Preserve token order, pronouns, copulas, past tense and negation. Expand contractions with negation intact. No unconditional negative rejection. A shared polarity gate also covers the old positive regex/term fallbacks when called through the new entry.
 - Remove articles except protected phrase components (`a lot`, `a few`, `a little`, `a bit`, `a couple`, `a number`, `a great deal`, `a good deal`, `the same`) and dangling final articles. Final articles do not introduce a noun and remain distinct from an omitted whole fragment.
 - Finite noun-number and present-verb dictionaries are visible in `judge.cjs`. Unknown words stay unchanged; this is not an unrestricted English lemmatizer. There is no suffix-stripping fallback, synonym mapping or dream-phrase handler.
 - Original exclusions run before positive matches. In V2, `excludeExact` also wins over grammatically equivalent ACCEPT variants. Legacy exclusion behavior is unchanged.
@@ -46,8 +46,8 @@ Results:
 
 - Existing certified Judge against the new fixed 30: 14 PASS / 16 nonmatching ACCEPT expectations, captured before implementation. This is not a failure of the old certified contract.
 - V2 fixed contract: **30/30 PASS** without changing expectations.
-- V2 contract + boundaries + S008 + Communication injection + browser-bundle parity: **48/48 PASS**.
-- All common-runtime Node suites, including existing S005/S006/S007 assertions, 146 S007 variants and the 57-cell S006 matrix: **249/249 PASS**.
+- V2 contract + boundaries + S008 + Communication injection + browser-bundle parity: **49/49 PASS**.
+- All common-runtime Node suites, including existing S005/S006/S007 assertions, 146 S007 variants and the 57-cell S006 matrix: **250/250 PASS**.
 - Existing isolation and original-runtime Node suites are also executed by CI; audio/Speech source gates locally **43/43 and 181/181 PASS**.
 - Chrome executed the regenerated browser Judge on the same fixed 30: **30/30 PASS**.
 - Chrome S005/S006/S007 certified default Judge journeys: **312 dialogue lines / 32 Communication ACCEPT / 16 document pages**, all ends reached; existing Pico hint sequence/reset and all 48 original Graphic references checked. Speech was mocked. `three-story.json` records the original browser test's output.
