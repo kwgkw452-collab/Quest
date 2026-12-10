@@ -43,12 +43,13 @@ for(const storyId of ['S005','S006','S007']){
  });
 }
 test('common UI never adds an invented generic English support prompt',()=>{
- const src=['unified.js','screen-model.cjs','player-controller.cjs','player-view.cjs'].map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n');
+ const src=['unified.js','screen-model.cjs','player-controller.cjs','player-view.cjs','../pico-support/index.js'].map(name=>fs.readFileSync(path.join(__dirname,name),'utf8')).join('\n');
  assert(!src.includes('How would you say this in English?'));
  const engine=fs.readFileSync(path.join(__dirname,'communication.cjs'),'utf8');
  assert(engine.includes("supportText?'ピコ：'+supportText:''"));
- const {projectScreen}=require('./screen-model.cjs');
- const q={state:'READY',goalJa:'author goal',displayText:'author hint',supportStage:1,feedbackJa:null};
- const screen=projectScreen({state:{status:'QUESTION',question:q}});
- assert.equal(screen.text,q.goalJa);assert.equal(screen.secondary,q.displayText);
+ const {createPicoSupport}=require('../pico-support/index.js');
+ const pico=createPicoSupport();
+ pico.update({apiVersion:1,key:'arbitrary-question',mode:'question',goalJa:'author goal',hints:['author hint','two','three'],speech:{state:'ready'}});
+ pico.act('OPEN_SUPPORT');const screen=pico.screen();
+ assert.equal(screen.text,'author goal');assert.equal(screen.secondary,'ピコ：author hint');
 });

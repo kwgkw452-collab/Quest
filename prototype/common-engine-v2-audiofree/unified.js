@@ -1,6 +1,6 @@
 (function(){'use strict';
 const api=window.QuestV2,select=document.getElementById('story-select'),log=document.getElementById('log');
-if(api?.PLAYER_UI_VERSION!==1){document.getElementById('text').textContent='エラー：PLAYER_UI_VERSION_MISMATCH';return;}
+if(api?.PLAYER_UI_VERSION!==2){document.getElementById('text').textContent='エラー：PLAYER_UI_VERSION_MISMATCH';return;}
 const view=api.createPlayerView({document,window}),graphic=api.createGraphicView({element:document.getElementById('backdrop'),baseURL:location.href});
 let catalog=[],player;
 const storage=(()=>{try{return window.localStorage;}catch{return null;}})();

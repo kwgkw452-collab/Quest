@@ -18,7 +18,7 @@ def events(page):return [json.loads(s) for s in page.locator('#log').text_conten
 def click(page,label):
  rev=int(page.locator('#dialogue').get_attribute('data-revision'));page.get_by_role('button',name=label,exact=True).click();page.wait_for_function('(n)=>Number(document.querySelector("#dialogue").dataset.revision)>n',arg=rev,timeout=30000)
 def visible_rescue(page):
- d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {hidden:b.hidden,display:s.display,y:r.y,bottom:r.bottom,h:innerHeight,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,outside:!b.closest(".game")}}');assert not d['hidden'] and d['display']!='none' and 0<=d['y']<d['bottom']<=d['h'] and d['hit'] and not d['outside'],d
+ d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {hidden:b.hidden,display:s.display,y:r.y,bottom:r.bottom,h:innerHeight,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,outside:!b.closest(".game")}}');assert not d['hidden'] and d['display']!='none' and 0<=d['y']<d['bottom']<=d['h'] and d['hit'] and d['outside'],d
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_EXECUTABLE') or shutil.which('google-chrome') or shutil.which('chromium'),args=['--no-sandbox'])
  report=[]
@@ -46,7 +46,7 @@ with sync_playwright() as p:
       click(page,'英文を見る');assert page.locator('#text').inner_text()==before
      click(page,'次へ')
     elif kind=='question':
-     assert buttons==['話す','ピコサポート'];visible_rescue(page);state=page.evaluate('()=>__runner.state().question');assert state['supportStage']==0;goal=page.locator('#text').inner_text();qid=next(e['id'] for e in reversed(events(page)) if e['type']=='challenge');assert qid==qs[question];question+=1
+     assert buttons==['話す','ピコサポート'];visible_rescue(page);state=page.evaluate('()=>__runner.state().question');assert state['supportStage']==0;assert page.locator('#dialogue').get_attribute('data-support-stage')=='0';goal=page.locator('#text').inner_text();qid=next(e['id'] for e in reversed(events(page)) if e['type']=='challenge');assert qid==qs[question];question+=1
      if args.mode=='full':
       for level in [1,2,3,3]:
        click(page,'ピコサポート');assert page.locator('#text').inner_text()==goal;assert page.locator('#support').inner_text()=='ピコ：'+pack['challenges'][qid]['hints'][level-1]
