@@ -1,0 +1,26 @@
+[
+  {
+    "name": "pico-integration.test.cjs / domain frozen",
+    "comparedSHA": "27d8b93f31758a7db7094dcc2526f29d64f4cff6",
+    "baseSHA": "7df4b7ea4e33fe8c8321419268e211e2581c1c20",
+    "baselineAlreadyFails": true,
+    "sameDiffOnIntegrationBranch": true,
+    "baselineDiffSha256": "b35af75ee4e8dcb8c2fecda4ba524b8c1065a1ba214b28da2d7179f1187c4542",
+    "files": [
+      "prototype/common-engine-v2-audiofree/stories/S008/S008-#001.json",
+      "prototype/common-engine-v2-audiofree/stories/S008/story.json",
+      "prototype/common-engine-v2-audiofree/stories/S008/story.test.cjs"
+    ]
+  },
+  {
+    "name": "rebuild.test.cjs / source frozen",
+    "comparedSHA": "27b7857676434347a48be4008e1a150e20b99fd9",
+    "baseSHA": "7df4b7ea4e33fe8c8321419268e211e2581c1c20",
+    "baselineAlreadyFails": true,
+    "sameDiffOnIntegrationBranch": true,
+    "baselineDiffSha256": "b44e3852fdd36877187862d340f6bc7745b3b0a0f8479e7be51dfad3a7e6a893",
+    "files": [
+      "prototype/common-engine-v2-audiofree/stories/S008/story.json"
+    ]
+  }
+]
