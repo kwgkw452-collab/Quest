@@ -997,6 +997,7 @@
       "rule": {
         "accept": [
           "Can we help you?",
+          "Shall we help you?",
           "Can I help you?",
           "May I help you?",
           "Could we help you?"
