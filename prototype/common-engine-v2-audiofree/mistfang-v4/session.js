@@ -37,6 +37,13 @@ export function createSession({storage, locks, allowed, introLength, endingLengt
         if (event.key === KEY) listener();
       });
     },
+    restart() {
+      return update(state => {
+        state.intro = 0;
+        state.words = [];
+        state.ending = 0;
+      });
+    },
     nextIntro(expected) {
       return update(state => {
         if (state.intro === expected && state.intro < introLength) state.intro++;
