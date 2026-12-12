@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "S889",
+  "title": "Mistfang",
+  "entry": "intro",
+  "sceneOrder": ["intro", "ending"],
+  "scenes": {
+    "intro": {
+      "steps": [
+        {"type":"line","speaker":"Pico","text":"Let's leave Morning Garden."},
+        {"type":"line","speaker":"Pico","text":"The fog is thick. We can't go any farther."},
+        {"type":"line","speaker":"Mistfang","text":"Stop! Who are you?"},
+        {"type":"line","speaker":"Pico","text":"We are travelers."},
+        {"type":"line","speaker":"Mistfang","text":"The villagers are afraid of other people."},
+        {"type":"line","speaker":"Mistfang","text":"I protect the village."},
+        {"type":"line","speaker":"Pico","text":"We are looking for the Dream Monster."},
+        {"type":"line","speaker":"Mistfang","text":"The Dream Monster?"},
+        {"type":"line","speaker":"Pico","text":"Yes! We heard about the Dream Monster on our travels."},
+        {"type":"line","speaker":"Mistfang","text":"Then go to Long River Village."},
+        {"type":"line","speaker":"Mistfang","text":"But first, tell me three weather words."},
+        {"type":"line","speaker":"Mistfang","text":"Then the fog will go away."},
+        {"type":"end"}
+      ]
+    },
+    "ending": {
+      "steps": [
+        {"type":"line","speaker":"Mistfang","text":"Very good! You may pass. Good luck!"},
+        {"type":"line","speaker":"Pico","text":"Thank you, Mistfang!"},
+        {"type":"end"}
+      ]
+    }
+  }
+}
