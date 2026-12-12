@@ -1,0 +1,1948 @@
+{
+  "recognition": "mocked SpeechRecognition; real PR61 Runner/Pico, word matching, storage/Web Locks and Graphic",
+  "browser": "159.0.8154.58",
+  "viewports": [
+    [
+      1560,
+      720
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      667
+    ]
+  ],
+  "storyLines": 14,
+  "s008URL": "https://raw.githack.com/kwgkw452-collab/Quest/c264d7e9b49c2e1ac21c300ba4b9f40021502bec/verification/s008-formal-pico/index.html?resume=1",
+  "s008FirstLine": "Pico：We are here! Long River Village!",
+  "runs": [
+    {
+      "viewport": [
+        1560,
+        720
+      ],
+      "score": 3,
+      "accepted": [
+        "sunny",
+        "rainy",
+        "cloudy"
+      ],
+      "phase": "complete",
+      "stages": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "operations": [
+        {
+          "type": "error",
+          "message": "quota"
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 1,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 2,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 3,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 4,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 5,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 6,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 7,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 8,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 9,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 10,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 11,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "answer",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "wrong",
+          "recognized": "apple"
+        },
+        {
+          "type": "recognition-failure",
+          "status": "permission-denied"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "SUNNY!"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "sunny"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "rainy"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "RAINY"
+        },
+        {
+          "type": "answer",
+          "word": "cloudy",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "cloudy"
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 1,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "complete",
+            "intro": 12,
+            "ending": 2,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "score": 3,
+      "accepted": [
+        "sunny",
+        "rainy",
+        "cloudy"
+      ],
+      "phase": "complete",
+      "stages": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "operations": [
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 1,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 2,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 3,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 4,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 5,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 6,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 7,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 8,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 9,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 10,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 11,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "answer",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "wrong",
+          "recognized": "apple"
+        },
+        {
+          "type": "recognition-failure",
+          "status": "permission-denied"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "SUNNY!"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "sunny"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "rainy"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "RAINY"
+        },
+        {
+          "type": "answer",
+          "word": "cloudy",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "cloudy"
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 1,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "complete",
+            "intro": 12,
+            "ending": 2,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "score": 3,
+      "accepted": [
+        "sunny",
+        "rainy",
+        "cloudy"
+      ],
+      "phase": "complete",
+      "stages": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "operations": [
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 1,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 2,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 3,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 4,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 5,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 6,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 7,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 8,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 9,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 10,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 11,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "answer",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "wrong",
+          "recognized": "apple"
+        },
+        {
+          "type": "recognition-failure",
+          "status": "permission-denied"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "SUNNY!"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "sunny"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "rainy"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "RAINY"
+        },
+        {
+          "type": "answer",
+          "word": "cloudy",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "cloudy"
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 1,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "complete",
+            "intro": 12,
+            "ending": 2,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "score": 3,
+      "accepted": [
+        "sunny",
+        "rainy",
+        "cloudy"
+      ],
+      "phase": "complete",
+      "stages": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "operations": [
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 1,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 2,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 3,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 4,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 5,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 6,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 7,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 8,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 9,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 10,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 11,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "answer",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "wrong",
+          "recognized": "apple"
+        },
+        {
+          "type": "recognition-failure",
+          "status": "permission-denied"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "SUNNY!"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "sunny"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "rainy"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "RAINY"
+        },
+        {
+          "type": "answer",
+          "word": "cloudy",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "cloudy"
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 1,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "complete",
+            "intro": 12,
+            "ending": 2,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "viewport": [
+        375,
+        667
+      ],
+      "score": 3,
+      "accepted": [
+        "sunny",
+        "rainy",
+        "cloudy"
+      ],
+      "phase": "complete",
+      "stages": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "operations": [
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 1,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 2,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 3,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 4,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 5,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 6,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 7,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 8,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 9,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 10,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "intro",
+            "intro": 11,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "answer",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [],
+            "score": 0,
+            "graphic": 0,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "wrong",
+          "recognized": "apple"
+        },
+        {
+          "type": "recognition-failure",
+          "status": "permission-denied"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "SUNNY!"
+        },
+        {
+          "type": "answer",
+          "word": "sunny",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny"
+            ],
+            "score": 1,
+            "graphic": 1,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "sunny"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "rainy"
+        },
+        {
+          "type": "answer",
+          "word": "rainy",
+          "state": {
+            "phase": "battle",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy"
+            ],
+            "score": 2,
+            "graphic": 2,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "duplicate",
+          "recognized": "RAINY"
+        },
+        {
+          "type": "answer",
+          "word": "cloudy",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 0,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          },
+          "decision": "accepted",
+          "recognized": "cloudy"
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "ending",
+            "intro": 12,
+            "ending": 1,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        },
+        {
+          "type": "next",
+          "state": {
+            "phase": "complete",
+            "intro": 12,
+            "ending": 2,
+            "accepted": [
+              "sunny",
+              "rainy",
+              "cloudy"
+            ],
+            "score": 3,
+            "graphic": 3,
+            "handoff": false,
+            "corrupt": 0
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "twoTabs": {
+    "a": {
+      "phase": "ending",
+      "intro": 12,
+      "ending": 0,
+      "accepted": [
+        "sunny",
+        "rainy",
+        "cloudy"
+      ],
+      "score": 3,
+      "graphic": 3,
+      "handoff": false,
+      "corrupt": 0,
+      "line": {
+        "type": "line",
+        "speaker": "Mistfang",
+        "text": "Very good! You may pass. Good luck!",
+        "supportText": "よくできた！ 通ってよいぞ。幸運を祈る！",
+        "voice": null,
+        "conversationHook": null
+      },
+      "listening": false,
+      "feedback": "いいね！ rainy"
+    },
+    "b": {
+      "phase": "ending",
+      "intro": 12,
+      "ending": 0,
+      "accepted": [
+        "sunny",
+        "rainy",
+        "cloudy"
+      ],
+      "score": 3,
+      "graphic": 3,
+      "handoff": false,
+      "corrupt": 0,
+      "line": {
+        "type": "line",
+        "speaker": "Mistfang",
+        "text": "Very good! You may pass. Good luck!",
+        "supportText": "よくできた！ 通ってよいぞ。幸運を祈る！",
+        "voice": null,
+        "conversationHook": null
+      },
+      "listening": false,
+      "feedback": ""
+    },
+    "eventsA": [
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 1,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 2,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 3,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 4,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 5,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 6,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 7,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 8,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 9,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 10,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "intro",
+          "intro": 11,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "next",
+        "state": {
+          "phase": "battle",
+          "intro": 12,
+          "ending": 0,
+          "accepted": [],
+          "score": 0,
+          "graphic": 0,
+          "handoff": false,
+          "corrupt": 0
+        }
+      },
+      {
+        "type": "answer",
+        "word": "sunny",
+        "state": {
+          "phase": "battle",
+          "intro": 12,
+          "ending": 0,
+          "accepted": [
+            "sunny"
+          ],
+          "score": 1,
+          "graphic": 1,
+          "handoff": false,
+          "corrupt": 0
+        },
+        "decision": "accepted",
+        "recognized": "sunny"
+      },
+      {
+        "type": "answer",
+        "word": "rainy",
+        "state": {
+          "phase": "battle",
+          "intro": 12,
+          "ending": 0,
+          "accepted": [
+            "sunny",
+            "rainy"
+          ],
+          "score": 2,
+          "graphic": 2,
+          "handoff": false,
+          "corrupt": 0
+        },
+        "decision": "accepted",
+        "recognized": "rainy"
+      }
+    ],
+    "eventsB": [
+      {
+        "type": "answer",
+        "word": "sunny",
+        "state": {
+          "phase": "battle",
+          "intro": 12,
+          "ending": 0,
+          "accepted": [
+            "sunny"
+          ],
+          "score": 1,
+          "graphic": 1,
+          "handoff": false,
+          "corrupt": 0
+        },
+        "decision": "duplicate",
+        "recognized": "SUNNY!"
+      },
+      {
+        "type": "answer",
+        "word": "cloudy",
+        "state": {
+          "phase": "ending",
+          "intro": 12,
+          "ending": 0,
+          "accepted": [
+            "sunny",
+            "rainy",
+            "cloudy"
+          ],
+          "score": 3,
+          "graphic": 3,
+          "handoff": false,
+          "corrupt": 0
+        },
+        "decision": "accepted",
+        "recognized": "cloudy"
+      }
+    ],
+    "errors": []
+  },
+  "newNodePass": 11,
+  "certifiedNodePass": 201
+}

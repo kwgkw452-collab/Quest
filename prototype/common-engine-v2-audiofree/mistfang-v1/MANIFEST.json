@@ -1,0 +1,56 @@
+{
+  "issue": 76,
+  "engineSHA": "c8ec26ecdc9a91961b2d9c7077a44928ad701299",
+  "assetAndVocabularySHA": "a04c4e7768e62d633bc813bab12535b74d896ced",
+  "reuse": "Only the 4 original PNGs and 34-word literal; no PR50 code or Save data",
+  "s008URL": "https://raw.githack.com/kwgkw452-collab/Quest/c264d7e9b49c2e1ac21c300ba4b9f40021502bec/verification/s008-formal-pico/index.html?resume=1",
+  "requiredDistinctWords": 3,
+  "assets": [
+    {
+      "path": "assets/mistfang_stage_0.png",
+      "stage": 1,
+      "correctWords": 0,
+      "sha256": "06d214a90bb7eb21f89a731358c1ddf1f6a6d872c699f045ed05756f4ef970c7",
+      "gitBlob": "8b505311bb6bd29c7353110f9cb22725459d704b",
+      "dimensions": [
+        1560,
+        720
+      ]
+    },
+    {
+      "path": "assets/mistfang_stage_1.png",
+      "stage": 2,
+      "correctWords": 1,
+      "sha256": "c8fe99cde881338568a2e4150295ae7892dee985ce72c66b945bcd433d5d60e7",
+      "gitBlob": "6409c341cf72f437dc09a96b7573e19553831082",
+      "dimensions": [
+        1560,
+        720
+      ]
+    },
+    {
+      "path": "assets/mistfang_stage_2.png",
+      "stage": 3,
+      "correctWords": 2,
+      "sha256": "f5a66ab919fc725b3ae5afecef87881c5570082c02704f3f9658f9f645664f40",
+      "gitBlob": "0afba71a9d76ac18e961f59354f7f0a5748be2e6",
+      "dimensions": [
+        1560,
+        720
+      ]
+    },
+    {
+      "path": "assets/mistfang_stage_3.png",
+      "stage": 4,
+      "correctWords": 3,
+      "sha256": "e517870f5607de34c3a892f72fd7aa079f16b55b1d7be482134e3abf933abf6c",
+      "gitBlob": "781be50dc8c4f4af7e45f5e56ac979c7aef545a3",
+      "dimensions": [
+        1560,
+        720
+      ]
+    }
+  ],
+  "vocabularySHA256": "b2bfb59b06ab57e54bc0bffd6cc2e464d4659200bbe3771cf3d5246e30581529",
+  "storagePrefix": "quest.mistfang.fresh-v1."
+}
