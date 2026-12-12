@@ -17,7 +17,12 @@ export function createMonsterBattle({vocabulary, target, goal, hints, api, recog
   }
 
   function view() {
-    return {...pico.view(), count:correct.size, target, outcome};
+    const prompt = pico.view();
+    // Vocabulary keeps support and rescue available while recognition is pending.
+    const actions = prompt.state === 'LISTENING'
+      ? prompt.actions.filter(action => action !== 'stop')
+      : prompt.actions;
+    return {...prompt, actions, count:correct.size, target, outcome};
   }
 
   return {

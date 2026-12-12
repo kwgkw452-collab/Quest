@@ -12,7 +12,7 @@ ROOT=HERE.parents[2]
 OUT=Path(os.environ.get('MISTFANG_SHOTS','/tmp/mistfang-v5-shots'))
 STORY=json.loads((HERE/'story.json').read_text())
 MOCK="""window.SpeechRecognition=class{
- start(){const me=this;const answer=window.answer;queueMicrotask(()=>{
+ start(){if(window.holdRecognition)return;const me=this;const answer=window.answer;queueMicrotask(()=>{
  if(answer)me.onresult?.({results:[[{transcript:answer}]]});me.onend?.();
  });}
  abort(){}
@@ -74,6 +74,8 @@ def verify(page,url,width):
         expect(page.locator('#backdrop')).to_have_attribute('aria-label','Morning Garden')
 
     morning()
+    button('ピコサポート').click()
+    expect(page.locator('#actions button')).to_have_text(['次へ','英文を見る','日本語を見る','もう一度聞く'])
     assert page.locator('#backdrop').evaluate("""async e=>{
       const i=new Image();i.src=getComputedStyle(e).backgroundImage.slice(5,-2);await i.decode();return i.naturalWidth>0;
     }""")
@@ -81,12 +83,21 @@ def verify(page,url,width):
     intro()
     stage(1)
     shot('battle',108)
+    page.evaluate('window.holdRecognition=true')
+    button('話す').click()
+    expect(page.locator('#actions button')).to_have_text(['ピコサポート','冒険に戻る'])
+    expect(support).to_contain_text('聞き取り中')
+    shot('listening-two-buttons',108)
+    button('ピコサポート').click()
+    expect(support).to_contain_text('rain のように')
+    shot('support-1',140)
+    page.evaluate('window.holdRecognition=false')
     say('apple')
     expect(support).to_have_text('apple と聞こえたよ。もう一度話してみよう。')
     shot('heard-apple',140)
     say(None)
     expect(support).to_have_text('うまく聞き取れなかったピコ。')
-    for n, hint in enumerate(['rain のように','「晴れ」','sunny、windy','sunny、windy'],1):
+    for n, hint in enumerate(['「晴れ」','sunny、windy','sunny、windy'],2):
         button('ピコサポート').click()
         expect(support).to_contain_text(hint)
         shot(f'support-{n}',140)
@@ -112,7 +123,11 @@ def verify(page,url,width):
     intro()
     say('rain')
     stage(2)
+    page.evaluate('window.holdRecognition=true')
+    button('話す').click()
+    expect(page.locator('#actions button')).to_have_text(['ピコサポート','冒険に戻る'])
     button('冒険に戻る').click()
+    page.evaluate('window.holdRecognition=false')
     expect(text).to_contain_text("Let's go back.")
     expect(status).to_have_text('1/3')
     stage(2)
