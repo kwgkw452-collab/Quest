@@ -8,7 +8,7 @@
     "intro": {
       "steps": [
         {"type":"line","speaker":"Pico","text":"Let's leave Morning Garden."},
-        {"type":"line","speaker":"Pico","text":"The fog is thick. We can't go any farther."},
+        {"type":"line","speaker":"Pico","text":"The fog is thick. We can't go any more."},
         {"type":"line","speaker":"Mistfang","text":"Stop! Who are you?"},
         {"type":"line","speaker":"Pico","text":"We are travelers."},
         {"type":"line","speaker":"Mistfang","text":"The villagers are afraid of other people."},
