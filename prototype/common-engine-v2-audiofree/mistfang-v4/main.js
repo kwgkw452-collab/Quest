@@ -65,6 +65,12 @@ async function start() {
       display(isMorning ? 'Morning Garden' : 'Mistfang ' + (count + 1),
         isMorning ? morning : graphic(count), line.speaker + '：' + line.text,
         finalLine ? 'Long River Villageへ' : '次へ', action);
+      if (finalLine) {
+        const restartButton = document.createElement('button');
+        restartButton.textContent = '最初から';
+        restartButton.addEventListener('click', () => perform(() => session.restart()));
+        document.getElementById('actions').append(restartButton);
+      }
       status.textContent = isMorning ? 'Morning Garden' : isIntro ? '霧の谷' : '3/3';
       return;
     }
