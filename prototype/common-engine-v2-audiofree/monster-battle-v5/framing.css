@@ -1,0 +1,3 @@
+/* Same certified stage and dialogue. Fit intact artwork above its occupied strip. */
+.game #backdrop {bottom:6.9230769cqw;background-size:contain;background-repeat:no-repeat}
+.game:has(#dialogue.threeRow) #backdrop {bottom:8.9743589cqw}

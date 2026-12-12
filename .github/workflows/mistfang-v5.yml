@@ -1,0 +1,37 @@
+name: Mistfang V5
+on:
+  pull_request:
+    paths:
+      - 'prototype/common-engine-v2-audiofree/monster-battle-v5/**'
+      - 'prototype/common-engine-v2-audiofree/mistfang-v5/**'
+      - '.github/workflows/mistfang-v5.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - name: Check certified tree and generated UI reuse
+        run: |
+          git fetch --depth=1 origin c8ec26ecdc9a91961b2d9c7077a44928ad701299
+          git diff --exit-code FETCH_HEAD HEAD -- . ':(exclude).github/workflows/mistfang-v5.yml' ':(exclude)prototype/common-engine-v2-audiofree/monster-battle-v5/**' ':(exclude)prototype/common-engine-v2-audiofree/mistfang-v5/**'
+          node prototype/common-engine-v2-audiofree/monster-battle-v5/build.cjs --check
+          node --test prototype/common-engine-v2-audiofree/monster-battle-v5/battle.test.mjs
+      - name: Play Mistfang and certified stories in Chromium
+        env:
+          MISTFANG_SHOTS: ${{ runner.temp }}/mistfang
+        run: |
+          cd prototype/common-engine-v2-audiofree
+          python mistfang-v5/chromium.py
+          python unified-fullflow-browser-smoke.py
+          python unified-s007-browser-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mistfang-v5-chromium
+          path: ${{ runner.temp }}/mistfang
