@@ -1,0 +1,7 @@
+/* The original art includes feet and the sign in the bottom 108px.
+   Reserve the existing dialogue strip and show the entire unchanged image. */
+#backdrop {
+  bottom: 6.9230769cqw;
+  background-size: contain;
+  background-repeat: no-repeat;
+}

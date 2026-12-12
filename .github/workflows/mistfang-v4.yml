@@ -1,0 +1,37 @@
+name: Mistfang V4
+on:
+  pull_request:
+    paths:
+      - 'prototype/common-engine-v2-audiofree/mistfang-v4/**'
+      - '.github/workflows/mistfang-v4.yml'
+  push:
+    branches:
+      - feature/mistfang-v4-on-pr61-20261212
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - name: Verify unchanged certified files
+        run: |
+          git fetch --depth=1 origin c8ec26ecdc9a91961b2d9c7077a44928ad701299
+          git diff --exit-code c8ec26ecdc9a91961b2d9c7077a44928ad701299 HEAD -- . ':(exclude).github/workflows/mistfang-v4.yml' ':(exclude)prototype/common-engine-v2-audiofree/mistfang-v4/**'
+      - name: Verify Mistfang in Chromium
+        env:
+          MISTFANG_SCREENSHOTS: ${{ runner.temp }}/mistfang
+        run: python prototype/common-engine-v2-audiofree/mistfang-v4/browser-smoke.py
+      - name: Run certified Story smoke tests
+        run: |
+          python prototype/common-engine-v2-audiofree/unified-fullflow-browser-smoke.py
+          python prototype/common-engine-v2-audiofree/unified-s007-browser-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mistfang-v4-chromium
+          path: ${{ runner.temp }}/mistfang
