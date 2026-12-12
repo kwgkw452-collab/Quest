@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "S900",
+  "title": "Mistfang — The Foggy Valley",
+  "entry": "intro",
+  "sceneOrder": [
+    "intro",
+    "ending"
+  ],
+  "scenes": {
+    "intro": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "assets/mistfang_stage_0.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "We leave Morning Garden and walk along the valley road.",
+          "supportText": "Morning Gardenを出発して、谷間の道を進むよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "The fog is very thick. We cannot go on.",
+          "supportText": "霧がとても濃いね。これでは先に進めないよ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "Stop! Who are you?",
+          "supportText": "止まれ！ おまえたちは誰だ？"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "We are travelers.",
+          "supportText": "ぼくたちは旅をしているんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "The villagers are afraid of other people.",
+          "supportText": "村人たちは、ほかの人たちを怖がっている。"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "I protect the village.",
+          "supportText": "私は村を守っている。"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "We are looking for the Dream Monster.",
+          "supportText": "ぼくたちはDream Monsterを探しているんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "The Dream Monster?",
+          "supportText": "Dream Monsterだって？"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "Yes! We heard about the Dream Monster on our travels.",
+          "supportText": "そう！ 旅の途中でDream Monsterのことを聞いたんだ。"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "Then go to Long River Village.",
+          "supportText": "それならLong River Villageへ行くがよい。"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "But first, tell me three weather words.",
+          "supportText": "だがその前に、天気に関係する単語を3つ言いなさい。"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "Then the fog will go away.",
+          "supportText": "そうすれば、霧は晴れるだろう。"
+        },
+        {
+          "type": "end",
+          "result": "weather-battle"
+        }
+      ]
+    },
+    "ending": {
+      "steps": [
+        {
+          "type": "scene",
+          "asset": "assets/mistfang_stage_3.png"
+        },
+        {
+          "type": "line",
+          "speaker": "Mistfang",
+          "text": "Very good! You may pass. Good luck!",
+          "supportText": "よくできた！ 通ってよいぞ。幸運を祈る！"
+        },
+        {
+          "type": "line",
+          "speaker": "Pico",
+          "text": "Thank you, Mistfang!",
+          "supportText": "ありがとう、Mistfang！"
+        },
+        {
+          "type": "end",
+          "result": "S008"
+        }
+      ]
+    }
+  },
+  "challenges": {},
+  "saveKeys": {},
+  "assets": {},
+  "battles": {}
+}
