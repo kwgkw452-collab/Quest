@@ -1,5 +1,5 @@
 # Eigo DE Quest — independent Story / Monster Battle / Pico Support contract V1
-Date: 2026-12-13. Status: DESIGN + CONTRACT TESTS ONLY / HOLD.
+Date: 2026-12-13. Status: SHARED PICO / BATTLE DOMAIN BRIDGE IMPLEMENTED; BROWSER VIEW NOT YET VERIFIED / HOLD.
 
 ## Why this split exists
 Do not repeatedly implement Pico controls in each Story or monster. S005 provides the Director's acceptance reference for dialogue behavior. PR #61 (c8ec26ecdc9a91961b2d9c7077a44928ad701299) is the certified common Story runner/audio-free baseline. Independent Pico module already exists at `prototype/pico-support/index.js` on Pico branch SHA 7df4b7ea4e33fe8c8321419268e211e2581c1c20. The module implements `mode:story` and `mode:question` but NO `mode:battle`: this is an important boundary.
@@ -25,11 +25,11 @@ Do not repeatedly implement Pico controls in each Story or monster. S005 provide
 - Old Mistfang PR #50/#77/#78/#80 implementation code not used as baseline.
 - Do not amend a rejected Mistfang with ad-hoc CSS/extra button helpers.
 - Only the Pico component's authorized view can create Pico controls; do not create new Pico engines per monster.
-- This branch provides only a formal contract and tests. It **does not** implement a Battle adapter or certify real Chrome/iPhone behavior.
+- This branch now contains a generic, session-only Monster domain module (`prototype/monster-engine/index.js`), a Pico API adapter (`prototype/monster-engine/pico-bridge.js`), and direct Node integration tests. The adapter delegates all support state and button declarations to the EXISTING `PicoSupport.createPicoSupport` and forwards DOM ownership through `PicoSupport.createView` without duplicating Pico controls. It does **not** yet certify the browser mounting/styling in Chrome/iPhone or Mistfang itself.
 
 ## Independent acceptance gates
 1. Single Pico module: node test demonstrates Story and Monster *question* screens can both be projected by the same `createPicoSupport()` API without duplicated UI; two-button question row, rescue object, 108/140 height, support 1/2/3/3 and transcript feedback.
-2. Hook Battle domain logic to it using the documented mapping **without altering Pico internals**, then Browser visual/interaction evidence (actual clicks) for S005 and Monster, including rescue visibility.
+2. The domain-to-Pico API bridge is now implemented and tested in Node; the still-required next task is Browser visual/interaction evidence (actual clicks) for S005 and Monster, including rescue visibility.
 3. Independently verify S005 baseline non-regression, S008 isolated non-regression.
 4. Only after independent QA PASS: build clean Mistfang against separated Story Engine, Monster Battle Engine, shared Pico Support; then later S008 integration as separate decision.
 5. Production merge requires Director's explicit approval.
