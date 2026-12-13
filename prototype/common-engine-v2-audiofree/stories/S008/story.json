@@ -999,7 +999,9 @@
           "Can we help you?",
           "Can I help you?",
           "May I help you?",
-          "Could we help you?"
+          "Could we help you?",
+        "Shall we help you?",
+        "Shall I help you?"
         ],
         "excludeExact": [
           "Can you help us?",
