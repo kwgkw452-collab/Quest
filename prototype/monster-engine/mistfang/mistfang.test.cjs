@@ -4,7 +4,7 @@ const {createBattle}=require('../index.js');
 const {createBridge}=require('../pico-bridge.js');
 const {WEATHER_HINTS}=require('../weather-hints.js');
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
-const words=JSON.parse(read('vocabulary.json')),story=JSON.parse(read('story.json'));
+const words=JSON.parse(read('vocabulary.json')),story=JSON.parse(read('story.json')),supportJa=JSON.parse(read('support-ja.json'));
 test('approved Mistfang vocabulary is exactly the original 34 weather words',()=>{
  assert.equal(words.length,34);
  assert.equal(new Set(words).size,34);
@@ -21,6 +21,11 @@ test('approved Mistfang dialogue is preserved without hardcoded 34-answer missio
  assert.ok(intro.includes('But first, tell me three weather words.'));
  assert.ok(story.scenes.ending.steps.some(x=>x.text==='Very good! You may pass. Good luck!'));
  assert.equal(intro.some(x=>/strangers|journey|during/i.test(x)),false);
+});
+test('all approved English lines have Japanese Pico Support without changing source Story',()=>{
+ for(const part of ['intro','ending'])for(const step of story.scenes[part].steps){
+  if(step.type==='line')assert.ok(supportJa[step.text],step.text);
+ }
 });
 test('three distinct weather words complete and move four artwork stages',()=>{
  const battle=createBattle({words,goal:3});
