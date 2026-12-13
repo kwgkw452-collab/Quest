@@ -52,7 +52,7 @@ test('rescue is declared by Pico and not duplicated in question buttons',()=>{
  const action=pico.act('SKIP_QUESTION');
  assert.equal(action.type,'SKIP_QUESTION');
 });
-test('unapproved four-button Story support layout is exposed as an explicit review item',()=>{
+test('Director-approved four-button Story support layout remains unchanged',()=>{
  const pico=Pico.createPicoSupport();
  pico.update({apiVersion:1,key:'story/1',mode:'story',english:'Hello!',japanese:'こんにちは'});
  pico.act('OPEN_SUPPORT');

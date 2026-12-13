@@ -1,0 +1,28 @@
+✔ Director weather clues are Japanese-first and reveal English only in stage 3 (6.971674ms)
+✔ one exact Pico V1 instance projects Battle with two question buttons and separate rescue (0.506015ms)
+✔ support progresses 1 2 3 3 and is delegated solely to Pico (0.57186ms)
+✔ actual recognized wrong word propagates to Pico presentation (0.665798ms)
+✔ three different words; repeated word not counted; Pico support resets after success (0.726275ms)
+✔ rescue is actionable without claiming accepted vocabulary (0.48828ms)
+✔ Pico Story uses the same isolated API without Monster dependence (0.380816ms)
+✔ Monster Engine and Pico bridge contain no save, Story runner or DOM button implementation (0.77465ms)
+✔ Graphic stages 0/1/2/3, completion is terminal and skip never manufactures correct words (0.746413ms)
+✔ strict whole-word normalization rejects sentences, bad configuration and false substring matches (1.00655ms)
+✔ hint examples belong to each supplied vocabulary and other themes reuse the bridge (0.894579ms)
+✔ recognition lock, cancellation and late final after rescue cannot revive a finished battle (1.228332ms)
+✔ failure/cancel/timeout are distinct and retries remain possible even when recognizer never resolves (14.298173ms)
+✔ existing common programs and Story assets remain byte-identical to the starting PR81 HEAD (37.726285ms)
+✔ Pico remains one independent API, not a Story-specific controller (1.937875ms)
+✔ same Pico projects both Story and vocabulary question using public API (1.974735ms)
+✔ support exactly 1→2→3→3; question key resets state (0.957725ms)
+✔ recognized wrong speech and no-speech feedback use one Pico view (1.700082ms)
+✔ rescue is declared by Pico and not duplicated in question buttons (0.43831ms)
+✔ Director-approved four-button Story support layout remains unchanged (0.319677ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.181497
