@@ -16,3 +16,19 @@ jobs:
         with:
           node-version: '22'
       - run: node --test prototype/pico-support/three-engine-contract.test.cjs prototype/monster-engine/monster-engine.test.cjs
+
+  chromium-dom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python prototype/monster-engine/browser.test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pico-monster-chromium-evidence
+          path: /tmp/monster-pico-evidence
