@@ -1,5 +1,5 @@
 from pathlib import Path
-import threading, http.server, socketserver, time
+import threading, http.server, socketserver, time, os
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -7,7 +7,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    url=f"http://127.0.0.1:{server.server_address[1]}/verification/s004-s008-integration/index.html"
+    url=os.environ.get("QUEST_TEST_URL") or f"http://127.0.0.1:{server.server_address[1]}/verification/s004-s008-integration/index.html"
     with sync_playwright() as p:
         browser=p.chromium.launch(channel="chrome",headless=True)
         page=browser.new_page(viewport={"width":390,"height":844})
