@@ -45,6 +45,14 @@ with sync_playwright() as p:
   assert page.evaluate('window.__test.get().state.count')==3
   assert page.evaluate('window.__test.get().phase')=='end'
   page.screenshot(path=str(OUT/f'battle-ending-{width}.png'))
+  page.reload()
+  page.get_by_role('button',name='次へ',exact=True).click()
+  assert page.evaluate('window.__test.get().state.count')==0
+  page.get_by_role('button',name='冒険に戻る',exact=True).click()
+  assert page.evaluate('window.__test.get().state.skipped') is True
+  assert page.evaluate('window.__test.get().state.count')==0
+  assert page.evaluate('window.__test.get().phase')=='end'
+  page.screenshot(path=str(OUT/f'battle-rescue-{width}.png'))
   assert not errors,errors
   results.append({'viewport':[width,height],'storyButtons':2,'questionButtons':2,'rescue':'console','support':[1,2,3,3],'recognition':'mock','correct':3,'pageErrors':errors})
   page.close()
