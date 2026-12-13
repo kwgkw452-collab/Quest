@@ -32,6 +32,15 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#integration-launcher").evaluate("(e)=>getComputedStyle(e).display")=="none",status
         assert not errors, str(errors)
         assert page.locator("#dialogue-box").is_visible(), "Dialogue did not appear after initial sequence"
-        print("S004 pilot start PASS",page.locator("#speaker").inner_text(),page.locator("#message").inner_text()[:90])
+        message=page.locator("#message").inner_text().strip()
+        assert message, "Dialogue message is EMPTY despite visible speaker"
+        assert page.locator("#message").is_visible(), "Dialogue message is not visible"
+        next_btn=page.locator("#controls button").filter(has_text="次へ").first
+        assert next_btn.is_visible() and next_btn.is_enabled(), "Next button missing/disabled"
+        next_btn.click()
+        page.wait_for_timeout(300)
+        new_message=page.locator("#message").inner_text().strip()
+        assert new_message and new_message!=message, f"Next did not advance dialogue: {message!r}, {new_message!r}"
+        print("S004 pilot visible dialogue+NEXT PASS",repr(message),repr(new_message),flush=True)
         browser.close()
     server.shutdown()
