@@ -1,0 +1,31 @@
+from pathlib import Path
+import threading, http.server, socketserver, time
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[2]
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT),**kwargs)
+    def log_message(self,*args): pass
+with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f"http://127.0.0.1:{server.server_address[1]}/verification/s004-s008-integration/index.html"
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True)
+        page=browser.new_page(viewport={"width":390,"height":844})
+        errors=[]
+        page.on("pageerror",lambda e: errors.append(str(e)))
+        page.goto(url,wait_until="load",timeout=30000)
+        button=page.get_by_role("button",name="冒険を開始")
+        button.wait_for(timeout=12000)
+        assert button.is_visible()
+        button.click()
+        page.wait_for_timeout(1000)
+        status=page.locator("#integration-status").inner_text()
+        assert "起動エラー" not in status, f"{status}; errors={errors}"
+        assert "JavaScriptエラー" not in status, f"{status}; errors={errors}"
+        assert page.locator("#integration-launcher").evaluate("(e)=>getComputedStyle(e).display")=="none",status
+        page.wait_for_timeout(6500)
+        assert not errors, str(errors)
+        assert page.locator("#dialogue-box").is_visible(), "Dialogue did not appear after initial sequence"
+        print("S004 pilot start PASS",page.locator("#speaker").inner_text(),page.locator("#message").inner_text()[:90])
+        browser.close()
+    server.shutdown()
