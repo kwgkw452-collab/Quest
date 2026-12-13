@@ -4,7 +4,7 @@ const pico=PicoSupport.createPicoSupport();
 const view=PicoSupport.createView({document,root,rescueRoot:by('stage')});
 let battle=null,bridge=null,phase='story',spoken=0;
 const script=['apple','sunny','sunny','rainy','cloudy'];
-const hints=['sunnyのような天気を表す単語を言ってね','rainyやcloudyも使えるよ','sunny / rainy / cloudy と言ってね'];
+const hints=MonsterWeatherHints.WEATHER_HINTS;
 function log(event){by('events').textContent+=event+'\n';}
 function showStory(){
  phase='story';view.render(pico.update({apiVersion:1,key:'story/intro',mode:'story',english:'Pico: Welcome to the valley!',japanese:'谷へようこそ！'}),onAction);
