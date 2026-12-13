@@ -1,49 +1,53 @@
-/* Isolated integration pilot. Never loaded by Production. 
- * Uses the existing st004 -> m004 -> S005 sequence without changing it.
- * Fail closed at the first unapproved transition instead of skipping Battles.
- */
+/* S004 ending integration pilot — isolated entry, not Production. */
 (function () {
   "use strict";
-  function assertLink(from, to) {
-    const story = StoryRegistry.get(from);
-    if (!story || story.nextStoryId !== to) {
-      throw new Error("LOCKED_ROUTE_MISMATCH: " + from + " → " + to);
-    }
+  const el = document.createElement("div");
+  el.id = "integration-launcher";
+  el.setAttribute("role","status");
+  el.style.cssText = "position:fixed;z-index:2147483647;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#102038;color:white;font:18px/1.5 system-ui,sans-serif";
+  el.innerHTML = '<div style="max-width:480px;text-align:center"><h2 style="margin:0 0 12px">S004終了後・接続試験</h2><p id="integration-status">起動前です。これはS008までの完成版ではありません。</p><button id="integration-start" type="button" style="font-size:20px;padding:14px 32px;border:0;border-radius:9px;color:#102038;background:#fff;min-height:50px">冒険を開始</button></div>';
+  function status(s){const node=el.querySelector("#integration-status");if(node)node.textContent=s;}
+  function assertLink(from,to) {
+    const story=window.StoryRegistry&&StoryRegistry.get(from);
+    if(!story||story.nextStoryId!==to)throw Error("接続経路不一致: "+from+" → "+to);
   }
-  async function start() {
-    GameCore.cache();
-    SaveManager.init();
-    // Audio playback remains frozen through S015. Suppress legacy playback
-    // in this isolated preview; SpeechRecognition itself is not replaced.
-    if (window.AudioManager) {
-      ["playBgm", "playSe", "playVoice"].forEach(function (key) {
-        if (typeof AudioManager[key] === "function") AudioManager[key] = function () {};
-      });
-    }
-    if (window.DialogueVoiceAudioInternal) {
-      DialogueVoiceAudioInternal.play = function () {};
-    }
-    assertLink("st004", "m004");
-    assertLink("m004", "S005");
-    // S005's approved successor battle and the subsequent Camp/Morning routes
-    // are not yet established: do not silently jump to S006.
-    const s005 = StoryRegistry.get("S005");
-    if (!s005 || s005.nextStoryId) throw new Error("UNAPPROVED_S005_SUCCESSOR");
-    const state = {playerName: SaveManager.getData().player.name || ""};
-    if (window.AudioManager && typeof AudioManager.stopAll === "function") {
-      AudioManager.stopAll();
-    }
-    await SceneManager.start("st004", state);
-    GameCore.showDialogue("ピコ",
-      "ここまでの接続試験は終了しました。S006へ進む前の正式Monster BattleとCAMP／Morning接続は検証待ちです。\nS006へ勝手に移動しません。");
-  }
-  window.addEventListener("DOMContentLoaded", function () {
-    start().catch(function (e) {
-      console.error("S004-S008 integration HOLD:", e);
-      if (window.GameCore) {
-        GameCore.cache();
-        GameCore.showDialogue("接続検証 HOLD", String(e.message || e));
+  async function start(){
+    const btn=el.querySelector("#integration-start");btn.disabled=true;
+    status("起動中：ゲームエンジンとStoryを確認しています");
+    try{
+      if(!window.GameCore||!window.SceneManager||!window.SaveManager)throw Error("ゲームエンジンが読み込まれていません。");
+      GameCore.cache();
+      SaveManager.init();
+      if(window.AudioManager){
+        ["playBgm","playSe","playVoice"].forEach(k=>{if(typeof AudioManager[k]==="function")AudioManager[k]=function(){};});
+        if(typeof AudioManager.stopAll==="function")AudioManager.stopAll();
       }
-    });
-  });
+      if(window.DialogueVoiceAudioInternal)DialogueVoiceAudioInternal.play=function(){};
+      assertLink("st004","m004");
+      assertLink("m004","S005");
+      if(!StoryRegistry.get("S005")||StoryRegistry.get("S005").nextStoryId)throw Error("未承認のS005遷移を検出しました。");
+      const playerName=SaveManager.getData()?.player?.name||"";
+      status("開始します。最初の場面では数秒の演出があります。");
+      el.style.display="none";
+      await SceneManager.start("st004",{playerName});
+      el.style.display="flex";
+      status("S005までの試験区間は終了。S006以降の接続はまだ未実装です。");
+      btn.textContent="もう一度開始";
+      btn.disabled=false;
+    }catch(e){
+      el.style.display="flex";
+      status("起動エラー: "+String(e?.message||e));
+      btn.textContent="再試行";
+      btn.disabled=false;
+      console.error("S004 integration test error",e);
+    }
+  }
+  function init(){
+    document.body.appendChild(el);
+    el.querySelector("#integration-start").addEventListener("click",start);
+    window.addEventListener("error",e=>{el.style.display="flex";status("JavaScriptエラー: "+e.message);});
+    window.addEventListener("unhandledrejection",e=>{el.style.display="flex";status("処理エラー: "+String(e.reason?.message||e.reason));});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
 })();
