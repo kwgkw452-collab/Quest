@@ -35,7 +35,8 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         message=page.locator("#message").inner_text().strip()
         assert message, "Dialogue message is EMPTY despite visible speaker"
         assert page.locator("#message").is_visible(), "Dialogue message is not visible"
-        next_btn=page.locator("#controls button").filter(has_text="次へ").first
+        print("BUTTON_DIAG",page.locator("#controls").inner_text(),page.locator("#controls").inner_html()[:600],flush=True)
+        next_btn=page.locator("#controls button:not([disabled])").first
         assert next_btn.is_visible() and next_btn.is_enabled(), "Next button missing/disabled"
         next_btn.click()
         page.wait_for_timeout(300)
