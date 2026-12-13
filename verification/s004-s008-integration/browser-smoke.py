@@ -9,7 +9,7 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f"http://127.0.0.1:{server.server_address[1]}/verification/s004-s008-integration/index.html"
     with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True)
+        browser=p.chromium.launch(channel="chrome",headless=True)
         page=browser.new_page(viewport={"width":390,"height":844})
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
