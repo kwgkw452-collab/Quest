@@ -14,7 +14,7 @@ function finish(){if(phase!=='battle')return;session.dispose();phase='end';runne
 function changed(){const state=battle.state();log('battle',{state});if(state.completed||state.skipped)finish();else draw();}
 function startBattle(){
  battle=MonsterBattle.createBattle({words:['sunny','rain','rainy','cloudy','snowy']});
- bridge=MonsterPicoBridge.createBridge({battle,session:'fixture',goalJa:'違う天気の単語を3つ言おう',hints});
+ bridge=MonsterPicoBridge.createBridge({battle,session:'fixture',inlineRescue:true,goalJa:'違う天気の単語を3つ言おう',hints});
  session=MonsterSpeechSession.createSpeechSession({battle,recognize:speech.recognize,cancelSpeech:speech.cancel,onChange:changed});phase='battle';draw();log('battle-start',{state:battle.state()});
 }
 function onAction(type,revision){

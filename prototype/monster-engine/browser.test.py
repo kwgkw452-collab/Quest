@@ -17,13 +17,14 @@ expected_core=hashlib.sha256(subprocess.check_output(['git','show','c8ec26ecdc9a
 def state(page):return page.evaluate('MonsterDemo.snapshot()')
 def btn(page,name):return page.get_by_role('button',name=name,exact=True)
 def geometry(page):
- return page.evaluate("""()=>{const ids=['text','support','actions','question-return'];const out={};for(const id of ids){const e=document.getElementById(id),r=e.getBoundingClientRect();out[id]={x:r.x,y:r.y,width:r.width,height:r.height,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};if(e.hidden||getComputedStyle(e).display==='none')continue;if(r.width<=0||r.height<=0||r.x<-.5||r.right>innerWidth+.5||r.y<-.5||r.bottom>innerHeight+.5)throw Error('Outside viewport '+id+JSON.stringify(out[id]));if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)throw Error('Clipped '+id);if(id==='question-return'&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)!==e)throw Error('Rescue occluded');}const a=document.getElementById('actions').getBoundingClientRect(),r=document.getElementById('question-return').getBoundingClientRect();if(a.bottom>r.top+.5)throw Error('Action/rescue overlap');return out;}""")
+ return page.evaluate("""()=>{const ids=['text','support','actions','question-return'];const out={};for(const id of ids){const e=(id==='question-return'?document.querySelector('#actions [data-command="SKIP_QUESTION"]'):null)||document.getElementById(id),r=e.getBoundingClientRect();out[id]={x:r.x,y:r.y,width:r.width,height:r.height,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};if(e.hidden||getComputedStyle(e).display==='none')continue;if(r.width<=0||r.height<=0||r.x<-.5||r.right>innerWidth+.5||r.y<-.5||r.bottom>innerHeight+.5)throw Error('Outside viewport '+id+JSON.stringify(out[id]));if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)throw Error('Clipped '+id);if(id==='question-return'&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)!==e)throw Error('Rescue occluded');}const a=document.getElementById('actions').getBoundingClientRect(),r=document.querySelector('#actions [data-command="SKIP_QUESTION"]').getBoundingClientRect();if(Math.abs(a.bottom-r.bottom)>1||r.left<a.left||r.right>a.right)throw Error('Rescue must share the action row');return out;}""")
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_EXECUTABLE') or shutil.which('chromium') or shutil.which('google-chrome'))
  for width,height in [(1560,720),(1280,720),(844,390),(390,844),(375,667)]:
   page=browser.new_page(viewport={'width':width,'height':height});page.add_init_script(MOCK)
   errors=[];sources={};page.on('pageerror',lambda e:errors.append(str(e)))
   def source(response):
+   if response.status!=200:return
    if any(response.url.endswith('/'+f) for f in source_paths) or 'c8ec26ecdc9a91961b2d9c7077a44928ad701299/' in response.url:
     sources[response.url]=hashlib.sha256(response.body()).hexdigest()
   page.on('response',source)
@@ -39,7 +40,7 @@ with sync_playwright() as p:
   btn(page,'次へ').click();expect(btn(page,'話す')).to_be_visible()
   assert page.evaluate('MonsterDemo.picoView===PicoSupport.createView')
   assert page.locator('#dialogue').get_attribute('data-pico-version')=='1.0.0'
-  expect(page.locator('#actions button')).to_have_text(['話す','ピコサポート'])
+  expect(page.locator('#actions button')).to_have_text(['話す','ピコサポート','冒険に戻る'])
   metrics=[{'state':'ready','boxes':geometry(page)}]
   for n in [1,2,3,3]:
    btn(page,'ピコサポート').click();assert page.locator('#dialogue').get_attribute('data-support-stage')==str(n)

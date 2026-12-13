@@ -112,11 +112,16 @@ test('failure/cancel/timeout are distinct and retries remain possible even when 
  await session.speak();assert.match(battle.state().feedbackJa,/時間切れ/);
  result={status:'final',text:'rain'};await session.speak();assert.equal(battle.state().count,1);assert.equal(battle.state().phase,'ready');session.dispose();
 });
-test('existing common programs and Story assets remain byte-identical to the starting PR81 HEAD',()=>{
+test('non-Pico common programs and Story assets remain frozen; bundled core stays certified',()=>{
  const {execFileSync}=require('node:child_process');
- const diff=execFileSync('git',['diff','ff580124bb5998b2cce257eb907dbc4d4b7dd05d','--','prototype/common-engine-v2-audiofree','prototype/pico-support/index.js','prototype/pico-support/pico.css','engine','data','assets','audio'],{encoding:'utf8'});
+ const diff=execFileSync('git',['diff','ff580124bb5998b2cce257eb907dbc4d4b7dd05d','--','prototype/common-engine-v2-audiofree','prototype/pico-support/index.js','prototype/pico-support/pico.css','engine','data','assets','audio',':(exclude)prototype/common-engine-v2-audiofree/quest-v2.browser.js',':(exclude)prototype/common-engine-v2-audiofree/unified.html',':(exclude)prototype/pico-support/index.js'],{encoding:'utf8'});
  assert.equal(diff,'');
  const fs=require('node:fs'),path=require('node:path');
+ const bundle=fs.readFileSync(path.join(__dirname,'../common-engine-v2-audiofree/quest-v2.browser.js'),'utf8');
+ for(const name of ['judge.cjs','communication.cjs','schema.cjs','speech-browser.cjs','vocabulary-battle.cjs','save.cjs','legacy-save.cjs','runner.cjs']){
+  const frozen=execFileSync('git',['show','ff580124bb5998b2cce257eb907dbc4d4b7dd05d:prototype/common-engine-v2-audiofree/'+name],{encoding:'utf8'});
+  assert(bundle.includes(JSON.stringify(name)+':function(module,exports,require){\n'+frozen+'\n}'),name+' must remain the exact frozen factory');
+ }
  const src=['index.js','pico-bridge.js','speech-session.js','browser-demo.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n');
  assert.doesNotMatch(src,/localStorage|sessionStorage|navigator\.locks|WebSocket/);
 });

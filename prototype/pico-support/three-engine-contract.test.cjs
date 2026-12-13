@@ -60,3 +60,16 @@ test('Director-approved four-button Story support layout remains unchanged',()=>
  assert.equal(screen.kind,'story-support');
  assert.equal(screen.buttons.length,4);
 });
+
+test('Battle inline rescue fixes three adjacent actions without changing Story 2→4',()=>{
+ const pico=Pico.createPicoSupport();
+ const s=pico.update({apiVersion:1,key:'story',mode:'story',english:'Hello',japanese:'こんにちは',inlineRescue:true});
+ assert.deepEqual(s.buttons.map(x=>x.id),['NEXT','OPEN_SUPPORT']);
+ pico.act('OPEN_SUPPORT');assert.deepEqual(pico.screen().buttons.map(x=>x.id),['NEXT','SHOW_ENGLISH','SHOW_JAPANESE','REPLAY']);
+ for(const state of ['ready','listening']){
+  pico.update(input('battle/inline',{inlineRescue:true,speech:{state}}));
+  assert.deepEqual(pico.screen().buttons.map(x=>x.id),['REQUEST_SPEECH','OPEN_SUPPORT','SKIP_QUESTION']);assert.equal(pico.screen().rescue,null);
+  assert.equal(pico.screen().buttons[0].disabled,state==='listening');
+  const old=pico.screen().revision;pico.update(input('battle/next',{inlineRescue:true}));assert.equal(pico.act('SKIP_QUESTION',old),null);
+ }
+});
