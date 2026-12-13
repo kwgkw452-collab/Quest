@@ -1,0 +1,7 @@
+# S004–S008 continuous integration — isolated pilot / HOLD
+
+Implemented 2026-12-14: new isolated HTML that loads the existing legacy game engine and enters the original S004 ending follow-up st004. Existing registered sequence is st004 → m004 (face-parts Battle) → on-clear CAMP_M004 → MORNING_M004 → S005. A dedicated boot script verifies the two registered route links. It refuses to silently skip unknown monster/battle transitions after S005. No Production or certified PR61 existing file was modified.
+
+IMPORTANT: This is a partial functional wiring candidate, NOT a full S004–S008 connection. The actual S005→S006, S006→S007 and S007→Mistfang→S008 intermediate approved battle/camp/morning mapping is not yet implemented. m005 is marked unconnected candidate upstream and must not be arbitrarily added. This route begins at the start of st004, not an exact save cursor at the final frame of S004. It includes the original legacy rendering engine, not a certified V2 story host. Playback is suppressed only in this isolated host in respect of the S015 audio freeze; speech recognition is not mocked. Real Chrome, actual iPhone/microphone, CI, independent QA and Director validation are all PENDING. Do not call this an overall PASS.
+
+The QA endpoint is verification/s004-s008-integration/index.html at the PR's immutable commit SHA. The exact PR SHA must be checked before circulating the HTTPS URL. No Production merge without Director approval. Tracks Issue #82 and PR #61/#81.
