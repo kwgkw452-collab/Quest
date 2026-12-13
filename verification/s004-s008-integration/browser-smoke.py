@@ -13,7 +13,12 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         page=browser.new_page(viewport={"width":390,"height":844})
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
-        page.goto(url,wait_until="load",timeout=30000)
+        response=page.goto(url,wait_until="load",timeout=30000)
+        print('PAGE_DIAG', 'status',response.status if response else None,'url',page.url,'title',page.title(),'body',page.locator('body').inner_text()[:900],flush=True)
+        if page.get_by_text('Open the page',exact=True).count():
+            page.get_by_text('Open the page',exact=True).first.click()
+            page.wait_for_load_state('load')
+            print('AFTER_INTERSTITIAL',page.url,page.locator('body').inner_text()[:400],flush=True)
         button=page.get_by_role("button",name="冒険を開始")
         button.wait_for(timeout=12000)
         assert button.is_visible()
