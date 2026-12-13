@@ -1,0 +1,23 @@
+name: S004-to-S008 isolated integration startup smoke
+on:
+  push:
+    branches:
+      - integration/s004-s008-continuous-20261214
+  pull_request:
+    paths:
+      - 'verification/s004-s008-integration/**'
+      - '.github/workflows/s004-s008-integration-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python verification/s004-s008-integration/browser-smoke.py
