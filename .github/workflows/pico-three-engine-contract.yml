@@ -1,0 +1,17 @@
+name: Pico shared UI three-engine contract
+on:
+  pull_request:
+    paths:
+      - 'docs/architecture/THREE_ENGINE_CONTRACT_V1.md'
+      - 'prototype/pico-support/three-engine-contract.test.cjs'
+      - '.github/workflows/pico-three-engine-contract.yml'
+  workflow_dispatch:
+jobs:
+  pico-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test prototype/pico-support/three-engine-contract.test.cjs
