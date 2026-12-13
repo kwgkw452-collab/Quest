@@ -22,7 +22,7 @@ test('Director weather clues are Japanese-first and reveal English only in stage
   const next=bridge.screen();
   assert.equal(next.supportStage,n);
   assert.ok(next.secondary.includes(fragment));
-  if(n<3)assert.doesNotMatch(next.secondary,/\\b(?:sunny|rainy|cloudy|snowy|rain)\\b/i);
+  if(n<3)assert.doesNotMatch(next.secondary,/(?:sunny|rainy|cloudy|snowy|rain)/i);
  }
 });
 test('one exact Pico V1 instance projects Battle with two question buttons and separate rescue',()=>{
