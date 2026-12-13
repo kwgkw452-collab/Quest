@@ -31,7 +31,8 @@ function showBattle(token){
   graphic(art(s.count));render('天気を表す英単語を3つ言おう。',s.feedback,s.layout);status.textContent='天気の単語 '+s.count+'/3';
   const talk=button('話す',async()=>{const current=epoch;await battle.speak(()=>recognizer.recognize());if(current===epoch)showBattle(current);});talk.disabled=s.listening;
   button('ピコサポート',()=>{battle.help();showBattle(token);});
-  rescue.hidden=false;const back=document.createElement('button');back.textContent='冒険に戻る';back.onclick=()=>{battle.skip();showBattle(token);};rescue.append(back);
+  // Keep all three actions in S005's certified action row.
+  button('冒険に戻る',()=>{recognizer.cancel();battle.skip();showBattle(token);});
 }
 async function restart(){
   const token=++epoch;recognizer?.cancel?.();phase='intro';runner=runnerAt('intro');
