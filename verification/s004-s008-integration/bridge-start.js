@@ -23,6 +23,18 @@
         if(typeof AudioManager.stopAll==="function")AudioManager.stopAll();
       }
       if(window.DialogueVoiceAudioInternal)DialogueVoiceAudioInternal.play=function(){};
+      // This preview deliberately disables recorded voices (audio freeze).
+      // The legacy dialogue controller otherwise hides every voiced sentence.
+      // Display the approved original text; do not change the original scripts.
+      if(window.PicoSupportController&&typeof PicoSupportController.present==="function"){
+        const originalPresent=PicoSupportController.present.bind(PicoSupportController);
+        PicoSupportController.present=function(options){
+          return originalPresent(Object.assign({},options,{
+            showEnglishInitially:true,
+            voiceKey:null
+          }));
+        };
+      }
       assertLink("st004","m004");
       assertLink("m004","S005");
       if(!StoryRegistry.get("S005")||StoryRegistry.get("S005").nextStoryId)throw Error("未承認のS005遷移を検出しました。");
