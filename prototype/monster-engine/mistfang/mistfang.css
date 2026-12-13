@@ -1,0 +1,6 @@
+/* Mistfang-specific approved artwork only. The common Pico DOM/CSS is untouched. */
+body{background:#0b1721}
+#stage{overflow:visible;background:#233445}
+#art{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#18232c;font-size:0}
+#status{min-height:1.5em}
+@media(max-width:600px){#stage{margin-top:8px}#art{object-fit:contain}}

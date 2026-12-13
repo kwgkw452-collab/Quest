@@ -1,0 +1,5 @@
+/* Entry-point-only styling. All game UI remains owned by fixed V2 + Pico. */
+#journey-status{font-size:.95rem;color:#cbdff3;margin:.25rem 0 .6rem}
+.game{position:relative}
+#log{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:640px){#journey-status{font-size:.78rem}}

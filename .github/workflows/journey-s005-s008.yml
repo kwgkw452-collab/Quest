@@ -1,0 +1,27 @@
+name: Quest S005-S008 continuous story smoke
+on:
+  pull_request:
+    paths:
+      - 'prototype/journey/**'
+      - 'prototype/common-engine-v2-audiofree/stories/S008/story.json'
+      - '.github/workflows/journey-s005-s008.yml'
+  workflow_dispatch:
+jobs:
+  four-story-chrome:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: node --test prototype/journey/s008-shall-accept.test.cjs
+      - run: python prototype/journey/journey.browser.test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s005-s008-journey-evidence
+          path: /tmp/quest-journey-evidence
