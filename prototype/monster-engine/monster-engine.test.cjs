@@ -9,6 +9,22 @@ const make=()=>{
  const bridge=createBridge({battle,session:'demo',goalJa:'天気の単語を3つ言おう',hints:WEATHER_HINTS});
  return {battle,bridge};
 };
+test('Director weather clues are Japanese-first and reveal English only in stage 3',()=>{
+ const {bridge}=make();bridge.sync();
+ assert.deepEqual(WEATHER_HINTS,[
+  '天気に関する単語を言ってみよう。晴れとか？',
+  '雨とか、雪とかもあるね。',
+  'rain などの単語を言ってみよう。'
+ ]);
+ for(const [n,fragment] of [[1,'晴れ'],[2,'雪'],[3,'rain'],[3,'rain']]){
+  const screen=bridge.screen();
+  assert.equal(bridge.act('OPEN_SUPPORT',screen.revision),'OPEN_SUPPORT');
+  const next=bridge.screen();
+  assert.equal(next.supportStage,n);
+  assert.ok(next.secondary.includes(fragment));
+  if(n<3)assert.doesNotMatch(next.secondary,/\\b(?:sunny|rainy|cloudy|snowy|rain)\\b/i);
+ }
+});
 test('one exact Pico V1 instance projects Battle with two question buttons and separate rescue',()=>{
  const {bridge}=make();const view=bridge.sync();
  assert.equal(view.version,Pico.VERSION);
