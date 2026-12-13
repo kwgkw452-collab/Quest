@@ -18,7 +18,8 @@ jobs:
       - run: node --test prototype/pico-support/three-engine-contract.test.cjs prototype/monster-engine/monster-engine.test.cjs
 
   chromium-dom:
-    runs-on: ubuntu-latest
+    # Playwright 1.56 Chromium wheels do not support ubuntu-26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
