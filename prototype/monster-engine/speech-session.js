@@ -11,7 +11,7 @@ function createSpeechSession({battle,recognize,cancelSpeech=()=>{},onChange=()=>
   const promise=new Promise(resolve=>{
    const settle=result=>{if(token!==epoch||!pending)return;clearTimeout(pending.timer);pending=null;battle.observe(result);onChange();resolve({type:'observed',state:battle.state()});};
    pending={resolve,timer:setTimeout(()=>{settle({status:'timeout'});try{cancelSpeech();}catch{}},timeoutMs)};
-   Promise.resolve().then(()=>recognize({attemptId:token})).then(settle,()=>settle({status:'error'}));
+   Promise.resolve().then(()=>token===epoch?recognize({attemptId:token}):{status:'cancelled'}).then(settle,()=>settle({status:'error'}));
   });
   return promise;
  }

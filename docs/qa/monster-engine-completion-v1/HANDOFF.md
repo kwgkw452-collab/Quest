@@ -16,7 +16,7 @@ Starting PR81 HEAD: ff580124bb5998b2cce257eb907dbc4d4b7dd05d. Continue the same 
 | Reload / storage | Real reload returns to first line and count0; storage remains empty; static protection test rejects new storage/locks |
 | Mobile | 1560×720,1280×720,844×390,390×844,375×667: actual screenshots, text overflow, control rect/hit target, wheel down/up |
 
-Local contract tests: 20/20 PASS (14 Monster + 6 existing Pico engine contract). Existing combined common/Pico/S008 Node suite: 310/312 PASS, TWO PRE-EXISTING FAILURES below. Browser evidence and final CI links are attached to PR81 after publication. No test expectation was relaxed; existing Story four-button test title was updated to reflect Director approval without changing assertions.
+Local contract tests: 21/21 PASS (15 Monster + 6 existing Pico engine contract). Existing combined common/Pico/S008 Node suite: 310/312 PASS, TWO PRE-EXISTING FAILURES below. Browser evidence and final CI links are attached to PR81 after publication. No test expectation was relaxed; existing Story four-button test title was updated to reflect Director approval without changing assertions.
 
 ## Existing FAIL — do not repair by changing protected content
 
@@ -37,3 +37,7 @@ Real microphone permissions/recognition in Chrome, physical iPhone Safari, Direc
 ## Delivery validation correction
 
 First 7f4ba43 browser CI stalled while loading the external certified script from raw.githack (no domain assertion failure). The fixture now references the same immutable c8ec26 bundle via jsDelivr. The retrieved bytes match SHA256 `52687b9f948d6b5b3d70389a2b59a924ce0af832ef3c194f7c4ab33870a50cbd` exactly. No Story Engine code changed. HTTPS testing also performs the CDN’s visible initial “Open the page” consent click; it does not inject or bypass game state.
+
+## Recognition launch race regression
+
+A new test reproduced immediate speak→skip before the queued recognizer call: call count was1 when0 was required. The session now checks the epoch before launching recognition as well as before consuming its result. The test now passes; rescue cannot open a microphone after leaving the Battle. This changes only Monster speech-session lifecycle, not the Speech API.

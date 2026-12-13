@@ -120,3 +120,9 @@ test('existing common programs and Story assets remain byte-identical to the sta
  const src=['index.js','pico-bridge.js','speech-session.js','browser-demo.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n');
  assert.doesNotMatch(src,/localStorage|sessionStorage|navigator\.locks|WebSocket/);
 });
+test('rescue before the scheduled recognizer starts never opens a late microphone',async()=>{
+ const {battle}=make();let calls=0;
+ const session=createSpeechSession({battle,recognize:()=>{calls++;return {status:'final',text:'rain'};}});
+ const pending=session.speak();session.skip();await pending;await Promise.resolve();
+ assert.equal(calls,0);assert.equal(battle.state().count,0);assert.equal(battle.state().skipped,true);
+});
