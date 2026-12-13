@@ -26,7 +26,7 @@ with sync_playwright() as p:
     d=page.locator('#question-return').evaluate('b=>{const r=b.getBoundingClientRect(),d=document.querySelector("#dialogue").getBoundingClientRect(),s=document.querySelector("#stage").getBoundingClientRect();return {rect:r.toJSON(),hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b,height:innerHeight,dialogue:d.height,stageWidth:s.width,sameConsole:b.closest("[data-pico-console]")===document.querySelector("#dialogue").parentElement,buttonPosition:getComputedStyle(b).position,overlap:Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>.5&&Math.min(r.right,s.right)-Math.max(r.left,s.left)>.5}}')
     assert d['hit'] and 0<=d['rect']['top']<d['rect']['bottom']<=h and not d['overlap'],d
     assert d['sameConsole'] and d['buttonPosition']=='static',d
-    expected=140 if not stage and mode in ['REJECT','UNKNOWN'] else 108
+    expected=140 if stage>0 or mode in ['REJECT','UNKNOWN'] else 108
     assert abs(d['dialogue']*1560/d['stageWidth']-expected)<.25,d
     assert page.evaluate('()=>{const s=document.querySelector("#support"),a=document.querySelector("#actions").getBoundingClientRect(),r=s.getBoundingClientRect();return !s.textContent||r.bottom<=a.top+.5}')
     assert not page.get_by_role('button',name='聞き取りをやめる',exact=True).count()
