@@ -33,3 +33,7 @@ They compare the already-existing S008 story.json against earlier fixed source S
 ## Independent checks still required
 
 Real microphone permissions/recognition in Chrome, physical iPhone Safari, Director visual acceptance and independent QA final PASS. Generic stage cards validate engine stage output only; actual Monster-specific artwork/Story integration is a later approved task. No Production merge.
+
+## Delivery validation correction
+
+First 7f4ba43 browser CI stalled while loading the external certified script from raw.githack (no domain assertion failure). The fixture now references the same immutable c8ec26 bundle via jsDelivr. The retrieved bytes match SHA256 `52687b9f948d6b5b3d70389a2b59a924ce0af832ef3c194f7c4ab33870a50cbd` exactly. No Story Engine code changed. HTTPS testing also performs the CDN’s visible initial “Open the page” consent click; it does not inject or bypass game state.

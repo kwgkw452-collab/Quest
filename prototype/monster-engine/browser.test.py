@@ -24,10 +24,14 @@ with sync_playwright() as p:
   page=browser.new_page(viewport={'width':width,'height':height});page.add_init_script(MOCK)
   errors=[];sources={};page.on('pageerror',lambda e:errors.append(str(e)))
   def source(response):
-   if any(response.url.endswith('/'+f) for f in source_paths) or '/c8ec26ecdc9a91961b2d9c7077a44928ad701299/' in response.url:
+   if any(response.url.endswith('/'+f) for f in source_paths) or 'c8ec26ecdc9a91961b2d9c7077a44928ad701299/' in response.url:
     sources[response.url]=hashlib.sha256(response.body()).hexdigest()
   page.on('response',source)
-  page.goto(url);expect(btn(page,'次へ')).to_be_visible()
+  page.goto(url,wait_until='domcontentloaded')
+  # Public CDN requires a normal first-visit consent click before serving HTML.
+  consent=page.get_by_role('button',name='Open the page',exact=True)
+  if consent.count():consent.click();page.wait_for_load_state('domcontentloaded')
+  expect(btn(page,'次へ')).to_be_visible()
   expect(page.locator('#actions button')).to_have_text(['次へ','ピコサポート'])
   btn(page,'ピコサポート').click();expect(page.locator('#actions button')).to_have_text(['次へ','英文を見る','日本語を見る','もう一度聞く'])
   assert btn(page,'もう一度聞く').is_disabled();btn(page,'日本語を見る').click();assert '天気' in page.locator('#text').inner_text()
@@ -65,7 +69,7 @@ with sync_playwright() as p:
   btn(page,'次へ').click();page.wait_for_function("MonsterDemo.snapshot().phase==='complete'");assert not page.locator('#question-return').is_visible()
   history=page.evaluate('MonsterDemo.events()')
   # Reload is a new session; no persistent Battle state, no tab coordination.
-  page.reload();expect(btn(page,'次へ')).to_be_visible();assert state(page)['state'] is None
+  page.reload(wait_until='domcontentloaded');expect(btn(page,'次へ')).to_be_visible();assert state(page)['state'] is None
   btn(page,'次へ').click();assert state(page)['state']['count']==0
   speak('rain','hold');starts=page.evaluate('mockMic.starts');page.evaluate("document.querySelector('[data-command=REQUEST_SPEECH]').click()");assert page.evaluate('mockMic.starts')==starts
   btn(page,'ピコサポート').click();metrics.append({'state':'listening-support','boxes':geometry(page)})
@@ -76,7 +80,7 @@ with sync_playwright() as p:
   btn(page,'次へ').click();page.wait_for_function("MonsterDemo.snapshot().phase==='complete'")
   history+=page.evaluate('MonsterDemo.events()')
   for rescue_state in ['ready','wrong','support']:
-   page.reload();expect(btn(page,'次へ')).to_be_visible();btn(page,'次へ').click()
+   page.reload(wait_until='domcontentloaded');expect(btn(page,'次へ')).to_be_visible();btn(page,'次へ').click()
    if rescue_state=='wrong':speak('apple')
    if rescue_state=='support':btn(page,'ピコサポート').click()
    geometry(page);btn(page,'冒険に戻る').click();expect(btn(page,'次へ')).to_be_visible();assert state(page)['state']['count']==0
