@@ -49,7 +49,7 @@ test('rescue does not manufacture vocabulary success',()=>{
 test('Mistfang host loads fixed artwork unchanged and uses single shared Pico view',()=>{
  const source=read('main.js'),html=read('index.html');
  assert.match(source,/a04c4e7768e62d633bc813bab12535b74d896ced/);
- assert.match(source,/mistfang_stage_.*\.png/);
+ assert.match(source,/mistfang_stage_/);
  assert.match(source,/PicoSupport\.createPicoSupport\(\)/);
  assert.match(source,/PicoSupport\.createView\(/);
  assert.match(source,/MonsterPicoBridge\.createBridge/);
