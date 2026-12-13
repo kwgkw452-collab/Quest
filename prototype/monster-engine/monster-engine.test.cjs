@@ -6,7 +6,7 @@ const {createBridge}=require('./pico-bridge.js');
 const {WEATHER_HINTS}=require('./weather-hints.js');
 const make=()=>{
  const battle=createBattle({words:['sunny','rainy','cloudy','snowy']});
- const bridge=createBridge({battle,session:'demo',goalJa:'天気の単語を3つ言おう',hints:['sunnyを考えてね','rainyも言えるよ','cloudyも使えるよ']});
+ const bridge=createBridge({battle,session:'demo',goalJa:'天気の単語を3つ言おう',hints:WEATHER_HINTS});
  return {battle,bridge};
 };
 test('one exact Pico V1 instance projects Battle with two question buttons and separate rescue',()=>{
