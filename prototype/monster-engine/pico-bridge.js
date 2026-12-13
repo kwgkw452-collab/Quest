@@ -6,7 +6,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(Pico){
 'use strict';
 if(!Pico||Pico.API_VERSION!==1)throw Error('PICO_API_VERSION_MISMATCH');
-function createBridge({battle,goalJa,hints,session='monster'}={}){
+function createBridge({battle,goalJa,hints,session='monster',inlineRescue=false}={}){
  if(!battle||typeof battle.state!=='function'||!Array.isArray(hints)||hints.length!==3)throw Error('INVALID_BATTLE_BRIDGE');
  if(hints.some(h=>typeof h!=='string')||hints.slice(0,2).some(h=>/[a-z]/i.test(h)))throw Error('MONSTER_HINTS_JAPANESE_FIRST');
  const examples=hints[2].match(/[a-z]+(?:[-'][a-z]+)*/gi)||[];
@@ -15,7 +15,7 @@ function createBridge({battle,goalJa,hints,session='monster'}={}){
  function sync(){
    const s=battle.state();
    if(s.completed||s.skipped)return null;
-   return pico.update({apiVersion:1,key:session+'/'+s.key,mode:'question',goalJa,hints,
+   return pico.update({apiVersion:1,key:session+'/'+s.key,mode:'question',goalJa,hints,inlineRescue,
      speech:{state:s.phase==='listening'?'listening':'ready',recognizedText:s.recognizedText,feedbackJa:s.feedbackJa}});
  }
  function act(type,revision){
