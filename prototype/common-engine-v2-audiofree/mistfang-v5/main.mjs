@@ -5,7 +5,7 @@ const morning='../../../images/backgrounds/bg_forest_morning.png';
 const art=n=>'https://rawcdn.githack.com/kwgkw452-collab/Quest/a04c4e7768e62d633bc813bab12535b74d896ced/prototype/common-engine-v2-audiofree/mistfang/assets/mistfang_stage_'+n+'.png';
 const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;actions.append(b);return b};
 let epoch=0,recognizer,story,battle,phase='intro',runner;
-function graphic(path){backdrop.style.backgroundImage='url("'+new URL(path,location.href).href+'")';}
+function graphic(path){backdrop.style.bottom='6.9230769cqw';backdrop.style.backgroundImage='url("'+new URL(path,location.href).href+'")';}
 function render(main,secondary='',mode='twoRow'){dialogue.className=mode;text.textContent=main;support.textContent=secondary;actions.replaceChildren();rescue.replaceChildren();rescue.hidden=true;}
 function runnerAt(scene){return api.createRunner(story,{initialSnapshot:{schemaVersion:1,storyId:story.id,scene,index:0,status:'READY',flags:{}}});}
 async function stepStory(token){
@@ -28,7 +28,9 @@ function showBattle(token){
   if(s.completed||s.skipped){
     phase='ending';runner=runnerAt('ending');status.textContent=s.skipped?'ピコの助けで先へ進みます（正解 '+s.count+'/3）':'天気の単語 3/3';graphic(art(3));void stepStory(token);return;
   }
-  graphic(art(s.count));render('天気を表す英単語を3つ言おう。',s.feedback,s.layout);status.textContent='天気の単語 '+s.count+'/3';
+  graphic(art(s.count));render('天気を表す英単語を3つ言おう。',s.feedback,s.layout);
+  backdrop.style.bottom=s.layout==='threeRow'?'8.9743589cqw':'6.9230769cqw';
+  status.textContent='天気の単語 '+s.count+'/3';
   const talk=button('話す',async()=>{const current=epoch;await battle.speak(()=>recognizer.recognize());if(current===epoch)showBattle(current);});talk.disabled=s.listening;
   button('ピコサポート',()=>{battle.help();showBattle(token);});
   // Keep all three actions in S005's certified action row.
