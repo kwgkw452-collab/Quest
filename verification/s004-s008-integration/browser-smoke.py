@@ -32,6 +32,15 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#integration-launcher").evaluate("(e)=>getComputedStyle(e).display")=="none",status
         assert not errors, str(errors)
         assert page.locator("#dialogue-box").is_visible(), "Dialogue did not appear after initial sequence"
+        # Visual assertion: the starfield opening layer must be absent.
+        opening=page.locator("#opening-layer")
+        assert opening.evaluate("(el)=>getComputedStyle(el).display")=="none", "Opaque starfield covers game scene"
+        background=page.locator("#background")
+        bg=background.evaluate("(el)=>getComputedStyle(el).backgroundImage")
+        assert 's004_ethnic_bazaar_overview_illustrated.png' in bg, f"Expected bazaar graphic behind dialogue, got {bg}"
+        hit=page.locator("#controls button").first.evaluate("(el)=>{const r=el.getBoundingClientRect(); const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return top===el||el.contains(top)}")
+        assert hit, "Dialogue controls blocked by another visual layer"
+        print("VISUAL_DIAG",bg,"opening_hidden",True,"click_target",hit,flush=True)
         message=page.locator("#message").inner_text().strip()
         assert message, "Dialogue message is EMPTY despite visible speaker"
         assert page.locator("#message").is_visible(), "Dialogue message is not visible"
