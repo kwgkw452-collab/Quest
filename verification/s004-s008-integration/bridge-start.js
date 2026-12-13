@@ -28,8 +28,26 @@
       if(!StoryRegistry.get("S005")||StoryRegistry.get("S005").nextStoryId)throw Error("未承認のS005遷移を検出しました。");
       const playerName=SaveManager.getData()?.player?.name||"";
       status("開始します。最初の場面では数秒の演出があります。");
-      el.style.display="none";
-      await SceneManager.start("st004",{playerName});
+      // Keep a visible loading message during the original cinematic
+      // until the first actual dialogue is presented.
+      status("最初の場面を準備しています。台詞が表示されるまでお待ちください。");
+      const dialogue=document.getElementById("dialogue-box");
+      let reachedDialogue=false;
+      const reveal=()=>{
+        if(!reachedDialogue && dialogue && !dialogue.hidden){
+          reachedDialogue=true;
+          el.style.display="none";
+          observer.disconnect();
+        }
+      };
+      const observer=new MutationObserver(reveal);
+      if(dialogue)observer.observe(dialogue,{attributes:true,attributeFilter:["hidden","style","class"]});
+      reveal();
+      try{
+        await SceneManager.start("st004",{playerName});
+      }finally{
+        observer.disconnect();
+      }
       el.style.display="flex";
       status("S005までの試験区間は終了。S006以降の接続はまだ未実装です。");
       btn.textContent="もう一度開始";
