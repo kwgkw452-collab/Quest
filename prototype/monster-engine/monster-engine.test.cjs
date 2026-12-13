@@ -3,6 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const Pico=require('../pico-support/index.js');
 const {createBattle}=require('./index.js');
 const {createBridge}=require('./pico-bridge.js');
+const {WEATHER_HINTS}=require('./weather-hints.js');
 const make=()=>{
  const battle=createBattle({words:['sunny','rainy','cloudy','snowy']});
  const bridge=createBridge({battle,session:'demo',goalJa:'天気の単語を3つ言おう',hints:['sunnyを考えてね','rainyも言えるよ','cloudyも使えるよ']});
