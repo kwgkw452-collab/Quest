@@ -27,8 +27,9 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         status=page.locator("#integration-status").inner_text()
         assert "起動エラー" not in status, f"{status}; errors={errors}"
         assert "JavaScriptエラー" not in status, f"{status}; errors={errors}"
-        assert page.locator("#integration-launcher").evaluate("(e)=>getComputedStyle(e).display")=="none",status
+        assert page.locator("#integration-launcher").is_visible(), "Expected initial scene-loading indicator"
         page.wait_for_timeout(6500)
+        assert page.locator("#integration-launcher").evaluate("(e)=>getComputedStyle(e).display")=="none",status
         assert not errors, str(errors)
         assert page.locator("#dialogue-box").is_visible(), "Dialogue did not appear after initial sequence"
         print("S004 pilot start PASS",page.locator("#speaker").inner_text(),page.locator("#message").inner_text()[:90])
