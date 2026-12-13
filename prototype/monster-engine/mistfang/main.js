@@ -10,7 +10,7 @@ const ART=Object.freeze([0,1,2,3].map(n=>ASSET_BASE+'mistfang_stage_'+n+'.png'))
 const events=[],pico=PicoSupport.createPicoSupport();
 const view=PicoSupport.createView({document,root:by('dialogue'),rescueRoot:by('stage')});
 const speech=QuestV2.createBrowserSpeech({env:window,timeoutMs:12000});
-let story,words=[],runner=null,current=null,battle=null,bridge=null,session=null;
+let story,words=[],supportJa={},runner=null,current=null,battle=null,bridge=null,session=null;
 let phase='loading',sequence=0,busy=false,artStage=-1,artLoaded=new Set();
 function log(type,detail={}){events.push({type,...detail});by('events').textContent=events.map(e=>JSON.stringify(e)).join('\n');}
 function status(text){by('status').textContent=text;}
@@ -25,7 +25,7 @@ function draw(){
   const screen=bridge.sync();if(screen)view.render(screen,action);
  }else if(current){
   status(phase==='intro'?'Morning Garden → Mistfang':phase==='ending'?'Mistfang：霧が晴れました':'');
-  view.render(pico.update({apiVersion:1,key:'mistfang/'+phase+'/'+sequence,mode:'story',english:current.speaker+': '+current.text,japanese:current.supportText||''}),action);
+  view.render(pico.update({apiVersion:1,key:'mistfang/'+phase+'/'+sequence,mode:'story',english:current.speaker+': '+current.text,japanese:supportJa[current.text]||current.supportText||''}),action);
  }
 }
 async function nextLine(){
@@ -86,9 +86,9 @@ function checkArt(img,index){
 async function boot(){
  try{
   if(!window.QuestV2?.createRunner||!window.PicoSupport?.createView)throw Error('共通エンジンの読み込み失敗');
-  const [a,b]=await Promise.all([fetch('./story.json'),fetch('./vocabulary.json')]);
-  if(!a.ok||!b.ok)throw Error('Mistfang原稿・語彙データ取得失敗');
-  story=await a.json();words=await b.json();
+  const [a,b,t]=await Promise.all([fetch('./story.json'),fetch('./vocabulary.json'),fetch('./support-ja.json')]);
+  if(!a.ok||!b.ok||!t.ok)throw Error('Mistfang原稿・語彙・日本語サポート取得失敗');
+  story=await a.json();words=await b.json();supportJa=await t.json();
   if(story.id!=='S889'||words.length!==34||!words.includes('rain'))throw Error('Mistfang原本データ不一致');
   if(!MonsterWeatherHints.WEATHER_HINTS[2].includes('rain'))throw Error('Picoヒント不一致');
   const artResults=await Promise.all(ART.map(checkArt));
