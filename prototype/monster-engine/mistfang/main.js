@@ -58,7 +58,7 @@ function finish(skipped){
  session.dispose();session=null;bridge=null;
  if(skipped){
   phase='rescued';
-  runner=QuestV2.createRunner({schemaVersion:1,id:'MISTFANG-RESCUE',title:'Mistfang rescue',entry:'end',sceneOrder:['end'],scenes:{end:{steps:[{type:'line',speaker:'Pico',text:'Let’s continue our adventure.',supportText:'冒険を続けよう。'},{type:'end'}]}},challenges:{},saveKeys:{}});
+  runner=QuestV2.createRunner({schemaVersion:1,id:'S999',title:'Mistfang rescue',entry:'end',sceneOrder:['end'],scenes:{end:{steps:[{type:'line',speaker:'Pico',text:'Let’s continue our adventure.',supportText:'冒険を続けよう。'},{type:'end'}]}},challenges:{},saveKeys:{}});
  }else{
   phase='ending';
   runner=QuestV2.createRunner({...story,entry:'ending'});
