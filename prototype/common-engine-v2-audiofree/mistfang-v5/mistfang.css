@@ -1,0 +1,6 @@
+/* Certified PR #61 dialogue dimensions and actions are inherited unchanged.
+   Fit approved original images above the dialogue, never crop feet or the sign. */
+#backdrop{bottom:6.9230769cqw;background-size:contain;background-repeat:no-repeat;}
+#dialogue.threeRow~*{display:none}
+#rescue{justify-content:flex-start;margin-top:4px}
+#rescue button{background:#acd8ff;color:#061b33;border:0;padding:8px 14px;cursor:pointer}
