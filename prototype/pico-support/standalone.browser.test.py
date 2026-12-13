@@ -34,6 +34,7 @@ with sync_playwright() as p:
   for n in [1,2,3,3]:
    page.get_by_role('button',name='ピコサポート').click()
    assert page.evaluate('PicoStandalone.snapshot().screen.supportStage')==n
+   assert page.evaluate('PicoStandalone.snapshot().screen.dialogueHeight')==140
   page.screenshot(path=str(OUT/f'pico-battle-{width}.png'))
   page.locator('#wrong').click()
   assert page.evaluate('PicoStandalone.snapshot().screen.dialogueHeight')==140
