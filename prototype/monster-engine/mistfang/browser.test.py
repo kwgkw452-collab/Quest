@@ -28,6 +28,9 @@ with sync_playwright() as p:
    if i==0:
     page.get_by_role('button',name='ピコサポート').click()
     expect(page.locator('#actions button')).to_have_text(['次へ','英文を見る','日本語を見る','もう一度聞く'])
+    page.get_by_role('button',name='日本語を見る').click()
+    assert 'モーニングガーデン' in page.locator('#text').inner_text()
+    page.get_by_role('button',name='英文を見る').click()
    page.get_by_role('button',name='次へ').click()
   assert page.evaluate('MistfangDemo.snapshot().phase')=='battle'
   assert len(intro)==12,len(intro)
