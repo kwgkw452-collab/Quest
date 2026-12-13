@@ -35,7 +35,9 @@ with sync_playwright() as p:
   assert page.evaluate('MistfangDemo.snapshot().phase')=='battle'
   assert len(intro)==12,len(intro)
   assert page.locator('#art').get_attribute('data-stage')=='0'
-  expect(page.locator('#actions button')).to_have_text(['話す','ピコサポート'])
+  expect(page.locator('#actions button')).to_have_text(['話す','ピコサポート','冒険に戻る'])
+  assert page.locator('#question-return').is_hidden()
+  assert page.locator('#actions button').nth(2).evaluate('(e)=>e.previousElementSibling.textContent')=='ピコサポート'
   for stage,fragment in [(1,'晴れ'),(2,'雪'),(3,'rain'),(3,'rain')]:
    page.get_by_role('button',name='ピコサポート').click()
    assert page.locator('#dialogue').get_attribute('data-support-stage')==str(stage)
@@ -77,7 +79,7 @@ with sync_playwright() as p:
   assert page.evaluate('MistfangDemo.snapshot().state.count')==0
   page.screenshot(path=str(OUT/f'mistfang-{width}-rescue.png'))
   assert not errors,errors
-  results.append({'width':width,'height':height,'introLines':len(intro),'artDecoded':4,'stages':[0,1,2,3],'recognition':'mock','ending':'complete','rescue':'separate','errors':errors})
+  results.append({'width':width,'height':height,'introLines':len(intro),'artDecoded':4,'stages':[0,1,2,3],'recognition':'mock','ending':'complete','rescue':'inline-third-button','errors':errors})
   page.close()
  browser.close()
 (OUT/'results.json').write_text(json.dumps({'status':'PASS','cases':results},indent=2,ensure_ascii=False))
