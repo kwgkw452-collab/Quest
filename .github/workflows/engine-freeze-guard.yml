@@ -1,0 +1,67 @@
+name: Engine Code Freeze Guard
+on:
+  push:
+    branches: [architecture/pico-story-battle-contract-20261213]
+  pull_request:
+    paths:
+      - 'prototype/common-engine-v2-audiofree/**'
+      - 'prototype/monster-engine/**'
+      - 'prototype/pico-support/**'
+      - '.github/workflows/engine-freeze-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine-source-immutable:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check pinned engine source remains unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          PINNED=0f22f0fe6a3a4ce20e8531c835a96f5990d423ba
+          git cat-file -e "$PINNED^{commit}"
+          # Explicitly protect engine implementation and runtime entrypoints.
+          # New Story/Graphic data and separate QA documents can be added without
+          # modifying these frozen programs.
+          protected=(
+            prototype/common-engine-v2-audiofree/runner.cjs
+            prototype/common-engine-v2-audiofree/communication.cjs
+            prototype/common-engine-v2-audiofree/judge.cjs
+            prototype/common-engine-v2-audiofree/vocabulary-battle.cjs
+            prototype/common-engine-v2-audiofree/speech-browser.cjs
+            prototype/common-engine-v2-audiofree/save.cjs
+            prototype/common-engine-v2-audiofree/legacy-save.cjs
+            prototype/common-engine-v2-audiofree/schema.cjs
+            prototype/common-engine-v2-audiofree/player-controller.cjs
+            prototype/common-engine-v2-audiofree/player-view.cjs
+            prototype/common-engine-v2-audiofree/screen-model.cjs
+            prototype/common-engine-v2-audiofree/pico-adapter.cjs
+            prototype/common-engine-v2-audiofree/graphic-view.cjs
+            prototype/common-engine-v2-audiofree/build-browser.cjs
+            prototype/common-engine-v2-audiofree/quest-v2.browser.js
+            prototype/common-engine-v2-audiofree/unified.js
+            prototype/common-engine-v2-audiofree/unified.css
+            prototype/common-engine-v2-audiofree/unified.html
+            prototype/pico-support/index.js
+            prototype/pico-support/pico.css
+            prototype/monster-engine/index.js
+            prototype/monster-engine/pico-bridge.js
+            prototype/monster-engine/speech-session.js
+            prototype/monster-engine/browser-demo.js
+            prototype/monster-engine/browser-demo.css
+            prototype/monster-engine/browser-demo.html
+            prototype/monster-engine/mistfang/main.js
+            prototype/monster-engine/mistfang/index.html
+            prototype/monster-engine/mistfang/mistfang.css
+          )
+          echo "Engine code is pinned to $PINNED"
+          if ! git diff --quiet "$PINNED" HEAD -- "${protected[@]}"; then
+            echo "::error::Frozen engine code was modified. Director authorization and a separate reviewed baseline change are required."
+            git diff --name-only "$PINNED" HEAD -- "${protected[@]}"
+            exit 1
+          fi
+          echo "PASS: frozen engine implementation is byte-identical to pinned commit"
