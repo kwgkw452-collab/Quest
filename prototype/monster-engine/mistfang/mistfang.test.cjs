@@ -47,8 +47,11 @@ test('three distinct weather words complete and move four artwork stages',()=>{
  assert.equal(bridge.sync(),null);
 });
 test('rescue does not manufacture vocabulary success',()=>{
- const battle=createBattle({words,goal:3});const bridge=createBridge({battle,goalJa:'天気の英単語',hints:WEATHER_HINTS});
- assert.equal(bridge.sync().rescue.id,'SKIP_QUESTION');
+ const battle=createBattle({words,goal:3});const bridge=createBridge({battle,goalJa:'天気の英単語',hints:WEATHER_HINTS,inlineRescue:true});
+ const screen=bridge.sync();
+ assert.deepEqual(screen.buttons.map(x=>x.id),['REQUEST_SPEECH','OPEN_SUPPORT','SKIP_QUESTION']);
+ assert.equal(screen.rescue,null);
+ assert.equal(bridge.act('SKIP_QUESTION',screen.revision),'SKIP_QUESTION');
  battle.skip();assert.equal(battle.state().count,0);assert.equal(battle.state().completed,false);
 });
 test('Mistfang host loads fixed artwork unchanged and uses single shared Pico view',()=>{
