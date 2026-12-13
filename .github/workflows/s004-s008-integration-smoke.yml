@@ -23,5 +23,5 @@ jobs:
 
       - name: Test fixed-SHA public HTTPS preview (same URL family as iPhone)
         env:
-          QUEST_TEST_URL: https://raw.githack.com/kwgkw452-collab/Quest/${{ github.sha }}/verification/s004-s008-integration/index.html
+          QUEST_TEST_URL: https://raw.githack.com/kwgkw452-collab/Quest/${{ github.event.pull_request.head.sha || github.sha }}/verification/s004-s008-integration/index.html
         run: python verification/s004-s008-integration/browser-smoke.py
