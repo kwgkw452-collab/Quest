@@ -43,7 +43,7 @@ async function nextLine(){
 }
 function startBattle(){
  battle=MonsterBattle.createBattle({words,goal:3});
- bridge=MonsterPicoBridge.createBridge({battle,session:'mistfang',goalJa:'異なる天気の英単語を3つ言おう',hints:MonsterWeatherHints.WEATHER_HINTS});
+ bridge=MonsterPicoBridge.createBridge({battle,session:'mistfang',inlineRescue:true,goalJa:'異なる天気の英単語を3つ言おう',hints:MonsterWeatherHints.WEATHER_HINTS});
  session=MonsterSpeechSession.createSpeechSession({battle,recognize:speech.recognize,cancelSpeech:speech.cancel,onChange:changed});
  phase='battle';current=null;log('battle-start',{wordCount:words.length,state:battle.state()});draw();
 }
