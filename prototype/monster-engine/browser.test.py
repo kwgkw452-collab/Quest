@@ -28,6 +28,9 @@ with sync_playwright() as p:
   for n in [1,2,3,3]:
    page.get_by_role('button',name='ピコサポート',exact=True).click()
    assert page.locator('#dialogue').get_attribute('data-support-stage')==str(n)
+   support=page.locator('#support').inner_text()
+   assert (['晴れ','雪','rain'][min(n,3)-1] in support),support
+   if n<3: assert not any(word in support.lower() for word in ['sunny','rainy','cloudy','snowy','rain'])
    expect(page.locator('#actions button')).to_have_text(['話す','ピコサポート'])
   page.screenshot(path=str(OUT/f'battle-support-{width}.png'))
   page.get_by_role('button',name='話す',exact=True).click() # apple
