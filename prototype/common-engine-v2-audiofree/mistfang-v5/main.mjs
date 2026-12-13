@@ -13,7 +13,7 @@ async function stepStory(token){
   const ev=await runner.advance();if(token!==epoch)return;
   if(ev.type==='line'){
     const initial=(phase==='intro'&&runner.state().index===1);
-    graphic(initial?morning:art(0));
+    graphic(phase==='ending'?art(3):initial?morning:art(0));
     render((ev.speaker?ev.speaker+'：':'')+ev.text);
     button('次へ',()=>stepStory(token));
     button('ピコサポート',()=>{render((ev.speaker?ev.speaker+'：':'')+ev.text,'英文を見て、次へ進もう。');button('次へ',()=>stepStory(token));});
