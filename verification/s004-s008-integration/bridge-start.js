@@ -13,6 +13,16 @@
   async function start() {
     GameCore.cache();
     SaveManager.init();
+    // Audio playback remains frozen through S015. Suppress legacy playback
+    // in this isolated preview; SpeechRecognition itself is not replaced.
+    if (window.AudioManager) {
+      ["playBgm", "playSe", "playVoice"].forEach(function (key) {
+        if (typeof AudioManager[key] === "function") AudioManager[key] = function () {};
+      });
+    }
+    if (window.DialogueVoiceAudioInternal) {
+      DialogueVoiceAudioInternal.play = function () {};
+    }
     assertLink("st004", "m004");
     assertLink("m004", "S005");
     // S005's approved successor battle and the subsequent Camp/Morning routes
