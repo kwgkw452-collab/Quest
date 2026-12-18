@@ -5,7 +5,7 @@
   el.id = "integration-launcher";
   el.setAttribute("role","status");
   el.style.cssText = "position:fixed;z-index:2147483647;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#102038;color:white;font:18px/1.5 system-ui,sans-serif";
-  el.innerHTML = '<div style="max-width:480px;text-align:center"><h2 style="margin:0 0 12px">S004終了後・接続試験</h2><p id="integration-status">開発用：音声付き004終盤から005まで。008までの通し検収版ではありません。</p><button id="integration-start" type="button" style="font-size:20px;padding:14px 32px;border:0;border-radius:9px;color:#102038;background:#fff;min-height:50px">冒険を開始</button></div>';
+  el.innerHTML = '<div style="max-width:480px;text-align:center"><h2 style="margin:0 0 12px">S004終了後・接続試験</h2><p id="integration-status">開発用：音声付き004終盤から006まで。008までの通し検収版ではありません。</p><button id="integration-start" type="button" style="font-size:20px;padding:14px 32px;border:0;border-radius:9px;color:#102038;background:#fff;min-height:50px">冒険を開始</button></div>';
   function status(s){const node=el.querySelector("#integration-status");if(node)node.textContent=s;}
   async function start(){
     const btn=el.querySelector("#integration-start");btn.disabled=true;
@@ -15,6 +15,7 @@
       GameCore.cache();
       SaveManager.init();
       window.QuestIntegration005.install();
+      window.QuestIntegration006.install();
       const playerName=SaveManager.getData()?.player?.name||"";
       // Keep a visible loading message during the original cinematic
       // until the first actual dialogue is presented.
@@ -37,7 +38,7 @@
         observer.disconnect();
       }
       el.style.display="flex";
-      status("S005までの試験区間は終了。S006以降の接続はまだ未実装です。");
+      status("S006までの試験区間は終了。S007・S008への接続はまだ未実装です。");
       btn.textContent="もう一度開始";
       btn.disabled=false;
     }catch(e){

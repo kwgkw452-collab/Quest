@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test verification/s004-s008-integration/route-005.test.mjs
+      - run: node --test verification/s004-s008-integration/route-005.test.mjs verification/s004-s008-integration/route-006.test.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
