@@ -12,6 +12,8 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         browser=p.chromium.launch(channel="chrome",headless=True)
         page=browser.new_page(viewport={"width":390,"height":844})
         errors=[]
+        voice_responses=[]
+        page.on("response", lambda response: voice_responses.append(response.url) if (200 <= response.status < 300 and "/audio/voice/" in response.url and "_st004_" in response.url) else None)
         page.on("pageerror",lambda e: errors.append(str(e)))
         response=page.goto(url,wait_until="load",timeout=30000)
         print('PAGE_DIAG', 'status',response.status if response else None,'url',page.url,'title',page.title(),'body',page.locator('body').inner_text()[:900],flush=True)
@@ -41,16 +43,23 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         hit=page.locator("#controls button").first.evaluate("(el)=>{const r=el.getBoundingClientRect(); const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return top===el||el.contains(top)}")
         assert hit, "Dialogue controls blocked by another visual layer"
         print("VISUAL_DIAG",bg,"opening_hidden",True,"click_target",hit,flush=True)
-        message=page.locator("#message").inner_text().strip()
-        assert message, "Dialogue message is EMPTY despite visible speaker"
-        assert page.locator("#message").is_visible(), "Dialogue message is not visible"
-        print("BUTTON_DIAG",page.locator("#controls").inner_text(),page.locator("#controls").inner_html()[:600],flush=True)
-        next_btn=page.locator("#controls button:not([disabled])").first
-        assert next_btn.is_visible() and next_btn.is_enabled(), "Next button missing/disabled"
-        next_btn.click()
-        page.wait_for_timeout(300)
-        new_message=page.locator("#message").inner_text().strip()
-        assert new_message and new_message!=message, f"Next did not advance dialogue: {message!r}, {new_message!r}"
-        print("S004 pilot visible dialogue+NEXT PASS",repr(message),repr(new_message),flush=True)
+        # Original voiced dialogue intentionally shows no English until Pico reveals it.
+        # A downloaded voice response is evidence of the voice path; it is not an
+        # assertion that speakers or a physical iPhone played audible sound.
+        def reveal_original_dialogue():
+            page.get_by_role("button", name="ピコサポート", exact=True).click(timeout=8000)
+            page.get_by_role("button", name="英文を見る", exact=True).click(timeout=8000)
+            message = page.locator("#message").inner_text().strip()
+            assert message, "Original English did not appear after Pico Support"
+            return message
+        message = reveal_original_dialogue()
+        page.get_by_role("button",name="もう一度聞く",exact=True).wait_for(timeout=8000)
+        next_btn=page.get_by_role("button",name="つぎへ",exact=True)
+        next_btn.click(timeout=15000)
+        new_message = reveal_original_dialogue()
+        assert new_message != message, f"Next did not advance dialogue: {message!r}, {new_message!r}"
+        assert voice_responses, "No successful original st004 voice request was observed"
+        assert not errors, str(errors)
+        print("S004 original voice request, Pico reveal and NEXT PASS", voice_responses[0], repr(message), repr(new_message), flush=True)
         browser.close()
     server.shutdown()
