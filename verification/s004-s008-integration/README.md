@@ -1,7 +1,13 @@
-# S004–S008 continuous integration — isolated pilot / HOLD
+# 004終盤から008終幕の通し接続（作業中 / HOLD）
 
-Implemented 2026-12-14: new isolated HTML that loads the existing legacy game engine and enters the original S004 ending follow-up st004. Existing registered sequence is st004 → m004 (face-parts Battle) → on-clear CAMP_M004 → MORNING_M004 → S005. A dedicated boot script verifies the two registered route links. It refuses to silently skip unknown monster/battle transitions after S005. No Production or certified PR61 existing file was modified.
+この下書きは008までの検収用ではない。現時点の作業範囲は、元の音声設定を使う004「サキの旅立ち」から、既存処理を活用してキャンプ → 朝 → 顔パーツバトル → 旧ランタイムの005まで。004最後の一台詞への直リンクではなく「サキの旅立ち」の冒頭から。Production、認定PR #61、正式Story・音声・画像・エンジンのファイルは未変更。検証ページは本番と別の開発セーブを使用する。
 
-IMPORTANT: This is a partial functional wiring candidate, NOT a full S004–S008 connection. The actual S005→S006, S006→S007 and S007→Mistfang→S008 intermediate approved battle/camp/morning mapping is not yet implemented. m005 is marked unconnected candidate upstream and must not be arbitrarily added. This route begins at the start of st004, not an exact save cursor at the final frame of S004. It includes the original legacy rendering engine, not a certified V2 story host. Playback is suppressed only in this isolated host in respect of the S015 audio freeze; speech recognition is not mocked. Real Chrome, actual iPhone/microphone, CI, independent QA and Director validation are all PENDING. Do not call this an overall PASS.
+従来の試験ページが無効化していたBGM・効果音・音声再生を止めない。元の顔パーツバトルの末尾にあるキャンプ・朝を重複させず、接続専用の登録でバトルの前に既存のキャンプ演出と朝を実行する。キャンプの文は、戦闘前に「顔を取り戻した」と言わない中立の遷移文を使用する。元の物語本文とバトル本体のファイルは変更していない。
 
-The QA endpoint is verification/s004-s008-integration/index.html at the PR's immutable commit SHA. The exact PR SHA must be checked before circulating the HTTPS URL. No Production merge without Director approval. Tracks Issue #82 and PR #61/#81.
+## 残りの接続（検収公開をブロック）
+
+- 共通V2の005への接続・進行とセーブ受け渡し。旧ランタイムの005だけで完了扱いにしない。
+- 005完了後、キャンプ → 朝 → 百獣のキメラ → 006。キメラの正式なプレイ実装を未確認。図鑑候補で代用しない。
+- 006完了後、キャンプ → 朝 → バーディ候補 → 007。承認済み素材と007への正式対応・読込確認が必要。暫定IDを正式採番しない。
+- 007完了後、キャンプ → 朝 → ミストファング → 008終幕。既存バトルとStoryを同じ進行操作で接続する。
+- 単話起動や仮のバトルは検収に使わない。固定SHAの1本のURLで、004の原音声と演出、各接続、実マイク・各端末の状態を分けて報告する。独立QA最終PASS・Director承認前の本番統合は禁止。
