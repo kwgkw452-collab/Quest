@@ -86,7 +86,8 @@ function paint(event){
  report(event);if(event.type==='stale')return;checkpoint(event);
  const state=runner.state();
  showStatus('Scene: '+state.scene+' / '+state.status+' / マイク: '+(recognizer.isSupported()?'対応':'非対応')+' / 音楽・Voice: OFF');
- if(event.type==='line'){paintDialogueLine(event);if(!announced){announced=true;send('ready',{runtime:'v2'});}return;}
+ if(!announced&&['line','challenge','document','battle'].includes(event.type)){announced=true;send('ready',{runtime:'v2'});}
+ if(event.type==='line'){paintDialogueLine(event);return;}
  if(state.status==='QUESTION'){paintQuestion(state.question);return;}
  view.dialogue.className='twoRow';clearButtons();
  if(state.status==='BATTLE'&&['battle','accepted','rejected','no-speech'].includes(event.type)){setText(event.view?.prompt||state.battle?.prompt||'単語を言おう',event.view?.feedback||'');addButton('英単語を話す',()=>void speech());addButton('冒険に戻る',()=>paint(runner.returnToAdventure()));}

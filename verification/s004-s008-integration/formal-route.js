@@ -30,7 +30,7 @@
       clearTimeout(timeout);
       say(names[active]);
       if(active!=="S005")sendStart();
-    }else if(loaded&&x.type==="error"&&x.stage===active){
+    }else if(x.type==="error"&&x.stage===active){
       fail(names[active]+"： "+String(x.message??"処理が停止しました。").slice(0,180));
     }else if(loaded){
       const next=api.advance(run,x);
