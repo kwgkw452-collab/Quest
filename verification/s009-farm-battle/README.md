@@ -13,3 +13,8 @@
 三つの欄は正解した語だけが埋まる。重複・果物では増えず、無発話で先へ進んでもクリアにしない。
 
 本編試作は既存Story Runner・ローカルJudge・Picoを使う。収穫の導入、既存の初稿Q01「何をしているの？」とQ02「手伝おうか？」まで。発話を飛ばしても次の会話に進むが、正解には数えない。G02未承認のためG01キービジュアルを共用し、追加の絵や音声は作っていない。
+
+### 正解判定の追加
+
+- キャベツは cabbage、大根は daikon（daikon radish / white radish / Japanese radish）、ピーマンは green pepper / green bell pepper / bell pepper、ナスは eggplant / aubergine。複数形も可。同じ野菜の別名では枠を追加しない。
+- Q02の申し出は Can I/Can we/Shall I/Shall we help (you)? に加え、Shall we help (you) with this/the harvest?、Shall we give you a hand? も正解。Shall we で始まるだけでは正解にしない。

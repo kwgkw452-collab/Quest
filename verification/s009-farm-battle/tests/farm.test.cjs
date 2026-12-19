@@ -44,3 +44,20 @@ test('発話せず進んでもクリアせず、遅い結果を無視する',()=
  assert.equal(b.state().skipped,true);assert.equal(b.state().completed,false);
  assert.equal(say(b,'wheat').count,1);
 });
+
+test('キャベツ・大根・ピーマン・ナスと別名を認識し、同じ野菜を重複計上しない',()=>{
+ for(const variants of [
+  ['cabbage','cabbage','cabbages'],
+  ['daikon','daikon','daikons','daikon radish','white radish','Japanese radish'],
+  ['bell-pepper','green pepper','green bell pepper','bell peppers'],
+  ['eggplant','eggplant','eggplants','aubergine','aubergines']
+ ]){
+  const [expected,...terms]=variants;
+  const b=createFarmBattle();
+  for(const term of terms){
+   assert.equal(b.isVocabulary(term),true,term);
+   const state=say(b,term);
+   assert.deepEqual(state.accepted,[expected],term);
+  }
+ }
+});

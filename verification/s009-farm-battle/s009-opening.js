@@ -31,8 +31,8 @@
    Q02:{
     goalJa:'「手伝おうか？」と申し出よう。',
     modelEn:'Can I help?',
-    hints:['自分が手伝えるか、相手に聞いてみよう。','Can I …? と help を組み合わせよう。','Can I help?'],
-    rule:{accept:['Can I help?','Can I help you?','Can we help?','Shall I help?','Shall we help?'],excludeExact:['Can you help me?','Can you help us?','I cannot help.','I can’t help.']}
+    hints:['自分が手伝えるか、相手に聞いてみよう。','Can I …? や Shall we …? と help を組み合わせよう。','Can I help?'],
+    rule:{accept:['Can I help?','Can I help you?','Can we help?','Can we help you?','Shall I help?','Shall I help you?','Shall we help?','Shall we help you?','Shall we help with this?','Shall we help you with this?','Shall we help with the harvest?','Shall we help you with the harvest?','Shall we give you a hand?'],excludeExact:['Can you help me?','Can you help us?','I cannot help.','I can’t help.']}
    }
   }
  };

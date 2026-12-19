@@ -5,8 +5,9 @@
 })(globalThis,function(MonsterBattle){
  'use strict';
  const {normalize}=MonsterBattle;
- const words=Object.freeze(['rice','wheat','corn','barley','oats','rye','carrot','pumpkin','potato','onion','daikon']);
- const aliases=Object.freeze({maize:'corn',oat:'oats',carrots:'carrot',pumpkins:'pumpkin',potatoes:'potato',onions:'onion',daikons:'daikon'});
+ const words=Object.freeze(['rice','wheat','corn','barley','oats','rye','carrot','pumpkin','potato','onion','daikon','cabbage','bell-pepper','eggplant']);
+ const aliases=Object.freeze({maize:'corn',oat:'oats',carrots:'carrot',pumpkins:'pumpkin',potatoes:'potato',onions:'onion',daikons:'daikon','daikon radish':'daikon','daikon radishes':'daikon','white radish':'daikon','white radishes':'daikon','japanese radish':'daikon','japanese radishes':'daikon',cabbages:'cabbage','bell pepper':'bell-pepper','bell peppers':'bell-pepper','green pepper':'bell-pepper','green peppers':'bell-pepper','green bell pepper':'bell-pepper','green bell peppers':'bell-pepper',eggplants:'eggplant',aubergine:'eggplant',aubergines:'eggplant'});
+ const canonical=word=>Object.prototype.hasOwnProperty.call(aliases,word)?aliases[word]:word;
  const fruits=new Set('apple apples banana bananas orange oranges grape grapes strawberry strawberries peach peaches pear pears plum plums cherry cherries pineapple pineapples melon melons watermelon watermelons lemon lemons lime limes mango mangoes mangos blueberry blueberries raspberry raspberries kiwi kiwis persimmon persimmons fig figs tangerine tangerines grapefruit grapefruits'.split(' '));
  const fruitHelp='フルーツは今回はダメだよ。穀類か野菜を言ってね！';
  const goalJa='穀類か野菜を、英語で違うものを3つ言おう。';
@@ -19,12 +20,12 @@
    if(engine.state().phase==='done')return state();
    const word=result?.status==='final'?normalize(result.text):'';
    fruitNotice=fruits.has(word);
-   const term=Object.prototype.hasOwnProperty.call(aliases,word)?aliases[word]:word;
+   const term=canonical(word);
    engine.observe(term!==word?{...result,text:term}:result);
    return state();
   }
   function clearAnd(action){fruitNotice=false;engine[action]();return state();}
-  return Object.freeze({state,observe,listening:()=>clearAnd('listening'),cancel:()=>clearAnd('cancel'),skip:()=>clearAnd('skip'),isVocabulary:value=>engine.isVocabulary(value)});
+  return Object.freeze({state,observe,listening:()=>clearAnd('listening'),cancel:()=>clearAnd('cancel'),skip:()=>clearAnd('skip'),isVocabulary:value=>engine.isVocabulary(canonical(normalize(value)))});
  }
  return Object.freeze({createFarmBattle,words,hints,goalJa,fruitHelp});
 });
