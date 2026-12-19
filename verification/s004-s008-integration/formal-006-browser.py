@@ -19,6 +19,23 @@ js=r"""(()=>{
    return;
  }
  const stage=new URLSearchParams(location.search).get('stage');
+ if(location.pathname.endsWith('/formal-legacy.html')) {
+   document.addEventListener('DOMContentLoaded',()=>{
+     const message=document.querySelector('#message');
+     if(!message)return;
+     const seen=new Set();
+     const observe=()=>{
+       const title=parent.document.querySelector('iframe')?.title||'';
+       const text=message.textContent?.trim();
+       if(title.includes('キメラ')&&text&&!seen.has(text)){
+         seen.add(text);
+         console.info('FORMAL_CHIMERA_MESSAGE:'+text);
+       }
+     };
+     new MutationObserver(observe).observe(message,{subtree:true,childList:true,characterData:true});
+     observe();
+   },{once:true});
+ }
  let i=0;
  window.__routeMock={count:0,last:null};
  class MockSpeech {
@@ -50,13 +67,14 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         browser=p.chromium.launch(channel='chrome',headless=True)
         page=browser.new_page(viewport={'width':1100,'height':760})
         page.add_init_script(js)
-        errors=[]; assets=[]
+        errors=[]; assets=[]; observed=set()
         page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('console',lambda m:observed.add(m.text.removeprefix('FORMAL_CHIMERA_MESSAGE:')) if m.text.startswith('FORMAL_CHIMERA_MESSAGE:') else None)
         page.on('response',lambda r:assets.append(r.url) if r.ok and 'm005_' in r.url else None)
         page.goto(f'http://127.0.0.1:{server.server_port}/verification/s004-s008-integration/formal.html')
         child=page.frame_locator('iframe')
         child.get_by_text('夕方、一行が新しい町に着く。',exact=True).wait_for(timeout=20000)
-        seq=[]; verdicts=set()
+        seq=[]
         action=re.compile(r'^(?:つぎへ|次へ|休む|出発|バトル開始|挑戦する|(?:🎤\s*)?話す|もう一度言う|聞いてみる|聞き取る|続ける|進む|次の文|読み終えた)[！。]?$')
         limit=time.monotonic()+235
         while time.monotonic()<limit:
@@ -87,10 +105,6 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
                             state=child.locator('body').evaluate("(el)=>el.ownerDocument.defaultView.__routeMock")
                             raise AssertionError(f'Speech did not accept at {goal!r}; mock={state!r}; events={recent!r}')
                         continue
-                if 'キメラ' in title:
-                    t=child.locator('#dialogue-box').inner_text(timeout=1700)
-                    for m in ('ほ乳類か、は虫類のなかまを言ってね！','ごめんね、ピコの辞書にはないみたい。'):
-                        if m in t: verdicts.add(m)
                 child.locator('#controls,#actions').get_by_role('button',name=action).first.click(timeout=1700)
             except PlaywrightTimeout:
                 continue
@@ -98,7 +112,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
             body=child.locator('body').inner_text(timeout=1500)[:900] if page.locator('iframe').count() else ''
             raise AssertionError(f'Expected certified S006 ending. Status={status!r}, sequence={seq!r}; body={body}')
         assert seq==['005 ベン（認定V2）','006の前のキャンプ','006の前の朝','百獣のキメラ','006（認定V2）'],seq
-        assert len(verdicts)==2,verdicts
+        print('Formal 006 UI boundary:',seq,'; Chimera messages:',sorted(observed),'; asset requests:',assets,flush=True)
+        for msg in ('ほ乳類か、は虫類のなかまを言ってね！','ごめんね、ピコの辞書にはないみたい。'):
+            assert msg in observed,(msg,observed)
         for file in ('m005_chimera_stage_0.png','m005_chimera_stage_3.png','se_m005_hit_purify_v1.wav'):
             assert any(file in f for f in assets),(file,assets)
         outcome=json.loads(page.evaluate("sessionStorage.getItem('quest.formal-route.004-008.v1')"))
