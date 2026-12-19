@@ -20,13 +20,15 @@ js=r"""(()=>{
  }
  const stage=new URLSearchParams(location.search).get('stage');
  let i=0;
+ window.__routeMock={count:0,last:null};
  class MockSpeech {
   start(){
    this.ended=false;
    const title=parent.document.querySelector('iframe')?.title||'';
    const goal=document.getElementById('text')?.textContent.trim();
    const transcript=stage?answers[stage]?.[goal]:title.includes('キメラ')?['bird','xyzzy','dog','dogs','cat','snake'][i++]:title.includes('朝')?'happy':null;
-   if(!transcript)throw Error('MOCK_ANSWER_MISSING:'+title+':'+goal);
+   window.__routeMock.count++;window.__routeMock.last={stage,title,goal,transcript:transcript||null};
+   if(!transcript)throw Error('MOCK_ANSWER_MISSING:'+JSON.stringify(window.__routeMock.last));
    setTimeout(()=>{
     if(this.ended)return;
     this.onstart?.();this.onaudiostart?.();this.onsoundstart?.();this.onspeechstart?.();
@@ -55,7 +57,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         child=page.frame_locator('iframe')
         child.get_by_text('夕方、一行が新しい町に着く。',exact=True).wait_for(timeout=20000)
         seq=[]; verdicts=set()
-        action=re.compile(r'^(?:つぎへ|次へ|休む|出発|バトル開始|挑戦する|🎤?\s*話す|もう一度言う|聞いてみる|聞き取る|続ける|進む|次の文|読み終えた)[！。]?$')
+        action=re.compile(r'^(?:つぎへ|次へ|休む|出発|バトル開始|挑戦する|(?:🎤\s*)?話す|もう一度言う|聞いてみる|聞き取る|続ける|進む|次の文|読み終えた)[！。]?$')
         limit=time.monotonic()+235
         while time.monotonic()<limit:
             status=page.locator('#route-status').inner_text()
@@ -70,6 +72,21 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
                     assert 'stage=S006' in (iframe.get_attribute('src') or '')
                     child.locator('#backdrop[aria-label^="images/006/S006-Scene-01.png"]').wait_for(timeout=15000)
             try:
+                if '認定V2' in title:
+                    speak=child.get_by_role('button',name='話す',exact=True)
+                    if speak.is_visible():
+                        goal=child.locator('#text').inner_text()
+                        consumed=len(child.locator('#log').text_content().splitlines())
+                        speak.click(timeout=4000)
+                        stop=time.monotonic()+6
+                        while time.monotonic()<stop:
+                            recent=child.locator('#log').text_content(timeout=1500).splitlines()[consumed:]
+                            if any(json.loads(line).get('type')=='accepted' for line in recent): break
+                            time.sleep(.08)
+                        else:
+                            state=child.locator('body').evaluate("(el)=>el.ownerDocument.defaultView.__routeMock")
+                            raise AssertionError(f'Speech did not accept at {goal!r}; mock={state!r}; events={recent!r}')
+                        continue
                 if 'キメラ' in title:
                     t=child.locator('#dialogue-box').inner_text(timeout=1700)
                     for m in ('ほ乳類か、は虫類のなかまを言ってね！','ごめんね、ピコの辞書にはないみたい。'):

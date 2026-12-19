@@ -29,9 +29,18 @@ jobs:
         env:
           QUEST_FORMAL_THROUGH_PLAY: '1'
 
-      - run: python verification/s004-s008-integration/formal-006-browser.py
-
       - name: Test fixed-SHA public HTTPS preview (same URL family as iPhone)
         env:
           QUEST_TEST_URL: https://raw.githack.com/kwgkw452-collab/Quest/${{ github.event.pull_request.head.sha || github.sha }}/verification/s004-s008-integration/index.html
         run: python verification/s004-s008-integration/browser-smoke.py
+
+  formal-006:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python verification/s004-s008-integration/formal-006-browser.py
