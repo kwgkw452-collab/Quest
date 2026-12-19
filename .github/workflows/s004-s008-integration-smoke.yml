@@ -1,0 +1,74 @@
+name: S004-to-S008 isolated integration startup smoke
+on:
+  push:
+    branches:
+      - integration/s004-s008-continuous-20261214
+  pull_request:
+    paths:
+      - 'verification/s004-s008-integration/**'
+      - 'verification/quest-v2-certified-c8ec26/**'
+      - '.github/workflows/s004-s008-integration-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  browser-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test verification/s004-s008-integration/route-005.test.mjs verification/s004-s008-integration/route-006.test.cjs verification/s004-s008-integration/formal-route.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python verification/s004-s008-integration/browser-smoke.py
+      - run: python verification/s004-s008-integration/formal-browser-smoke.py
+        env:
+          QUEST_FORMAL_THROUGH_PLAY: '1'
+
+      - name: Test fixed-SHA public HTTPS preview (same URL family as iPhone)
+        env:
+          QUEST_TEST_URL: https://raw.githack.com/kwgkw452-collab/Quest/${{ github.event.pull_request.head.sha || github.sha }}/verification/s004-s008-integration/index.html
+        run: python verification/s004-s008-integration/browser-smoke.py
+
+  formal-006:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python verification/s004-s008-integration/formal-006-browser.py
+
+  formal-007:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python verification/s004-s008-integration/formal-007-browser.py
+
+  formal-008:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        formal_mode: [through, no-speech]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python verification/s004-s008-integration/formal-008-browser.py
+        env:
+          QUEST_FORMAL_MODE: ${{ matrix.formal_mode }}

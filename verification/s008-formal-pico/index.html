@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eigo DE Quest - Game Engine Ver.2.0.1 Stable</title>
+  <link rel="stylesheet" href="https://raw.githack.com/kwgkw452-collab/Quest/70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f/css/style.css">
+  <link rel="stylesheet" href="https://raw.githack.com/kwgkw452-collab/Quest/70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f/css/fixed-game-stage.css">
+  <link rel="stylesheet" href="https://raw.githack.com/kwgkw452-collab/Quest/70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f/css/dialogue-information.css">
+  <link rel="stylesheet" href="https://raw.githack.com/kwgkw452-collab/Quest/70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f/css/s006-ending.css">
+  <link rel="stylesheet" href="./host.css">
+</head>
+<body>
+  <main id="game" aria-live="polite">
+    <section id="scene" class="scene">
+      <div id="background" class="background"></div>
+      <div id="blue-filter" class="blue-filter" hidden></div>
+      <div id="item-layer" class="item-layer"></div>
+      <div id="character-layer" class="character-layer"></div>
+      <section id="media-layer" class="media-layer" hidden></section>
+      <section id="opening-layer" class="opening-layer"></section>
+      <section id="pico-break-layer" class="pico-break-layer" hidden>
+        <article id="pico-break-card" class="pico-break-card">
+          <div class="pico-break-badge">PICO BREAK</div>
+          <h2 id="pico-break-title" class="pico-break-title"></h2>
+          <p id="pico-break-text" class="pico-break-text"></p>
+          <button id="pico-break-close" class="control-button pico-break-close" type="button">冒険にもどる</button>
+        </article>
+      </section>
+      <section id="dialogue-box" class="dialogue-box" hidden>
+        <div id="speaker" class="speaker"></div>
+        <div id="message" class="message"></div>
+        <div id="recognized-text" class="recognized-text" hidden></div>
+        <div id="controls" class="controls"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://raw.githack.com/kwgkw452-collab/Quest/70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f/engine/core/story-events.js"></script>
+  <script src="https://raw.githack.com/kwgkw452-collab/Quest/70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f/js/fixed-game-stage.js"></script>
+  <script src="https://raw.githack.com/kwgkw452-collab/Quest/70706cfa8dd7efd404b1fb45ef2ec9254e82ca4f/engine/managers/dialog-manager.js"></script>
+  <script src="https://raw.githack.com/kwgkw452-collab/Quest/1b3b4b0dca193a60fc3a78abf4cf708182d8f065/prototype/common-engine-v2-audiofree/quest-v2.browser.js"></script>
+  <script src="./host.js"></script>
+</body></html>

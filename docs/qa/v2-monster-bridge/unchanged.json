@@ -1,0 +1,52 @@
+[
+  {
+    "file": "engine/managers/monster-battle-manager.js",
+    "sha256": "52b9d590afe1e48bae1c3e62a2694ce7cc70b2fa01c6d810337fc42cb0dc7b00",
+    "unchanged": true
+  },
+  {
+    "file": "engine/managers/save-manager.js",
+    "sha256": "9e1ac817a96a24b4550f976a02881167e7b7cb2b690cc69505be6aaaa4a5b992",
+    "unchanged": true
+  },
+  {
+    "file": "engine/services/monster-battle-data.js",
+    "sha256": "6b64d73a683d3480e85db605ca8ab2ba30623caa72f6e6fbafa6a9423bf23d3c",
+    "unchanged": true
+  },
+  {
+    "file": "data/monsters.js",
+    "sha256": "af1afabcf11f4536eacb69b8370c465273b1b9adce8e98b94b69bac4e38b8073",
+    "unchanged": true
+  },
+  {
+    "file": "data/questions.js",
+    "sha256": "7f94f150fff8ef7af49e4bd7f86614900eafb0fb1d3d772861142feb68d75904",
+    "unchanged": true
+  },
+  {
+    "file": "data/word-dictionaries.js",
+    "sha256": "8c8c49386c8bd935cbb40d1f067441f3f032f423a579c8193d3b95d167d68d89",
+    "unchanged": true
+  },
+  {
+    "file": "prototype/common-engine-v2-audiofree/communication.cjs",
+    "sha256": "16972dc755abc235f794fab02470c1f95d7c2d07ffff2bdf9e6c367c17a78227",
+    "unchanged": true
+  },
+  {
+    "file": "prototype/common-engine-v2-audiofree/unified.js",
+    "sha256": "75ef956c8280f2d1f41ca00a60b3267b7c40c6762ad85da9a4e30024067adf3f",
+    "unchanged": true
+  },
+  {
+    "file": "prototype/common-engine-v2-audiofree/unified.css",
+    "sha256": "d2718594d55c7d8836361d994e980af7ca4ef19e6a9cd0f025346f1394212d3e",
+    "unchanged": true
+  },
+  {
+    "file": "prototype/common-engine-v2-audiofree/runner.cjs",
+    "sha256": "c090defe9d4fabd30ad933764cf2a1a23afcc8bbab07d4ca24cbd36ba828ebba",
+    "unchanged": true
+  }
+]

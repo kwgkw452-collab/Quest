@@ -1,0 +1,70 @@
+{
+  "monster": "m002",
+  "manager": "unchanged real MonsterBattleManager",
+  "context": {
+    "battleId": "B0001",
+    "monsterId": "m002",
+    "phase": "COMPLETE",
+    "failureCount": 2,
+    "retreatCount": 0,
+    "hintLevel": 0,
+    "hintNpcId": "pico",
+    "hitCount": 3,
+    "requiredHits": 3,
+    "acceptedAnswers": [
+      "one",
+      "two",
+      "three"
+    ],
+    "cleared": true,
+    "aborted": false,
+    "controlResult": null,
+    "graphicState": "smile"
+  },
+  "graphics": [
+    {
+      "state": "normal",
+      "asset": "images/monsters/m002_normal.png?v=user-final-20260816"
+    },
+    {
+      "state": "reaction",
+      "asset": "images/monsters/m002_reaction.png?v=user-final-20260816"
+    },
+    {
+      "state": "normal",
+      "asset": "images/monsters/m002_normal.png?v=user-final-20260816"
+    },
+    {
+      "state": "reaction",
+      "asset": "images/monsters/m002_reaction.png?v=user-final-20260816"
+    },
+    {
+      "state": "normal",
+      "asset": "images/monsters/m002_normal.png?v=user-final-20260816"
+    },
+    {
+      "state": "reaction",
+      "asset": "images/monsters/m002_reaction.png?v=user-final-20260816"
+    },
+    {
+      "state": "purify",
+      "asset": "images/monsters/m002_purify.png?v=user-final-20260816"
+    },
+    {
+      "state": "smile",
+      "asset": "images/monsters/m002_smile.png?v=user-final-20260816"
+    }
+  ],
+  "bestiary": {
+    "discovered": true,
+    "defeated": true,
+    "encounterCount": 1,
+    "defeatCount": 1
+  },
+  "oldSavePreserved": true,
+  "status": "PASS",
+  "completeReload": "PASS",
+  "partialResume": "HOLD_preserved_progress",
+  "interrupt": "PASS",
+  "audioRequests": []
+}

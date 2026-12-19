@@ -1,0 +1,13 @@
+✖ domain runner/Judge/Speech/Save/Vocabulary and all authored data remain unchanged from latest PR72 (58.756848ms)
+✖ frozen Story/Judge/Save/Audio and current S008 19 Graphics are byte-identical to the chosen source (76.317ms)
+ℹ tests 312
+ℹ suites 0
+ℹ pass 310
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2125.615941
+✖ failing tests:
+✖ domain runner/Judge/Speech/Save/Vocabulary and all authored data remain unchanged from latest PR72 (58.756848ms)
+✖ frozen Story/Judge/Save/Audio and current S008 19 Graphics are byte-identical to the chosen source (76.317ms)

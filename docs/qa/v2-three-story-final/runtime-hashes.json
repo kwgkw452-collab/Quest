@@ -1,0 +1,10 @@
+{
+  "prototype/common-engine-v2-audiofree/unified.html": "d9b217e36e7724684c343cf32e14206c0e981f65a2e76fe03bd7402c812eb9bb",
+  "prototype/common-engine-v2-audiofree/unified.js": "75ef956c8280f2d1f41ca00a60b3267b7c40c6762ad85da9a4e30024067adf3f",
+  "prototype/common-engine-v2-audiofree/unified.css": "d2718594d55c7d8836361d994e980af7ca4ef19e6a9cd0f025346f1394212d3e",
+  "prototype/common-engine-v2-audiofree/quest-v2.browser.js": "52687b9f948d6b5b3d70389a2b59a924ce0af832ef3c194f7c4ab33870a50cbd",
+  "prototype/common-engine-v2-audiofree/runner.cjs": "c090defe9d4fabd30ad933764cf2a1a23afcc8bbab07d4ca24cbd36ba828ebba",
+  "prototype/common-engine-v2-audiofree/judge.cjs": "7f40823b3c104e3ff67a28116d2772baa4d623f06855dfed7631ef8e54965414",
+  "prototype/common-engine-v2-audiofree/communication.cjs": "16972dc755abc235f794fab02470c1f95d7c2d07ffff2bdf9e6c367c17a78227",
+  "prototype/common-engine-v2-audiofree/legacy-save.cjs": "b856a39a88b78e44916172b3d8c2825bd742e23173b5a9a34027d59e98a80acf"
+}

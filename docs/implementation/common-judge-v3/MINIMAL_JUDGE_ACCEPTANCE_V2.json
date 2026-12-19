@@ -1,0 +1,188 @@
+{
+  "schema": "minimal-judge-acceptance-v2",
+  "status": "PRE_IMPLEMENTATION_SPEC",
+  "scope": "Story Communication grammar normalization only",
+  "note": "NOT_ACCEPT accepts REJECT or UNKNOWN; Q7 phrase containment is separate and not tested here.",
+  "cases": [
+    {
+      "id": "ART-01",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you a dream monster?",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "ART-02",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you dream monster?",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "ART-03",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you an dream monster?",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "ART-04",
+      "registeredAccept": "Is the food good?",
+      "utterance": "Is food good?",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "NUM-01",
+      "registeredAccept": "Are you the dream monster?",
+      "utterance": "Are you the dream monsters?",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "NUM-02",
+      "registeredAccept": "Where is the monster?",
+      "utterance": "Where is the monsters?",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "NUM-03",
+      "registeredAccept": "Thank you for the food.",
+      "utterance": "Thank you for the foods.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "V3-01",
+      "registeredAccept": "Dream come true.",
+      "utterance": "Dream comes true.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "V3-02",
+      "registeredAccept": "He likes apples.",
+      "utterance": "He like apples.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "V3-03",
+      "registeredAccept": "She watches TV.",
+      "utterance": "She watch TV.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "V3-04",
+      "registeredAccept": "He studies English.",
+      "utterance": "He study English.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "V3-05",
+      "registeredAccept": "He goes home.",
+      "utterance": "He go home.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "NEG-01",
+      "registeredAccept": "We can help you.",
+      "utterance": "We cannot help you.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "NEG-02",
+      "registeredAccept": "We can help you.",
+      "utterance": "We can't help you.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "NEG-03",
+      "registeredAccept": "We will help you.",
+      "utterance": "We won't help you.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "NEG-04",
+      "registeredAccept": "I don't like it.",
+      "utterance": "I do not like it.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "NEG-05",
+      "registeredAccept": "I don't like it.",
+      "utterance": "I like it.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "NEG-06",
+      "registeredAccept": "I like it.",
+      "utterance": "I don't like it.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "NEG-07",
+      "registeredAccept": "He doesn't like it.",
+      "utterance": "He does not like it.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "NEG-08",
+      "registeredAccept": "He doesn't like it.",
+      "utterance": "He likes it.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "ROLE-01",
+      "registeredAccept": "We can help you.",
+      "utterance": "You can help us.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "ROLE-02",
+      "registeredAccept": "We can help you.",
+      "utterance": "I can help you.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "ROLE-03",
+      "registeredAccept": "Can we help you?",
+      "utterance": "Can you help us?",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "SCOPE-01",
+      "registeredAccept": "I learned a lot.",
+      "utterance": "I learned lot.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "SCOPE-02",
+      "registeredAccept": "I am happy.",
+      "utterance": "I was happy.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "SCOPE-03",
+      "registeredAccept": "I am happy.",
+      "utterance": "You am happy.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "SCOPE-04",
+      "registeredAccept": "This is good.",
+      "utterance": "Thi is good.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "SCOPE-05",
+      "registeredAccept": "The class is good.",
+      "utterance": "The clas is good.",
+      "expected": "NOT_ACCEPT"
+    },
+    {
+      "id": "Q7-01",
+      "registeredAccept": "Dream come true.",
+      "utterance": "Dreams come true.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "Q7-02",
+      "registeredAccept": "Dream come true.",
+      "utterance": "Dream comes true.",
+      "expected": "ACCEPT"
+    }
+  ]
+}

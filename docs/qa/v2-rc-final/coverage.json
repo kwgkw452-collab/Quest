@@ -1,0 +1,2421 @@
+{
+  "baseline": "a870dd1ddf49c4513cf5b438f73b879befa67a0f",
+  "cursors": [
+    {
+      "id": "S005",
+      "position": 0,
+      "scene": "scene01",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 1,
+      "scene": "scene02",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 2,
+      "scene": "scene03",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 3,
+      "scene": "scene04",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 4,
+      "scene": "scene05",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 5,
+      "scene": "scene06",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 6,
+      "scene": "scene07",
+      "index": 0,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 7,
+      "scene": "scene08",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 8,
+      "scene": "scene09",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 9,
+      "scene": "scene10",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 10,
+      "scene": "scene11",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "position": 11,
+      "scene": "scene11",
+      "index": 11,
+      "next": "end",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 0,
+      "scene": "scene01",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 1,
+      "scene": "scene01",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 2,
+      "scene": "scene01",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 3,
+      "scene": "scene01",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 4,
+      "scene": "scene02",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 5,
+      "scene": "scene02",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 6,
+      "scene": "scene02",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 7,
+      "scene": "scene03",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 8,
+      "scene": "scene03",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 9,
+      "scene": "scene04",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 10,
+      "scene": "scene04",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 11,
+      "scene": "scene04",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 12,
+      "scene": "scene04",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 13,
+      "scene": "scene04",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 14,
+      "scene": "scene04",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 15,
+      "scene": "scene04",
+      "index": 6,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 16,
+      "scene": "scene04",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 17,
+      "scene": "scene05",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 18,
+      "scene": "scene05",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 19,
+      "scene": "scene05",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 20,
+      "scene": "scene05",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 21,
+      "scene": "scene05",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 22,
+      "scene": "scene05",
+      "index": 5,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 23,
+      "scene": "scene05",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 24,
+      "scene": "scene05",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 25,
+      "scene": "scene06",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 26,
+      "scene": "scene06",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 27,
+      "scene": "scene06",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 28,
+      "scene": "scene06",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 29,
+      "scene": "scene06",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 30,
+      "scene": "scene06",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 31,
+      "scene": "scene06",
+      "index": 6,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 32,
+      "scene": "scene06",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 33,
+      "scene": "scene07",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 34,
+      "scene": "scene07",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 35,
+      "scene": "scene07",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 36,
+      "scene": "scene07",
+      "index": 3,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 37,
+      "scene": "scene07",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 38,
+      "scene": "scene07",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 39,
+      "scene": "scene07",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 40,
+      "scene": "scene08",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 41,
+      "scene": "scene08",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 42,
+      "scene": "scene08",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 43,
+      "scene": "scene08",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 44,
+      "scene": "scene08",
+      "index": 4,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 45,
+      "scene": "scene08",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 46,
+      "scene": "scene09",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 47,
+      "scene": "scene09",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 48,
+      "scene": "scene09",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 49,
+      "scene": "scene09",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 50,
+      "scene": "scene09",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 51,
+      "scene": "scene09",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 52,
+      "scene": "scene09",
+      "index": 6,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 53,
+      "scene": "scene09",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 54,
+      "scene": "scene09",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 55,
+      "scene": "scene10",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 56,
+      "scene": "scene10",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 57,
+      "scene": "scene10",
+      "index": 2,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 58,
+      "scene": "scene10",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 59,
+      "scene": "scene10",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 60,
+      "scene": "scene10",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 61,
+      "scene": "scene11",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 62,
+      "scene": "scene11",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 63,
+      "scene": "scene11",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 64,
+      "scene": "scene11",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 65,
+      "scene": "scene11",
+      "index": 4,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 66,
+      "scene": "scene11",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 67,
+      "scene": "scene11",
+      "index": 6,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 68,
+      "scene": "scene11",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 69,
+      "scene": "scene12",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 70,
+      "scene": "scene12",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 71,
+      "scene": "scene12",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 72,
+      "scene": "scene12",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 73,
+      "scene": "scene12",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 74,
+      "scene": "scene12",
+      "index": 5,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 75,
+      "scene": "scene12",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 76,
+      "scene": "scene12",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 77,
+      "scene": "scene13",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 78,
+      "scene": "scene13",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 79,
+      "scene": "scene13",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 80,
+      "scene": "scene13",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 81,
+      "scene": "scene13",
+      "index": 4,
+      "next": "document",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 82,
+      "scene": "scene13",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 83,
+      "scene": "scene13",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "position": 84,
+      "scene": "scene13",
+      "index": 7,
+      "next": "end",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 0,
+      "scene": "scene01",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 1,
+      "scene": "scene01",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 2,
+      "scene": "scene01",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 3,
+      "scene": "scene01",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 4,
+      "scene": "scene01",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 5,
+      "scene": "scene01",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 6,
+      "scene": "scene01",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 7,
+      "scene": "scene01",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 8,
+      "scene": "scene01",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 9,
+      "scene": "scene01",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 10,
+      "scene": "scene02",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 11,
+      "scene": "scene02",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 12,
+      "scene": "scene02",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 13,
+      "scene": "scene02",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 14,
+      "scene": "scene02",
+      "index": 3,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 15,
+      "scene": "scene02",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 16,
+      "scene": "scene02",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 17,
+      "scene": "scene02",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 18,
+      "scene": "scene02",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 19,
+      "scene": "scene02",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 20,
+      "scene": "scene02",
+      "index": 9,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 21,
+      "scene": "scene02",
+      "index": 10,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 22,
+      "scene": "scene02",
+      "index": 11,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 23,
+      "scene": "scene02",
+      "index": 12,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 24,
+      "scene": "scene03",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 25,
+      "scene": "scene03",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 26,
+      "scene": "scene03",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 27,
+      "scene": "scene03",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 28,
+      "scene": "scene03",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 29,
+      "scene": "scene03",
+      "index": 4,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 30,
+      "scene": "scene03",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 31,
+      "scene": "scene03",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 32,
+      "scene": "scene03",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 33,
+      "scene": "scene03",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 34,
+      "scene": "scene04",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 35,
+      "scene": "scene04",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 36,
+      "scene": "scene04",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 37,
+      "scene": "scene04",
+      "index": 2,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 38,
+      "scene": "scene04",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 39,
+      "scene": "scene04",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 40,
+      "scene": "scene04",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 41,
+      "scene": "scene04",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 42,
+      "scene": "scene04",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 43,
+      "scene": "scene04",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 44,
+      "scene": "scene05",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 45,
+      "scene": "scene05",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 46,
+      "scene": "scene05",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 47,
+      "scene": "scene05",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 48,
+      "scene": "scene05",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 49,
+      "scene": "scene05",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 50,
+      "scene": "scene05",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 51,
+      "scene": "scene05",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 52,
+      "scene": "scene05",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 53,
+      "scene": "scene05",
+      "index": 8,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 54,
+      "scene": "scene05",
+      "index": 9,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 55,
+      "scene": "scene05",
+      "index": 10,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 56,
+      "scene": "scene05",
+      "index": 11,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 57,
+      "scene": "scene06",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 58,
+      "scene": "scene06",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 59,
+      "scene": "scene06",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 60,
+      "scene": "scene06",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 61,
+      "scene": "scene06",
+      "index": 3,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 62,
+      "scene": "scene06",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 63,
+      "scene": "scene06",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 64,
+      "scene": "scene06",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 65,
+      "scene": "scene06",
+      "index": 7,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 66,
+      "scene": "scene06",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 67,
+      "scene": "scene06",
+      "index": 9,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 68,
+      "scene": "scene06",
+      "index": 10,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 69,
+      "scene": "scene06",
+      "index": 11,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 70,
+      "scene": "scene07",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 71,
+      "scene": "scene07",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 72,
+      "scene": "scene07",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 73,
+      "scene": "scene07",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 74,
+      "scene": "scene07",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 75,
+      "scene": "scene07",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 76,
+      "scene": "scene07",
+      "index": 5,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 77,
+      "scene": "scene07",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 78,
+      "scene": "scene07",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 79,
+      "scene": "scene07",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 80,
+      "scene": "scene08",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 81,
+      "scene": "scene08",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 82,
+      "scene": "scene08",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 83,
+      "scene": "scene08",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 84,
+      "scene": "scene08",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 85,
+      "scene": "scene08",
+      "index": 4,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 86,
+      "scene": "scene08",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 87,
+      "scene": "scene08",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 88,
+      "scene": "scene08",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 89,
+      "scene": "scene08",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 90,
+      "scene": "scene09",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 91,
+      "scene": "scene09",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 92,
+      "scene": "scene09",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 93,
+      "scene": "scene09",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 94,
+      "scene": "scene09",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 95,
+      "scene": "scene09",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 96,
+      "scene": "scene09",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 97,
+      "scene": "scene09",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 98,
+      "scene": "scene09",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 99,
+      "scene": "scene09",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 100,
+      "scene": "scene09",
+      "index": 9,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 101,
+      "scene": "scene10",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 102,
+      "scene": "scene10",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 103,
+      "scene": "scene10",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 104,
+      "scene": "scene10",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 105,
+      "scene": "scene10",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 106,
+      "scene": "scene10",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 107,
+      "scene": "scene10",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 108,
+      "scene": "scene10",
+      "index": 6,
+      "next": "challenge",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 109,
+      "scene": "scene10",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 110,
+      "scene": "scene10",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 111,
+      "scene": "scene10",
+      "index": 9,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 112,
+      "scene": "scene10",
+      "index": 10,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 113,
+      "scene": "scene11",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 114,
+      "scene": "scene11",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 115,
+      "scene": "scene11",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 116,
+      "scene": "scene11",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 117,
+      "scene": "scene11",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 118,
+      "scene": "scene11",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 119,
+      "scene": "scene11",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 120,
+      "scene": "scene11",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 121,
+      "scene": "scene11",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 122,
+      "scene": "scene11",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 123,
+      "scene": "scene11",
+      "index": 9,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 124,
+      "scene": "scene11",
+      "index": 10,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 125,
+      "scene": "scene11",
+      "index": 11,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 126,
+      "scene": "scene12",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 127,
+      "scene": "scene12",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 128,
+      "scene": "scene12",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 129,
+      "scene": "scene12",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 130,
+      "scene": "scene12",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 131,
+      "scene": "scene12",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 132,
+      "scene": "scene12",
+      "index": 5,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 133,
+      "scene": "scene12",
+      "index": 6,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 134,
+      "scene": "scene12",
+      "index": 7,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 135,
+      "scene": "scene12",
+      "index": 8,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 136,
+      "scene": "scene12",
+      "index": 9,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 137,
+      "scene": "scene12",
+      "index": 10,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 138,
+      "scene": "scene12",
+      "index": 11,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 139,
+      "scene": "scene12",
+      "index": 12,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 140,
+      "scene": "scene12",
+      "index": 13,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 141,
+      "scene": "scene12",
+      "index": 14,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 142,
+      "scene": "scene12",
+      "index": 15,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 143,
+      "scene": "scene13",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 144,
+      "scene": "scene13",
+      "index": 0,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 145,
+      "scene": "scene13",
+      "index": 1,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 146,
+      "scene": "scene13",
+      "index": 2,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 147,
+      "scene": "scene13",
+      "index": 3,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 148,
+      "scene": "scene13",
+      "index": 4,
+      "next": "line",
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "position": 149,
+      "scene": "scene13",
+      "index": 5,
+      "next": "end",
+      "status": "PASS"
+    }
+  ],
+  "assets": [
+    {
+      "id": "S005",
+      "scene": "scene01",
+      "index": 1,
+      "asset": "images/005/reference-v1/Scene1.png",
+      "width": 1536,
+      "height": 1024,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene01",
+      "index": 6,
+      "asset": "images/005/ben_town_night_anomaly.png",
+      "width": 1672,
+      "height": 941,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene01",
+      "index": 20,
+      "asset": "images/005/clean-v1/missing-bag-report.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene02",
+      "index": 2,
+      "asset": "images/005/reference-v1/Scene2.1.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "scene": "scene03",
+      "index": 0,
+      "asset": "images/005/reference-v1/Scene3.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene04",
+      "index": 0,
+      "asset": "images/005/ben_town_shops_night.png",
+      "width": 1536,
+      "height": 1024,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene04",
+      "index": 6,
+      "asset": "images/005/ben_alley_dead_end.png",
+      "width": 1672,
+      "height": 941,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene04",
+      "index": 16,
+      "asset": "images/005/clean-v1/ben-introduction.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene05",
+      "index": 1,
+      "asset": "images/005/s005_regen_b_alley_v1.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene05",
+      "index": 7,
+      "asset": "images/005/clean-v1/ben-introduction.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene05",
+      "index": 14,
+      "asset": "images/005/clean-v1/ben-trust.png",
+      "width": 1844,
+      "height": 853,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene06",
+      "index": 0,
+      "asset": "images/005/clean-v1/police.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene06",
+      "index": 13,
+      "asset": "images/005/clean-v1/bakery-question.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene07",
+      "index": 2,
+      "asset": "images/005/clean-v1/bag-recovered.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene09",
+      "index": 1,
+      "asset": "images/005/reference-v1/Scene9.3.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "scene": "scene09",
+      "index": 8,
+      "asset": "images/005/reference-v1/Scene9.5.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene09",
+      "index": 13,
+      "asset": "images/005/reference-v1/Scene9.7.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "scene": "scene09",
+      "index": 20,
+      "asset": "images/005/reference-v1/Scene9.7.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "scene": "scene10",
+      "index": 0,
+      "asset": "images/005/reference-v1/Scene10.5.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S005",
+      "scene": "scene11",
+      "index": 1,
+      "asset": "images/005/clean-v1/king-size-room.png",
+      "width": 1846,
+      "height": 852,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S005",
+      "scene": "scene11",
+      "index": 6,
+      "asset": "images/005/reference-v1/Scene11.1.png",
+      "width": 1672,
+      "height": 941,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S006",
+      "scene": "scene01",
+      "index": 1,
+      "asset": "images/006/S006-Scene-01.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene02",
+      "index": 0,
+      "asset": "images/006/S006-Scene-02.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene03",
+      "index": 0,
+      "asset": "images/006/S006-Scene-03.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene04",
+      "index": 0,
+      "asset": "images/006/S006-Scene-04.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene05",
+      "index": 0,
+      "asset": "images/006/S006-Scene-05.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene06",
+      "index": 0,
+      "asset": "images/006/S006-Scene-06.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene07",
+      "index": 0,
+      "asset": "images/006/S006-Scene-07.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene08",
+      "index": 0,
+      "asset": "images/006/S006-Scene-08.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene09",
+      "index": 0,
+      "asset": "images/006/S006-Scene-09.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene10",
+      "index": 0,
+      "asset": "images/006/S006-Scene-10.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene11",
+      "index": 0,
+      "asset": "images/006/S006-Scene-11.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene12",
+      "index": 0,
+      "asset": "images/006/S006-Scene-12.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene13",
+      "index": 0,
+      "asset": "images/006/S006-Scene-13.png?v=s006-v22",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S006",
+      "scene": "scene13",
+      "index": 4,
+      "asset": "images/006/S006-Ending-Letter-V5.png",
+      "width": 960,
+      "height": 552,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "S007",
+      "scene": "scene01",
+      "index": 0,
+      "asset": "images/007/S007-Scene-01.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene02",
+      "index": 0,
+      "asset": "images/007/S007-Scene-02.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene03",
+      "index": 0,
+      "asset": "images/007/S007-Scene-03.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene04",
+      "index": 0,
+      "asset": "images/007/S007-Scene-04.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene05",
+      "index": 0,
+      "asset": "images/007/S007-Scene-05.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene06",
+      "index": 0,
+      "asset": "images/007/S007-Scene-06.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene07",
+      "index": 0,
+      "asset": "images/007/S007-Scene-07.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene08",
+      "index": 0,
+      "asset": "images/007/S007-Scene-08.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene09",
+      "index": 0,
+      "asset": "images/007/S007-Scene-09.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene10",
+      "index": 0,
+      "asset": "images/007/S007-Scene-10.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene11",
+      "index": 0,
+      "asset": "images/007/S007-Scene-11.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene12",
+      "index": 0,
+      "asset": "images/007/S007-Scene-12.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    },
+    {
+      "id": "S007",
+      "scene": "scene13",
+      "index": 0,
+      "asset": "images/007/S007-Scene-13.png",
+      "width": 1560,
+      "height": 720,
+      "status": "PASS"
+    }
+  ],
+  "battleStepsInMigratedStories": 0,
+  "limits": [
+    "Cursor conversion/reload/rollback verified; not all gameplay suffixes from every cursor",
+    "Safe Area subject placement requires independent visual review",
+    "No new Judge expectations invented"
+  ]
+}

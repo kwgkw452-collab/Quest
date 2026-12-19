@@ -1,0 +1,574 @@
+{
+  "approval": "Previous Studio alternatives remain pending. S008 article handling and Q5 follow Director play review V2.",
+  "questions": [
+    {
+      "id": "S008_Q01",
+      "goalJa": "モンスターはどこにいますか？",
+      "modelEn": "Where is the monster?",
+      "hints": [
+        "場所を聞く言葉は Where。「モンスター」は monster だよ。",
+        "Where is ...? の後に the monster を続けよう。",
+        "Where is the monster?（モンスターはどこにいますか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Where is the monster?",
+          "Where's the monster?"
+        ],
+        "excludeExact": [
+          "Where is the hotel?",
+          "I am the monster."
+        ],
+        "fullPatterns": [
+          "(?:where(?: is|'s) (?:(?:a|an|the) )?monster)"
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "Where is the monster?",
+        "Where's the monster?",
+        "Where is monster?",
+        "Where is a monster?",
+        "Where's an monster?"
+      ],
+      "rejectCandidates": [
+        "Where is the hotel?",
+        "I am the monster."
+      ],
+      "unknownCandidates": [
+        "monster",
+        "Where is he?",
+        "",
+        "banana",
+        "I do not where is the monster",
+        "Where is the monster but I do not mean it"
+      ],
+      "context": "最初の出会い。相手が本人とは知らない。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q02",
+      "goalJa": "私はみんなを守りたい。",
+      "modelEn": "I want to protect everyone.",
+      "hints": [
+        "「私は〜したい」は I want to。「守る」は protect だよ。",
+        "I want to protect ... に「みんな」を表す everyone を続けよう。",
+        "I want to protect everyone.（私はみんなを守りたい。）"
+      ],
+      "rule": {
+        "accept": [
+          "I want to protect everyone."
+        ],
+        "excludeExact": [
+          "I do not want to protect everyone.",
+          "I want to hurt everyone."
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "I want to protect everyone."
+      ],
+      "rejectCandidates": [
+        "I do not want to protect everyone.",
+        "I want to hurt everyone."
+      ],
+      "unknownCandidates": [
+        "protect",
+        "I want everyone.",
+        "",
+        "banana",
+        "I do not i want to protect everyone",
+        "I want to protect everyone but I do not mean it"
+      ],
+      "context": "主人公の夢。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q03",
+      "goalJa": "手伝いましょうか？",
+      "modelEn": "Can we help you?",
+      "hints": [
+        "手伝いを申し出るときは help を使えるよ。",
+        "Can we help ...? の相手は you だよ。",
+        "Can we help you?（手伝いましょうか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Can we help you?",
+          "Can I help you?",
+          "May I help you?",
+          "Could we help you?"
+        ],
+        "excludeExact": [
+          "Can you help us?",
+          "We cannot help you."
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "Can we help you?",
+        "Can I help you?",
+        "May I help you?",
+        "Could we help you?"
+      ],
+      "rejectCandidates": [
+        "Can you help us?",
+        "We cannot help you."
+      ],
+      "unknownCandidates": [
+        "help",
+        "Can help?",
+        "",
+        "banana",
+        "I do not can we help you",
+        "Can we help you but I do not mean it"
+      ],
+      "context": "困った旅人への申し出。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q04",
+      "goalJa": "私たちはあなたを助けることができます。",
+      "modelEn": "We can help you.",
+      "hints": [
+        "「できる」は can。「助ける」は help だよ。",
+        "We can help ... の後に相手の you を続けよう。",
+        "We can help you.（私たちはあなたを助けることができます。）"
+      ],
+      "rule": {
+        "accept": [
+          "We can help you.",
+          "I can help you."
+        ],
+        "excludeExact": [
+          "We cannot help you.",
+          "You can help us."
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "We can help you.",
+        "I can help you."
+      ],
+      "rejectCandidates": [
+        "We cannot help you.",
+        "You can help us."
+      ],
+      "unknownCandidates": [
+        "help you",
+        "We can fix this cart.",
+        "",
+        "banana",
+        "I do not we can help you",
+        "We can help you but I do not mean it"
+      ],
+      "context": "同じ旅人に援助できると伝える。fix/cart不要。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q05",
+      "goalJa": "この料理はおいしいですか？",
+      "modelEn": "Is it delicious?",
+      "hints": [
+        "「おいしい」は delicious や good だよ。料理を指す it も使えるよ。",
+        "「それはおいしいですか」は Is it ...? で聞けるよ。",
+        "Is it delicious? / Is this dish good?（この料理はおいしいですか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Is it delicious?"
+        ],
+        "excludeExact": [
+          "Can you cook for me?",
+          "Please cook for me.",
+          "Is it not delicious?",
+          "Do you not like it?"
+        ],
+        "fullPatterns": [
+          "(?:is (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|does (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) taste (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good)|do you like (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking))|do you think (?:it|this|that|(?:(?:a|an|the|this|that) )?(?:food|dish|meal|cooking)) is (?:delicious|good|yummy|tasty|wonderful|excellent|great|fantastic|amazing|nice|very good))"
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "DIRECTOR_PLAY_REVIEW_V2_PM_IMPLEMENTATION"
+      },
+      "acceptCandidates": [
+        "Is it delicious?",
+        "Is this yummy?",
+        "Is the food good?",
+        "Is food good?",
+        "Is an dish delicious?",
+        "Is a meal tasty?",
+        "Is this dish wonderful?",
+        "Is the cooking excellent?",
+        "Is it great?",
+        "Is this fantastic?",
+        "Is it amazing?",
+        "Is the dish nice?",
+        "Is the meal very good?",
+        "Does it taste good?",
+        "Does the dish taste delicious?",
+        "Do you like it?",
+        "Do you like the food?",
+        "Do you think this meal is tasty?"
+      ],
+      "rejectCandidates": [
+        "Can you cook for me?",
+        "Please cook for me.",
+        "Is it not delicious?",
+        "Do you not like it?"
+      ],
+      "unknownCandidates": [
+        "This is delicious.",
+        "It is good.",
+        "Is the weather good?",
+        "Is the music wonderful?",
+        "Does the chair taste good?",
+        "Do you like Meg?",
+        "Is it bad?",
+        "Isn't it good?",
+        "Does it not taste good?",
+        "Do you dislike the food?",
+        "Is this food good but the chair is better?",
+        "",
+        "banana"
+      ],
+      "context": "料理が完成し、主人公が旅人に味を聞く。",
+      "candidateReason": "料理を指す主語・目的語と肯定的な味の質問を文全体で判定する。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q06",
+      "goalJa": "あなたがそのモンスターですか？",
+      "modelEn": "Are you the monster?",
+      "hints": [
+        "「あなたは〜ですか」は Are you ...? だよ。",
+        "Are you の後に the monster を続けよう。",
+        "Are you the monster?（あなたがそのモンスターですか？）"
+      ],
+      "rule": {
+        "accept": [
+          "Are you the monster?"
+        ],
+        "excludeExact": [
+          "Where is the monster?",
+          "Are you the fisherman?"
+        ],
+        "fullPatterns": [
+          "(?:are you (?:(?:a|an|the) )?monster)"
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "Are you the monster?",
+        "Are you monster?",
+        "Are you a monster?",
+        "Are you an monster?"
+      ],
+      "rejectCandidates": [
+        "Where is the monster?",
+        "Are you the fisherman?"
+      ],
+      "unknownCandidates": [
+        "monster",
+        "You?",
+        "",
+        "banana",
+        "I do not are you the monster",
+        "Are you the monster but I do not mean it"
+      ],
+      "context": "写真から正体を知り本人に確認。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q07",
+      "goalJa": "私たちを助けてくれますか？（私たちを助けてください。）",
+      "modelEn": "Can you help us?",
+      "hints": [
+        "相手に頼むときは help us。「私たちを」だよ。",
+        "Can you help ...? に us を続けよう。Please help us. でも伝わるよ。",
+        "Can you help us? / Please help us.（私たちを助けてください。）"
+      ],
+      "rule": {
+        "accept": [
+          "Can you help us?",
+          "Could you help us?",
+          "Please help us.",
+          "Help us, please."
+        ],
+        "excludeExact": [
+          "Can we help you?",
+          "Do not help us."
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "Can you help us?",
+        "Could you help us?",
+        "Please help us.",
+        "Help us, please."
+      ],
+      "rejectCandidates": [
+        "Can we help you?",
+        "Do not help us."
+      ],
+      "unknownCandidates": [
+        "help",
+        "Help me.",
+        "",
+        "banana",
+        "I do not can you help us",
+        "Can you help us but I do not mean it"
+      ],
+      "context": "主人公たちの夢について助けを求める。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true,
+      "alternativeModelEn": "Please help us."
+    },
+    {
+      "id": "S008_Q08",
+      "goalJa": "私たちはたくさんのことを学びました。",
+      "modelEn": "We learned a lot.",
+      "hints": [
+        "「学んだ」は learned だよ。",
+        "We learned ... の後に「たくさん」の a lot を続けよう。",
+        "We learned a lot.（私たちはたくさんのことを学びました。）"
+      ],
+      "rule": {
+        "accept": [
+          "We learned a lot.",
+          "We learned many things."
+        ],
+        "excludeExact": [
+          "We learned nothing.",
+          "You learned a lot."
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "We learned a lot.",
+        "We learned many things."
+      ],
+      "rejectCandidates": [
+        "We learned nothing.",
+        "You learned a lot."
+      ],
+      "unknownCandidates": [
+        "learned",
+        "We know.",
+        "",
+        "banana",
+        "I do not we learned a lot",
+        "We learned a lot but I do not mean it",
+        "We learned lot.",
+        "We learned the lot."
+      ],
+      "context": "みんなで学んだことを述べる。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q09",
+      "goalJa": "食べ物をありがとう！",
+      "modelEn": "Thank you for the food!",
+      "hints": [
+        "お礼は Thank you。「食べ物」は food だよ。",
+        "Thank you for ... に the food を続けよう。",
+        "Thank you for the food!（食べ物をありがとう！）"
+      ],
+      "rule": {
+        "accept": [
+          "Thank you for the food.",
+          "Thanks for the food."
+        ],
+        "excludeExact": [
+          "Thank you for the picture.",
+          "Give me food."
+        ],
+        "fullPatterns": [
+          "(?:thank you for (?:(?:a|an|the) )?food|thanks for (?:(?:a|an|the) )?food)"
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "Thank you for the food.",
+        "Thanks for the food.",
+        "Thank you for food.",
+        "Thanks for a food.",
+        "Thank you for an food!"
+      ],
+      "rejectCandidates": [
+        "Thank you for the picture.",
+        "Give me food."
+      ],
+      "unknownCandidates": [
+        "food",
+        "Thank you.",
+        "",
+        "banana",
+        "I do not thank you for the food",
+        "Thank you for the food but I do not mean it"
+      ],
+      "context": "差し出された特大おにぎりへのお礼。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    },
+    {
+      "id": "S008_Q10",
+      "goalJa": "元気でね！（幸運を祈るよ。…別れの時の言葉）",
+      "modelEn": "Good luck!",
+      "hints": [
+        "別れに Good luck! と言ってみよう。",
+        "Good の後は luck。Take care. でも別れの気持ちを伝えられるよ。",
+        "Good luck!（元気でね！ 幸運を祈るよ。）"
+      ],
+      "rule": {
+        "accept": [
+          "Good luck.",
+          "Take care.",
+          "Goodbye.",
+          "See you."
+        ],
+        "excludeExact": [
+          "Good morning.",
+          "Bad luck."
+        ]
+      },
+      "approval": {
+        "goalAndModel": "DIRECTOR_LOCK",
+        "alternativesAndRule": "CANDIDATE_NOT_FINAL_APPROVAL"
+      },
+      "acceptCandidates": [
+        "Good luck.",
+        "Take care.",
+        "Goodbye.",
+        "See you."
+      ],
+      "rejectCandidates": [
+        "Good morning.",
+        "Bad luck."
+      ],
+      "unknownCandidates": [
+        "luck",
+        "Have a nice trip.",
+        "",
+        "banana",
+        "I do not good luck",
+        "Good luck but I do not mean it"
+      ],
+      "context": "村からの別れ。",
+      "candidateReason": "全文一致のみ。逆向きの援助・否定・別目的はACCEPTしない。未収録の自然な言い換えはUNKNOWNで保留。",
+      "picoSequence": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "resetOnNextQuestion": true
+    }
+  ],
+  "graphics": {
+    "s008_g01.png": "ada016955df5be8dad2e274545effd298e7b530fd21728d648240df0b7ffb954",
+    "s008_g02.png": "1a30d56c26b9d6dfd90a0a437f2c4d847a891ecdbac080297dc6ff8d9ff81b0f",
+    "s008_g03.png": "b05b9380eaa12b02fd1183175596137560833572cb75fc72a6bb7ce69d397633",
+    "s008_g04.png": "7378231d57d2e9f7edad2df2ba6a84a9850096cf79c91fd642fe30a430d57d1b",
+    "s008_g05.png": "a00eddf8c2d6901910bd8cfcc240b12b1cb5bf84e44e56ef0a50118c8945a0d1",
+    "s008_g06.png": "61d83f4df1a96f21bf0db8ae5a2f491a57dcd9313790a48cf0202261a7fe0355",
+    "s008_g07.png": "7744889c3b06b1deeaf91e62b183208b9f2796c6e034667ef4e4a37c06c30722",
+    "s008_g08.png": "1c0e6f20baedcabd3fa8b76baf366fca2ca6b967457b373ce274f0cf903148ac",
+    "s008_g09.png": "45119e122a8a46805371250f7e59ae80578bf221b0a9aa18b6705dcab887d7c1",
+    "s008_g10.png": "2e43a56d60447d5e58afd50d835c2e9e9276d5e9dfd7fe48fcb1a125852f5ad8",
+    "s008_g11.png": "c9637ba207e4e8b364f9a9fbec702bf5b52cb2f38387b66c275eaba52f64c674",
+    "s008_g12.png": "cc3df8d8912db897a5847a62f7a7ad78a8503ffcb37467728aa65bbff0739674",
+    "s008_g13.png": "280f9ca953e68c40e135453932b8b12f5bec889a87d5c3485668e944f95557fa",
+    "s008_g14.png": "5f3639d5db389f1388a3f5ccf972655b1d72c22fbcd03a0abe4a72e80e44b993",
+    "s008_g15.png": "32734b3183f9ad0992a672a842b18a8e7e7555aac38c4ae785a6f79764056c66",
+    "s008_g16.png": "bdfc0f289266aa1b2e97f620a68651a8503b3915949683c69deef88ac3d0e753",
+    "s008_g17.png": "e176d69a7a3ed459436dfb7a7c7dde6f863f4979352628e02908b0c70948b000",
+    "s008_g18.png": "fd7c328840d9bb16c622e881184bb60838305e05fd25226f1e355b354a953d5b",
+    "s008_g19.png": "c2fa1041608627a03bb625e07aa7a5446f3ace4e3707adba253c4e1d84142c33"
+  }
+}

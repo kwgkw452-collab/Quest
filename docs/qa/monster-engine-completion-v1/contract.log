@@ -1,0 +1,29 @@
+✔ Director weather clues are Japanese-first and reveal English only in stage 3 (6.884761ms)
+✔ one exact Pico V1 instance projects Battle with two question buttons and separate rescue (0.446914ms)
+✔ support progresses 1 2 3 3 and is delegated solely to Pico (0.58328ms)
+✔ actual recognized wrong word propagates to Pico presentation (0.577778ms)
+✔ three different words; repeated word not counted; Pico support resets after success (0.596241ms)
+✔ rescue is actionable without claiming accepted vocabulary (0.441337ms)
+✔ Pico Story uses the same isolated API without Monster dependence (0.306597ms)
+✔ Monster Engine and Pico bridge contain no save, Story runner or DOM button implementation (0.791132ms)
+✔ Graphic stages 0/1/2/3, completion is terminal and skip never manufactures correct words (1.046547ms)
+✔ strict whole-word normalization rejects sentences, bad configuration and false substring matches (1.135035ms)
+✔ hint examples belong to each supplied vocabulary and other themes reuse the bridge (1.850554ms)
+✔ recognition lock, cancellation and late final after rescue cannot revive a finished battle (1.354128ms)
+✔ failure/cancel/timeout are distinct and retries remain possible even when recognizer never resolves (16.329353ms)
+✔ existing common programs and Story assets remain byte-identical to the starting PR81 HEAD (28.00866ms)
+✔ rescue before the scheduled recognizer starts never opens a late microphone (0.447112ms)
+✔ Pico remains one independent API, not a Story-specific controller (1.834123ms)
+✔ same Pico projects both Story and vocabulary question using public API (1.902074ms)
+✔ support exactly 1→2→3→3; question key resets state (0.911243ms)
+✔ recognized wrong speech and no-speech feedback use one Pico view (1.483218ms)
+✔ rescue is declared by Pico and not duplicated in question buttons (0.434546ms)
+✔ Director-approved four-button Story support layout remains unchanged (0.3055ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.745976
