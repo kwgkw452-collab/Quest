@@ -57,3 +57,23 @@ test("Birdie assets are original bytes and remain preview-only",()=>{
 });
 
 test("Mistfang rescue cannot advance to formal S008",()=>{let s=api.begin(one);for(const stage of api.ids.slice(0,15))s=api.advance(s,packet(stage));assert.equal(api.ids[s.index],"mistfang");assert.equal(api.advance(s,packet("mistfang","skipped")),null);assert.equal(api.advance(s,packet("S008")),null);assert.equal(api.ids[api.advance(s,packet("mistfang")).index],"S008");});
+
+
+test("recovered Chimera binaries stay byte-pinned and preview-private",()=>{
+ const oid=b=>crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+ const orig={
+   "audio/se/se_m005_hit_purify_v1.wav": "d511d2e21a7ef46750bf5df2273a407092fc5b18",
+   "images/monsters/m005/m005_character_source_locked.png": "f8fdf91c701da17db941c631cafc87cd65e1a160",
+   "images/monsters/m005/m005_chimera_stage_0.png": "810575e58cf807482522528c0b020e37dc6241ef",
+   "images/monsters/m005/m005_chimera_stage_1.png": "1e39b2943f24c4998f6bec8be3111670ec4a2ed4",
+   "images/monsters/m005/m005_chimera_stage_2.png": "545dd22aa4fa20b984365d131f8e4cb6b839096d",
+   "images/monsters/m005/m005_chimera_stage_3.png": "037993c6713364911c0456a7620b58a9ae63c8af"
+ };
+ for(const [oldPath,expected] of Object.entries(orig)) {
+  const file=path.basename(oldPath);
+  assert.equal(oid(read("chimera-assets/"+file)),expected,file);
+  assert.equal(fs.existsSync(path.resolve(__dirname,"../..",oldPath)),false,oldPath);
+  if(file.includes("_stage_")) assert.ok(read("chimera-data.js").toString().includes("verification/s004-s008-integration/chimera-assets/"+file),file);
+  if(file.endsWith(".wav")) assert.ok(read("route-006.js").toString().includes("verification/s004-s008-integration/chimera-assets/"+file),file);
+ }
+});

@@ -8,10 +8,10 @@
     // User-supplied stage assets; the approved Character Source remains unchanged.
     // SHA-256 and Graphic LOCK conditions: docs/M005_GRAPHIC_LOCK.md.
     image: {
-      normal: "images/monsters/m005/m005_chimera_stage_0.png",
-      calm: "images/monsters/m005/m005_chimera_stage_1.png",
-      peaceful: "images/monsters/m005/m005_chimera_stage_2.png",
-      defeated: "images/monsters/m005/m005_chimera_stage_3.png"
+      normal: "verification/s004-s008-integration/chimera-assets/m005_chimera_stage_0.png",
+      calm: "verification/s004-s008-integration/chimera-assets/m005_chimera_stage_1.png",
+      peaceful: "verification/s004-s008-integration/chimera-assets/m005_chimera_stage_2.png",
+      defeated: "verification/s004-s008-integration/chimera-assets/m005_chimera_stage_3.png"
     },
     effect: { intro: "shake", success: "flash", retreat: "fadeOut" },
     audio: { warning: "monsterWarningReveal" },

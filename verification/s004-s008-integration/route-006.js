@@ -4,7 +4,7 @@
   "use strict";
   const BRIDGE = "S005_TO_S006";
   const SE = "m005HitPurify";
-  const SE_FILE = "audio/se/se_m005_hit_purify_v1.wav";
+  const SE_FILE = "verification/s004-s008-integration/chimera-assets/se_m005_hit_purify_v1.wav";
   let installed = false, runtimeInstalled = false;
   function installBattleRuntime() {
     if (runtimeInstalled) return;
