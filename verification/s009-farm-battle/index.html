@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eigo DE Quest｜009 畑の番人</title>
+<link rel="stylesheet" href="vendor/pico-support/pico.css">
+<link rel="stylesheet" href="vendor/monster-engine/browser-demo.css">
+<link rel="stylesheet" href="farm.css">
+</head>
+<body>
+<header>
+  <h1>Eigo DE Quest｜009 畑の番人</h1>
+  <p>農場バトル単体・検証版</p>
+</header>
+<section id="stage" aria-label="畑の入口">
+  <div id="art-placeholder" role="img" aria-label="畑の入口">畑の入口</div>
+  <div id="dialogue" aria-live="polite"></div>
+</section>
+<p id="status" role="status">読み込み中…</p>
+<div id="result-actions" hidden><button id="restart" type="button">最初から</button></div>
+<script src="vendor/quest-v2.browser.js"></script>
+<script src="vendor/pico-support/index.js"></script>
+<script src="vendor/monster-engine/index.js"></script>
+<script src="vendor/monster-engine/pico-bridge.js"></script>
+<script src="vendor/monster-engine/speech-session.js"></script>
+<script src="farm-rules.js"></script>
+<script src="farm.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "base": "kwgkw452-collab/Quest@7f825f16d205fb1d471688f2473dedb8279d60fe",
+  "vendor": {
+    "vendor/monster-engine/index.js": {
+      "path": "prototype/monster-engine/index.js",
+      "sha": "c7f49aff5ea9a39a05a3c83ba75ca4cdb56a6fcf"
+    },
+    "vendor/monster-engine/pico-bridge.js": {
+      "path": "prototype/monster-engine/pico-bridge.js",
+      "sha": "8893898db30f81dd21dc0b175dd4056e9ca1907b"
+    },
+    "vendor/monster-engine/speech-session.js": {
+      "path": "prototype/monster-engine/speech-session.js",
+      "sha": "a670fce78aa7a13030274ce5723691245844170e"
+    },
+    "vendor/monster-engine/browser-demo.css": {
+      "path": "prototype/monster-engine/browser-demo.css",
+      "sha": "52b60a409c0acbb053ac95171e86484599c123fd"
+    },
+    "vendor/pico-support/index.js": {
+      "path": "prototype/pico-support/index.js",
+      "sha": "df12d34fc8f0143ee405c866a9d098d8b1756ccc"
+    },
+    "vendor/pico-support/pico.css": {
+      "path": "prototype/pico-support/pico.css",
+      "sha": "b4c683554ac1ef7e8833af0d79a3f45b7933c5b0"
+    },
+    "vendor/quest-v2.browser.js": {
+      "path": "verification/quest-v2-certified-c8ec26/quest-v2.browser.js",
+      "sha": "52321eb7335303e4c12c26705ff33da1233b4c0e"
+    }
+  }
+}
