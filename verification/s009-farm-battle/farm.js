@@ -16,6 +16,78 @@ const intro=[
 ];
 const clearLine=["Come in. They need help.","入っていいよ。みんな、手が足りないんだ。"];
 let phase='intro', index=0, battle=null, bridge=null, session=null, generation=0;
+let story=null, storyEvent=null, storyBusy=false, storySerial=0, storyCorrect=0, storySkipped=0;
+const opening=window.S009Opening;
+function makeStory(initialSnapshot){
+ return QuestV2.createRunner(opening,{recognize:speech.recognize,cancelSpeech:speech.cancel,initialSnapshot});
+}
+function enterStory(){
+ phase='opening';story=makeStory();storyEvent=null;
+ sceneArt('entry','S009 収穫のはじまり');
+ nextStory();
+}
+async function nextStory(){
+ if(phase!=='opening'||storyBusy||!story)return;
+ const currentRunner=story;storyBusy=true;
+ try{
+  const event=await currentRunner.advance();
+  if(story!==currentRunner||phase!=='opening')return;
+  storyEvent=event;storySerial++;
+  if(event.type==='end')phase='opening-end';
+  draw();
+ }catch(error){
+  if(story===currentRunner){phase='opening-error';draw();console.error(error);}
+ }finally{if(story===currentRunner)storyBusy=false;}
+}
+function drawStory(){
+ const prefix=battle.state().skipped?'農場バトル未クリア（発話なし）':'農場バトルクリア（3 / 3）';
+ if(phase==='opening-end'||phase==='opening-error'){
+  view.hide();by('dialogue').replaceChildren();by('dialogue').hidden=true;
+  status.textContent=phase==='opening-error'?'009冒頭の読み込みに失敗しました。':
+   prefix+'｜009 冒頭の検証はここまで：会話 '+storyCorrect+' / 2、発話せず進んだ設問 '+storySkipped;
+  by('result-actions').hidden=false;
+  return;
+ }
+ if(!storyEvent)return;
+ status.textContent=prefix+'｜009 本編冒頭（試作）';
+ if(storyEvent.type==='line'){
+  view.render(pico.update({apiVersion:1,key:generation+'/opening/'+storySerial,mode:'story',
+   english:storyEvent.speaker+': '+storyEvent.text,japanese:storyEvent.supportText||''}),act);
+ }else if(storyEvent.type==='challenge'){
+  const q=opening.challenges[storyEvent.id],v=story.state().question;
+  view.render(pico.update({apiVersion:1,key:generation+'/opening/'+storyEvent.id,mode:'question',
+   goalJa:q.goalJa,hints:q.hints,inlineRescue:true,
+   speech:{state:v.state==='LISTENING'?'listening':'ready',recognizedText:v.recognizedText,feedbackJa:v.feedbackJa}}),act);
+ }
+}
+async function actStory(type,revision){
+ if(storyBusy||!pico.act(type,revision))return;
+ if(storyEvent.type==='line'){if(type==='NEXT')await nextStory();else draw();return;}
+ if(storyEvent.type!=='challenge')return;
+ if(type==='OPEN_SUPPORT'){
+  if(story.state().question.state==='LISTENING')story.stopSpeech();
+  draw();
+ }else if(type==='SKIP_QUESTION'){
+  // V2 RETURNED intentionally ends the active runner. Resume at the next step
+  // in this preview's in-memory cursor, without recording ACCEPT or writing a save.
+  const cursor=story.snapshot();
+  story.returnToAdventure();storySkipped++;
+  story=makeStory({...cursor,index:cursor.index+1,status:'READY'});storyEvent=null;
+  await nextStory();
+ }else if(type==='REQUEST_SPEECH'){
+  const runner=story,event=storyEvent;
+  try{
+   const pending=runner.talk();
+   draw();
+   const result=await pending;
+   if(phase!=='opening'||story!==runner||storyEvent!==event||result.type==='stale')return;
+   if(result.type==='accepted'){storyCorrect++;storyEvent=null;await nextStory();}
+   else draw();
+  }catch(error){
+   if(story===runner&&storyEvent===event){phase='opening-error';draw();console.error(error);}
+  }
+ }
+}
 function showLine(name,line){
  view.render(pico.update({apiVersion:1,key:generation+'/'+phase+'/'+index,mode:'story',english:name+': '+line[0],japanese:line[1]}),act);
 }
@@ -34,7 +106,7 @@ function sceneArt(key,label){
  pending.src=selected.url;
 }
 function drawHarvest(){
- harvest.hidden=!['battle','clear','skip','entry'].includes(phase);
+ harvest.hidden=!['battle','clear','skip'].includes(phase);
  const accepted=battle?.state().accepted??[];
  slots.forEach((li,n)=>{
   if(accepted[n])li.dataset.filled='true';else delete li.dataset.filled;
@@ -53,13 +125,7 @@ function draw(){
  }
  if(phase==='clear'){status.textContent='バトルクリア：3 / 3';showLine('Scarecrow',clearLine);return;}
  if(phase==='skip'){status.textContent='発話なしで進みます。バトルはクリア扱いにしません。';showLine('Pico',["Let’s continue our adventure.","発話しなくても冒険は続けられるよ。"]);return;}
- if(phase==='entry'){
-  sceneArt('entry','S009 本編入口');
-  view.hide();by('dialogue').replaceChildren();
-  by('dialogue').hidden=true;
-  status.textContent=(battle.state().skipped?'未クリア（発話なし）｜':'クリア（3 / 3）｜')+'S009 本編入口（ここまでがバトル検証版）';
-  by('result-actions').hidden=false;
- }
+ if(phase.startsWith('opening'))drawStory();
 }
 function startBattle(){
  battle=FarmRules.createFarmBattle();
@@ -75,6 +141,7 @@ function startBattle(){
  phase='battle';draw();
 }
 function act(type,revision){
+ if(phase==='opening'){void actStory(type,revision);return;}
  if(phase==='battle'){
   if(!bridge.act(type,revision))return;
   if(type==='REQUEST_SPEECH')session.speak();
@@ -85,16 +152,21 @@ function act(type,revision){
  if(!pico.act(type,revision))return;
  if(type==='NEXT'){
   if(phase==='intro'&&++index>=intro.length){startBattle();return;}
-  if(phase==='clear'||phase==='skip')phase='entry';
+  if(phase==='clear'||phase==='skip'){enterStory();return;}
  }
  draw();
 }
 function reset(){
+ if(story?.state().status==='QUESTION')story.returnToAdventure();
+ story=null;storyEvent=null;storyBusy=false;storySerial=0;storyCorrect=0;storySkipped=0;
  session?.dispose();session=null;battle=null;bridge=null;pico.reset();generation++;index=0;phase='intro';
  sceneArt('gate','畑の入口');art.dataset.stage='0';
  by('dialogue').hidden=false;by('result-actions').hidden=true;draw();
 }
 by('restart').addEventListener('click',reset);
-window.addEventListener('pagehide',event=>{if(event.persisted&&session)session.cancel();else session?.dispose();});
+window.addEventListener('pagehide',event=>{
+ if(event.persisted&&session)session.cancel();else session?.dispose();
+ if(phase==='opening'&&story?.state().question?.state==='LISTENING'){story.stopSpeech();if(event.persisted)draw();}
+});
 reset();
 })();
