@@ -2,6 +2,7 @@
 import os, sys, pathlib
 from playwright.sync_api import sync_playwright, expect
 URL = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8769/'
+WITH_ART=os.environ.get('S009_WITH_ART')=='1'
 MOCK = """
 window.speechQueue=[];
 window.speechStarts=0;
@@ -21,13 +22,17 @@ class FakeSpeech {
 window.SpeechRecognition=FakeSpeech;
 """
 def battle(page):
- page.goto(URL,wait_until='load')
- expect(page.get_by_role('img',name='畑の入口')).to_be_visible()
+ page.goto(URL+('?art=local' if WITH_ART else ''),wait_until='load')
+ if WITH_ART:
+  expect(page.get_by_role('img',name='畑の入口に立つ種袋の番人')).to_be_visible()
+  assert page.locator('#art-local').evaluate('(img)=>img.complete && img.naturalWidth>0')
+ else: expect(page.get_by_role('img',name='畑の入口')).to_be_visible()
  expect(page.locator('#text')).to_contain_text('This is a farm.')
  page.get_by_role('button',name='次へ').click()
  expect(page.locator('#text')).to_contain_text('three different crop words')
  page.get_by_role('button',name='次へ').click()
  expect(page.locator('#text')).to_contain_text('違うものを3つ')
+ expect(page.locator('#harvest [data-filled]')).to_have_count(0)
 def say(page,text,expected):
  page.evaluate('(text)=>window.speechQueue.push(text)',text)
  page.get_by_role('button',name='話す',exact=True).click()
@@ -47,18 +52,24 @@ with sync_playwright() as p:
   expect(page.locator('#dialogue')).to_have_attribute('data-support-stage',str(stage))
  say(page,'apple','0 / 3')
  expect(page.locator('#support')).to_contain_text('フルーツは今回はダメ')
+ expect(page.locator('#harvest [data-filled]')).to_have_count(0)
  say(page,'denied','0 / 3')
  expect(page.locator('#support')).to_contain_text('マイク')
  say(page,'carrots','1 / 3')
  expect(page.locator('#dialogue')).to_have_attribute('data-support-stage','0')
  say(page,'carrot','1 / 3')
  expect(page.locator('#support')).to_contain_text('同じ単語')
+ expect(page.locator('#harvest [data-filled]')).to_have_count(1)
  say(page,'wheat','2 / 3')
  say(page,'rice','クリア：3 / 3')
  expect(page.locator('#text')).to_contain_text('Come in. They need help.')
+ expect(page.locator('#harvest [data-filled]')).to_have_count(3)
  page.get_by_role('button',name='次へ').click()
  expect(page.locator('#status')).to_contain_text('S009 本編入口')
- expect(page.get_by_role('img',name='S009 本編入口')).to_be_visible()
+ if WITH_ART:
+  expect(page.get_by_role('img',name='小さなモンスターたちが収穫する農場')).to_be_visible()
+  assert page.locator('#art-local').evaluate('(img)=>img.complete && img.naturalWidth>0')
+ else: expect(page.get_by_role('img',name='S009 本編入口')).to_be_visible()
  assert page.evaluate("localStorage.getItem('quest.v2.prototype.save')")=='untouched'
  page.get_by_role('button',name='最初から').click()
  expect(page.locator('#text')).to_contain_text('This is a farm.')
@@ -74,6 +85,7 @@ with sync_playwright() as p:
  assert page.evaluate('speechStarts')==0
  page.get_by_role('button',name='次へ').click()
  expect(page.locator('#status')).to_contain_text('未クリア（発話なし）')
+ expect(page.locator('#harvest [data-filled]')).to_have_count(0)
  battle(page)
  page.evaluate("speechQueue.push('pending')")
  page.get_by_role('button',name='話す',exact=True).click()

@@ -14,10 +14,18 @@
   <p>農場バトル単体・検証版</p>
 </header>
 <section id="stage" aria-label="畑の入口">
-  <div id="art-placeholder" role="img" aria-label="畑の入口">畑の入口</div>
+  <div id="art-panel">
+    <div id="art-placeholder" role="img" aria-label="畑の入口">畑の入口</div>
+    <img id="art-local" hidden alt="">
+  </div>
   <div id="dialogue" aria-live="polite"></div>
 </section>
 <p id="status" role="status">読み込み中…</p>
+<ol id="harvest" aria-label="正解した農作物" hidden>
+  <li><span aria-hidden="true" class="grain"></span><span class="slot-word">1 未回答</span></li>
+  <li><span aria-hidden="true" class="grain"></span><span class="slot-word">2 未回答</span></li>
+  <li><span aria-hidden="true" class="grain"></span><span class="slot-word">3 未回答</span></li>
+</ol>
 <div id="result-actions" hidden><button id="restart" type="button">最初から</button></div>
 <script src="vendor/quest-v2.browser.js"></script>
 <script src="vendor/pico-support/index.js"></script>

@@ -11,3 +11,10 @@ header h1,header p{margin:0 0 4px}header p{color:#b4d3c0}
 #dialogue[hidden],#result-actions[hidden]{display:none}
 
 #art-placeholder{width:100%;aspect-ratio:13/6;display:grid;place-items:center;background:#294837;color:#e1efdf;font-size:clamp(1rem,4vw,2rem);font-weight:600}
+#art-local{display:block;width:100%;aspect-ratio:13/6;object-fit:contain;background:#18282a}
+#art-local[hidden],#art-placeholder[hidden],#harvest[hidden]{display:none}
+#harvest{list-style:none;padding:0;margin:6px auto;display:flex;gap:6px;justify-content:center}
+#harvest li{display:flex;align-items:center;gap:5px;background:#1b332d;color:#c5d9c9;border:1px solid #82a18f;border-radius:5px;padding:4px 8px;font-size:clamp(.75rem,3.4vw,.9rem)}
+#harvest li[data-filled=true]{background:#3e3320;border-color:#efca75;color:#f8e6b6}
+.grain{display:block;width:.56em;height:.72em;border:1px solid currentColor;border-radius:70% 30% 70% 30%;transform:rotate(18deg)}
+[data-filled=true] .grain{background:#efca75}
