@@ -5,20 +5,14 @@
   const BRIDGE = "S005_TO_S006";
   const SE = "m005HitPurify";
   const SE_FILE = "audio/se/se_m005_hit_purify_v1.wav";
-  let installed = false;
-  function install() {
-    if (installed) return;
-    const reg = window.StoryRegistry;
-    const ben = reg.get("S005");
-    const s006 = reg.get("S006");
+  let installed = false, runtimeInstalled = false;
+  function installBattleRuntime() {
+    if (runtimeInstalled) return;
     const chimera = window.MonsterDatabase.get("m005");
     const audio = window.AudioDatabase;
     const base = window.MonsterBattleManager;
     const original = window.QuestChimeraBattleManager;
-    if (!ben || ben.nextStoryId || !s006 || s006.nextStoryId || reg.has(BRIDGE) ||
-        chimera?.questionId !== "word.m005-animals" || reg.has("m005") ||
-        !window.CampDatabase.get("CAMP_AFTER_ST004") ||
-        !window.MorningDatabase.get("MORNING_M004") ||
+    if (chimera?.questionId !== "word.m005-animals" ||
         typeof base?.start !== "function" || typeof original?.start !== "function" ||
         !audio?.se || !audio?.assets || (audio.se[SE] && audio.se[SE] !== SE_FILE) ||
         (audio.assets[SE] && audio.assets[SE].file !== SE_FILE)) {
@@ -54,6 +48,21 @@
       cancel(...args) { return selected.cancel(...args); },
       getContext(...args) { return selected.getContext(...args); }
     };
+    runtimeInstalled = true;
+  }
+
+  // Keep the separate historical legacy pilot working; the formal route uses
+  // only installBattleRuntime and never registers this legacy S006 bridge.
+  function install() {
+    if (installed) return;
+    const reg = window.StoryRegistry;
+    const ben = reg.get("S005");
+    const s006 = reg.get("S006");
+    if (!ben || ben.nextStoryId || !s006 || s006.nextStoryId || reg.has(BRIDGE) || reg.has("m005") ||
+        !window.CampDatabase.get("CAMP_AFTER_ST004") || !window.MorningDatabase.get("MORNING_M004")) {
+      throw Error("旧試験版の005→006の接続先が変わっています。");
+    }
+    installBattleRuntime();
     const C = window.StoryCommands;
     reg.register({
       id: BRIDGE, title: "005から006への接続", nextStoryId: "S006",
@@ -66,5 +75,5 @@
     ben.nextStoryId = BRIDGE;
     installed = true;
   }
-  window.QuestIntegration006 = Object.freeze({ install });
+  window.QuestIntegration006 = Object.freeze({ install, installBattleRuntime });
 })();

@@ -3,11 +3,11 @@
   if(typeof module==="object"&&module.exports)module.exports=api;else root.QuestRouteProtocol=api;
 })(typeof globalThis==="object"?globalThis:this,function(){
   "use strict";
-  const ids=Object.freeze(["st004","camp005","morning005","m004","S005","boundary005"]);
+  const ids=Object.freeze(["st004","camp005","morning005","m004","S005","camp006","morning006","m005","S006","boundary006"]);
   const KEY="quest.formal-route.004-008.v1";
   const CHANNEL="quest.formal-route.v1";
   const validRun=id=>typeof id==="string"&&/^[-0-9a-f]{36}$/.test(id);
-  const resultAllowed=(stage,result)=>result==="completed"||(stage==="morning005"&&result==="skipped");
+  const resultAllowed=(stage,result)=>result==="completed"||(["morning005","morning006"].includes(stage)&&result==="skipped");
   function read(raw){
     if(!raw)return null;
     const x=JSON.parse(raw);

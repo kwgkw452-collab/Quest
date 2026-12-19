@@ -1,0 +1,92 @@
+"""Real UI after an explicitly synthetic S005 entry. Only SpeechRecognition is simulated."""
+import http.server, json, re, threading, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+ROOT=Path(__file__).resolve().parents[2]
+answers={}
+for sid in ('S005','S006'):
+    pack=json.loads((ROOT/'verification/quest-v2-certified-c8ec26/stories'/sid/'story.json').read_text())
+    answers[sid]={c['goalJa']:c['modelEn'] for c in pack['challenges'].values()}
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT),**kwargs)
+    def log_message(self,*args): pass
+js=r"""(()=>{
+ const answers=ANSWERS;
+ if(window.top===window){
+   sessionStorage.setItem('quest.formal-route.004-008.v1',JSON.stringify({
+    version:1,runId:'01234567-1111-2222-3333-123456789abc',index:4,
+    outcomes:['completed','completed','completed','completed']}));
+   return;
+ }
+ const stage=new URLSearchParams(location.search).get('stage');
+ let i=0;
+ class MockSpeech {
+  start(){
+   this.ended=false;
+   const title=parent.document.querySelector('iframe')?.title||'';
+   const goal=document.getElementById('text')?.textContent.trim();
+   const transcript=stage?answers[stage]?.[goal]:title.includes('キメラ')?['bird','xyzzy','dog','dogs','cat','snake'][i++]:title.includes('朝')?'happy':null;
+   if(!transcript)throw Error('MOCK_ANSWER_MISSING:'+title+':'+goal);
+   setTimeout(()=>{
+    if(this.ended)return;
+    this.onstart?.();this.onaudiostart?.();this.onsoundstart?.();this.onspeechstart?.();
+    setTimeout(()=>{
+     if(this.ended)return;
+     const alt=[{transcript,confidence:1}];alt.isFinal=true;
+     this.onresult?.({resultIndex:0,results:[alt]});setTimeout(()=>this.stop(),75);
+    },75);
+   },20);
+  }
+  stop(){if(this.ended)return;this.ended=true;setTimeout(()=>this.onend?.(),25);}
+  abort(){this.stop();}
+ }
+ window.SpeechRecognition=window.webkitSpeechRecognition=MockSpeech;
+})()""".replace("ANSWERS",json.dumps(answers,ensure_ascii=False))
+with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    with sync_playwright() as p:
+        browser=p.chromium.launch(channel='chrome',headless=True)
+        page=browser.new_page(viewport={'width':1100,'height':760})
+        page.add_init_script(js)
+        errors=[]; assets=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('response',lambda r:assets.append(r.url) if r.ok and 'm005_' in r.url else None)
+        page.goto(f'http://127.0.0.1:{server.server_port}/verification/s004-s008-integration/formal.html')
+        child=page.frame_locator('iframe')
+        child.get_by_text('夕方、一行が新しい町に着く。',exact=True).wait_for(timeout=20000)
+        seq=[]; verdicts=set()
+        action=re.compile(r'^(?:つぎへ|次へ|休む|出発|バトル開始|挑戦する|🎤?\s*話す|もう一度言う|聞いてみる|聞き取る|続ける|進む|次の文|読み終えた)[！。]?$')
+        limit=time.monotonic()+235
+        while time.monotonic()<limit:
+            status=page.locator('#route-status').inner_text()
+            if status.startswith('006の終幕に到達'): break
+            assert not page.locator('#route-retry').is_visible(), status
+            iframe=page.locator('iframe')
+            if not iframe.count(): continue
+            title=iframe.get_attribute('title') or ''
+            if not seq or title!=seq[-1]:
+                seq.append(title)
+                if title.startswith('006（'):
+                    assert 'stage=S006' in (iframe.get_attribute('src') or '')
+                    child.locator('#backdrop[aria-label^="images/006/S006-Scene-01.png"]').wait_for(timeout=15000)
+            try:
+                if 'キメラ' in title:
+                    t=child.locator('#dialogue-box').inner_text(timeout=1700)
+                    for m in ('ほ乳類か、は虫類のなかまを言ってね！','ごめんね、ピコの辞書にはないみたい。'):
+                        if m in t: verdicts.add(m)
+                child.locator('#controls,#actions').get_by_role('button',name=action).first.click(timeout=1700)
+            except PlaywrightTimeout:
+                continue
+        else:
+            body=child.locator('body').inner_text(timeout=1500)[:900] if page.locator('iframe').count() else ''
+            raise AssertionError(f'Expected certified S006 ending. Status={status!r}, sequence={seq!r}; body={body}')
+        assert seq==['005 ベン（認定V2）','006の前のキャンプ','006の前の朝','百獣のキメラ','006（認定V2）'],seq
+        assert len(verdicts)==2,verdicts
+        for file in ('m005_chimera_stage_0.png','m005_chimera_stage_3.png','se_m005_hit_purify_v1.wav'):
+            assert any(file in f for f in assets),(file,assets)
+        outcome=json.loads(page.evaluate("sessionStorage.getItem('quest.formal-route.004-008.v1')"))
+        assert outcome['outcomes']==['completed']*9,outcome
+        assert not errors,errors
+        print('PASS real UI S005 V2 ending → Camp → Morning → Chimera → S006 V2 ending. Only recognition simulated; synthetic S005 entry boundary.')
+        browser.close()
+    server.shutdown()

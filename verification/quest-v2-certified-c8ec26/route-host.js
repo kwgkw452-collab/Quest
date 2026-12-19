@@ -1,7 +1,8 @@
 (function(){'use strict';
 const api=window.QuestV2, routeApi=window.QuestRouteProtocol;
 const routeRun=new URLSearchParams(location.search).get('run');
-if(parent===window||!routeApi.validRun(routeRun))return;
+const routeStage=new URLSearchParams(location.search).get('stage');
+if(parent===window||!routeApi.validRun(routeRun)||!['S005','S006'].includes(routeStage))return;
 const send=(type,data={})=>parent.postMessage({channel:routeApi.CHANNEL,type,runId:routeRun,...data},location.origin);
 let announced=false,finished=false;
 const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
@@ -11,7 +12,7 @@ const setText=(main,secondary='')=>{view.text.textContent=main;view.support.text
 const clearButtons=()=>view.actions.replaceChildren();
 const addButton=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',action);view.actions.append(b);return b;};
 const report=e=>{view.log.textContent+=JSON.stringify(e)+'\n';view.log.scrollTop=view.log.scrollHeight;};
-const error=e=>{send('error',{stage:'S005',message:String(e?.message||e)});report({error:String(e)});setText('エラー：'+String(e?.message||e));clearButtons();addButton('保存地点から再試行',()=>void reset(true));};
+const error=e=>{send('error',{stage:routeStage,message:String(e?.message||e)});report({error:String(e)});setText('エラー：'+String(e?.message||e));clearButtons();addButton('保存地点から再試行',()=>void reset(true));};
 function setBackdrop(asset){
  if(typeof asset!=='string'||!/^images\/\d{3}\/[\w./-]+\.png(?:\?v=[\w.-]+)?$/.test(asset)||asset.split('?')[0].split('/').includes('..')){report({warning:'INVALID_ASSET',asset});return;}
  view.backdrop.style.backgroundImage='url("'+new URL('../../'+asset,location.href).href+'")';
@@ -86,7 +87,7 @@ function paint(event){
  report(event);if(event.type==='stale')return;checkpoint(event);
  const state=runner.state();
  showStatus('Scene: '+state.scene+' / '+state.status+' / マイク: '+(recognizer.isSupported()?'対応':'非対応')+' / 音楽・Voice: OFF');
- if(!announced&&['line','challenge','document','battle'].includes(event.type)){announced=true;send('ready',{runtime:'v2'});}
+ if(!announced&&['line','challenge','document','battle'].includes(event.type)){announced=true;send('ready',{runtime:'v2',stage:routeStage});}
  if(event.type==='line'){paintDialogueLine(event);return;}
  if(state.status==='QUESTION'){paintQuestion(state.question);return;}
  view.dialogue.className='twoRow';clearButtons();
@@ -98,7 +99,7 @@ function paint(event){
  else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'){
   void next();
  }
- else if(event.type==='end'){setText('このStoryをクリアしました。',JSON.stringify(event.flags));if(!finished&&state.status==='ENDED'&&event.result==='completed'){finished=true;send('finish',{stage:'S005',result:'completed'});}}
+ else if(event.type==='end'){setText('このStoryをクリアしました。',JSON.stringify(event.flags));if(!finished&&state.status==='ENDED'&&event.result==='completed'){finished=true;send('finish',{stage:routeStage,result:'completed'});}}
  else if(event.type==='return'){setText('冒険に戻りました。','再開するStoryを選択できます。保存地点がある場合は、そこから再開します。');addButton('冒険を再開',()=>void reset(true));addButton('最初からやり直す',()=>void reset(false));}
  else {setText('処理状態：'+event.type);if(state.status==='READY')addButton('次へ',()=>void next());}
 }
@@ -140,7 +141,7 @@ async function reset(resume){
  lastSceneAsset=null;documentCursor=0;documentLanguage='en';
  try{
   await previousRecognizer?.cancel();
-  const entry=catalog.find(x=>x.id===view.select.value);if(!entry)throw Error('STORY_NOT_REGISTERED');
+  const entry=catalog.find(x=>x.id===routeStage);if(!entry)throw Error('STORY_NOT_REGISTERED');
   const response=await fetch(new URL('./stories/'+entry.path.replace(/^\.\//,''),location.href));
   if(!response.ok)throw Error('STORY_FETCH_FAILED:'+response.status);
   const data=await response.json();
@@ -167,9 +168,8 @@ async function start(){
   const data=await response.json();catalog=data.stories||[];
   view.select.replaceChildren();
   for(const entry of catalog){const option=document.createElement('option');option.value=entry.id;option.textContent=entry.id+' — '+entry.status;view.select.append(option);}
-  if(!catalog.some(x=>x.id==='S005'))throw Error('MISSING_CERTIFIED_S005');
-  view.select.value='S005';
-  view.select.addEventListener('change',()=>void reset(true));
+  if(!catalog.some(x=>x.id===routeStage))throw Error('MISSING_CERTIFIED_STORY');
+  view.select.value=routeStage;
   document.getElementById('restart').onclick=()=>void reset(false);
   document.getElementById('resume').onclick=()=>void reset(true);
   await reset(true);

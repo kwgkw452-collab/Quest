@@ -3,7 +3,7 @@
   const api=window.QuestRouteProtocol;
   const runId=new URLSearchParams(location.search).get("run");
   if(parent===window||!api.validRun(runId))return;
-  const stageMap={st004:"st004",camp005:"FORMAL_CAMP_005",morning005:"FORMAL_MORNING_005",m004:"m004"};
+  const stageMap={st004:"st004",camp005:"FORMAL_CAMP_005",morning005:"FORMAL_MORNING_005",m004:"m004",camp006:"FORMAL_CAMP_006",morning006:"FORMAL_MORNING_006",m005:"FORMAL_CHIMERA_006"};
   let active=null,busy=false;
   const panel=document.createElement("div");
   panel.style.cssText="position:fixed;z-index:2147483647;inset:0;display:grid;place-content:center;background:#102038;color:white;padding:1rem;font:16px system-ui;text-align:center";
@@ -18,17 +18,27 @@
     if(original?.steps?.length!==2||original.steps[0].type!=="camp"||original.steps[1].type!=="morning")throw Error("既存キャンプ・朝の接続データが変わっています。");
     registry.register({id:stageMap.camp005,title:"キャンプ",steps:[original.steps[0]]});
     registry.register({id:stageMap.morning005,title:"朝",steps:[original.steps[1]]});
+    window.QuestIntegration006.installBattleRuntime();
+    const C=window.StoryCommands;
+    registry.register({id:stageMap.camp006,title:"キャンプ",steps:[C.camp("CAMP_AFTER_ST004","beforeS006Camp")]});
+    registry.register({id:stageMap.morning006,title:"朝",steps:[C.morning("MORNING_M004","beforeS006Morning")]});
+    registry.register({id:stageMap.m005,title:"百獣のキメラ",steps:[C.monsterBattle("m005","chimeraBattle")]});
     registry.get("st004").nextStoryId=null;
     registry.get("m004").nextStoryId=null;
   }
   function outgoing(stage,result){
     if(stage==="camp005"&&result.beforeS005Camp?.status!=="completed")return null;
-    if(stage==="morning005"){
-      const s=result.beforeS005Morning?.status;
+    if(stage==="camp006"&&result.beforeS006Camp?.status!=="completed")return null;
+    if(stage==="morning005"||stage==="morning006"){
+      const s=(stage==="morning005"?result.beforeS005Morning:result.beforeS006Morning)?.status;
       if(s==="adventure_return")return "skipped";
       if(s!=="completed")return null;
     }
     if(stage==="m004"&&result.facePartsBattle?.cleared!==true)return null;
+    if(stage==="m005") {
+      const battle=result.chimeraBattle;
+      if(battle?.cleared!==true||battle.hitCount!==3||battle.acceptedAnswers?.length!==3||new Set(battle.acceptedAnswers).size!==3)return null;
+    }
     return "completed";
   }
   async function start(){

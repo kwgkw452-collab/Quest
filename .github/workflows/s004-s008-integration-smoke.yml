@@ -13,7 +13,7 @@ permissions:
 jobs:
   browser-start:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +28,8 @@ jobs:
       - run: python verification/s004-s008-integration/formal-browser-smoke.py
         env:
           QUEST_FORMAL_THROUGH_PLAY: '1'
+
+      - run: python verification/s004-s008-integration/formal-006-browser.py
 
       - name: Test fixed-SHA public HTTPS preview (same URL family as iPhone)
         env:
