@@ -32,7 +32,7 @@ ASR=r"""(() => {
      title.includes('キメラ')?['dog','cat','snake']:
      title.includes('バーディ')?['duck','crow','swallow']:
      title.includes('ミストファング')?['rain','snow','wind']:[];
-   const transcript=stage?approved[stage]?.[goal]:title.startsWith('008')?approved.S008?.[goal]:
+   const transcript=stage?approved[stage]?.[goal]:title.startsWith('008 ドリーム')?approved.S008?.[goal]:
      (title==='朝'||title.endsWith('朝'))?'happy':words[i++];
    window.__formalMock.push({stage,title,goal,transcript:transcript||null});
    if(!transcript)throw Error('NO_MOCK_TRANSCRIPT:'+JSON.stringify({stage,title,goal}));
@@ -73,7 +73,7 @@ def play(browser,url,no_answer):
         title=iframe.get_attribute('title') or ''
         if not seq or title!=seq[-1]: seq.append(title);print('Mounted:',title,flush=True)
         try:
-            if title.startswith('008'):
+            if title.startswith('008 ドリーム'):
                 button=child.locator('#question-return') if no_answer else child.locator('[data-command="REQUEST_SPEECH"]')
                 if button.is_visible():
                     body=child.locator('body')
@@ -91,6 +91,7 @@ def play(browser,url,no_answer):
                     if no_answer:
                         skipped+=1
                         assert not any(e.get('type')=='accepted' for e in seen),seen
+                    assert body.evaluate("(el)=>el.ownerDocument.defaultView.__formalMock.length")==0
                         if skipped==1:child.get_by_text(re.compile(r'What monster\?')).wait_for(timeout=3000)
                     else:
                         accepts+=1
