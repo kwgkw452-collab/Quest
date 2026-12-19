@@ -4,15 +4,15 @@ const api=require('./formal-route-protocol.js');
 const read=p=>fs.readFileSync(path.join(__dirname,p));
 const one="01234567-1111-2222-3333-123456789abc";
 const packet=(stage,result="completed",runId=one)=>({channel:api.CHANNEL,type:"finish",stage,result,runId});
-test("one route with exact ordered completion through both certified stories",()=>{
+test("one route with exact ordered completion through the three certified stories",()=>{
  let s=api.begin(one);
- for(const stage of ["st004","camp005","morning005","m004","S005","camp006","morning006","m005","S006"]) {
+ for(const stage of ["st004","camp005","morning005","m004","S005","camp006","morning006","m005","S006","camp007","morning007","birdie007","S007"]) {
   assert.equal(api.ids[s.index],stage);
   const n=api.advance(s,packet(stage,stage.startsWith("morning")?"skipped":"completed"));
   assert.ok(n); assert.equal(api.advance(n,packet(stage)),null);s=api.read(JSON.stringify(n));
  }
- assert.equal(api.ids[s.index],"boundary006");
- assert.deepEqual(s.outcomes,["completed","completed","skipped","completed","completed","completed","skipped","completed","completed"]);
+ assert.equal(api.ids[s.index],"boundary007");
+ assert.deepEqual(s.outcomes,["completed","completed","skipped","completed","completed","completed","skipped","completed","completed","completed","skipped","completed","completed"]);
 });
 test("wrong run, order, cancellation or battle skip cannot advance",()=>{
  let s=api.begin(one);
@@ -31,13 +31,25 @@ test("handoff uses isolated runtime and immutable c8ec26 assets",()=>{
  assert.equal(gitBlob(read("../quest-v2-certified-c8ec26/quest-v2.browser.js")),"52321eb7335303e4c12c26705ff33da1233b4c0e");
  assert.equal(gitBlob(read("../quest-v2-certified-c8ec26/stories/S005/story.json")),"6016ba6be7c47e7c51f8c57f6801f17503b1670f");
  assert.equal(gitBlob(read("../quest-v2-certified-c8ec26/stories/S006/story.json")),"7c6d0fe3d7ae08cfdb682d4eb76c409704f458e1");
+ assert.equal(gitBlob(read("../quest-v2-certified-c8ec26/stories/S007/story.json")),"ef4b14461a275465f2c3d06f8d46f271eb67a0eb");
  const legacy=read("formal-legacy.html").toString(), protectedSave=read("formal-legacy-save.js").toString(), v2=read("../quest-v2-certified-c8ec26/route-host.js").toString();
  assert.match(legacy,/story-saki-departure\.js/);
  assert.match(legacy,/dialogue-voice-controller\.js/);
  assert.doesNotMatch(legacy,/engine\/stories\/S006\.js/);
  assert.match(legacy,/chimera-battle-manager\.js/);
+ assert.match(legacy,/birdie-preview-data\.js/);
+ assert.doesNotMatch(legacy,/engine\/stories\/S007\.js/);
  assert.match(protectedSave,/quest\.formal-route\.legacy\.v1/);
  assert.doesNotMatch(protectedSave,/eigo-de-quest:save|localStorage/);
  assert.match(v2,/quest\.formal-route\.v2\.v1/);
  assert.doesNotMatch(v2,/LEGACY_KEY|legacySnapshot\(/);
+});
+
+test("Birdie assets are original bytes and remain preview-only",()=>{
+ const oid=b=>crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+ const expected=["f9b0fdda366a62af1cc9d03a8cb31e0cae9bb929","dc173f2b04bfaf98f3909b6f2f24db98b71ec47c","88bb893955238cf9a55bcba2f3557690ed2fa1b8","e55f90b44349eb6188e976574b223014fd34597d"];
+ expected.forEach((hash,n)=>assert.equal(oid(read("birdie-assets/birdie_stage"+n+".png")),hash));
+ const data=read("birdie-preview-data.js").toString();
+ assert.match(data,/monsterId: "m997"/);
+ assert.doesNotMatch(data,/monsterId: "m005"/);
 });

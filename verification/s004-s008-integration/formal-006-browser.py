@@ -79,7 +79,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         limit=time.monotonic()+235
         while time.monotonic()<limit:
             status=page.locator('#route-status').inner_text()
-            if status.startswith('006の終幕に到達'): break
+            if status.startswith('007の前のキャンプ'): break
             assert not page.locator('#route-retry').is_visible(), status
             iframe=page.locator('iframe')
             if not iframe.count(): continue
@@ -110,7 +110,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
                 continue
         else:
             body=child.locator('body').inner_text(timeout=1500)[:900] if page.locator('iframe').count() else ''
-            raise AssertionError(f'Expected certified S006 ending. Status={status!r}, sequence={seq!r}; body={body}')
+            raise AssertionError(f'Expected certified S006 ending and following camp boundary. Status={status!r}, sequence={seq!r}; body={body}')
         assert seq==['005 ベン（認定V2）','006の前のキャンプ','006の前の朝','百獣のキメラ','006（認定V2）'],seq
         print('Formal 006 UI boundary:',seq,'; Chimera messages:',sorted(observed),'; asset requests:',assets,flush=True)
         for msg in ('ほ乳類か、は虫類のなかまを言ってね！','ごめんね、ピコの辞書にはないみたい。'):

@@ -1,8 +1,8 @@
 (function(){
   "use strict";
   const api=window.QuestRouteProtocol, screen=document.querySelector("#route-frame"), status=document.querySelector("#route-status"), retry=document.querySelector("#route-retry");
-  const names={st004:"004 サキの旅立ち",camp005:"キャンプ",morning005:"朝",m004:"顔なしモンスター",S005:"005 ベン（認定V2）",camp006:"006の前のキャンプ",morning006:"006の前の朝",m005:"百獣のキメラ",S006:"006（認定V2）",boundary006:"006 終幕"};
-  const isV2=stage=>stage==="S005"||stage==="S006";
+  const names={st004:"004 サキの旅立ち",camp005:"キャンプ",morning005:"朝",m004:"顔なしモンスター",S005:"005 ベン（認定V2）",camp006:"006の前のキャンプ",morning006:"006の前の朝",m005:"百獣のキメラ",S006:"006（認定V2）",camp007:"007の前のキャンプ",morning007:"007の前の朝",birdie007:"バーディ",S007:"007（認定V2）",boundary007:"007 終幕"};
+  const isV2=stage=>["S005","S006","S007"].includes(stage);
   let run, active, frame, timeout, loaded=false;
   const say=(s,canRetry=false)=>{status.textContent=s;retry.hidden=!canRetry;};
   function fail(s){clearTimeout(timeout);say(s,true);}
@@ -11,7 +11,7 @@
     clearTimeout(timeout);
     active=api.ids[run.index];
     loaded=false;
-    if(active==="boundary006"){screen.replaceChildren();frame=null;say("006の終幕に到達しました。007以降はまだ接続されていません。");return;}
+    if(active==="boundary007"){screen.replaceChildren();frame=null;say("007の終幕に到達しました。008はまだ接続されていません。");return;}
     const dest=isV2(active)?"../quest-v2-certified-c8ec26/route-host.html":"formal-legacy.html";
     const url=new URL(dest,location.href);
     url.searchParams.set("run",run.runId);

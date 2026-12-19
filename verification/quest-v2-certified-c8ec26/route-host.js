@@ -2,7 +2,7 @@
 const api=window.QuestV2, routeApi=window.QuestRouteProtocol;
 const routeRun=new URLSearchParams(location.search).get('run');
 const routeStage=new URLSearchParams(location.search).get('stage');
-if(parent===window||!routeApi.validRun(routeRun)||!['S005','S006'].includes(routeStage))return;
+if(parent===window||!routeApi.validRun(routeRun)||!['S005','S006','S007'].includes(routeStage))return;
 const send=(type,data={})=>parent.postMessage({channel:routeApi.CHANNEL,type,runId:routeRun,...data},location.origin);
 let announced=false,finished=false;
 const view={backdrop:document.getElementById('backdrop'),dialogue:document.getElementById('dialogue'),text:document.getElementById('text'),support:document.getElementById('support'),actions:document.getElementById('actions'),status:document.getElementById('status'),log:document.getElementById('log'),select:document.getElementById('story-select')};
@@ -99,7 +99,7 @@ function paint(event){
  else if(event.type==='accepted'||event.type==='complete'||event.type==='document-complete'){
   void next();
  }
- else if(event.type==='end'){setText('このStoryをクリアしました。',JSON.stringify(event.flags));if(!finished&&state.status==='ENDED'&&event.result==='completed'){finished=true;send('finish',{stage:routeStage,result:'completed'});}}
+ else if(event.type==='end'){setText('このStoryをクリアしました。',JSON.stringify(event.flags));if(routeStage==='S007'&&event.flags?.['s007.megJoined']!==true){error('S007_MEG_FLAG_MISSING');return;}if(!finished&&state.status==='ENDED'&&event.result==='completed'){finished=true;send('finish',{stage:routeStage,result:'completed'});}}
  else if(event.type==='return'){setText('冒険に戻りました。','再開するStoryを選択できます。保存地点がある場合は、そこから再開します。');addButton('冒険を再開',()=>void reset(true));addButton('最初からやり直す',()=>void reset(false));}
  else {setText('処理状態：'+event.type);if(state.status==='READY')addButton('次へ',()=>void next());}
 }

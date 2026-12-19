@@ -3,7 +3,7 @@
   const api=window.QuestRouteProtocol;
   const runId=new URLSearchParams(location.search).get("run");
   if(parent===window||!api.validRun(runId))return;
-  const stageMap={st004:"st004",camp005:"FORMAL_CAMP_005",morning005:"FORMAL_MORNING_005",m004:"m004",camp006:"FORMAL_CAMP_006",morning006:"FORMAL_MORNING_006",m005:"FORMAL_CHIMERA_006"};
+  const stageMap={st004:"st004",camp005:"FORMAL_CAMP_005",morning005:"FORMAL_MORNING_005",m004:"m004",camp006:"FORMAL_CAMP_006",morning006:"FORMAL_MORNING_006",m005:"FORMAL_CHIMERA_006",camp007:"FORMAL_CAMP_007",morning007:"FORMAL_MORNING_007",birdie007:"FORMAL_BIRDIE_007"};
   let active=null,busy=false;
   const panel=document.createElement("div");
   panel.style.cssText="position:fixed;z-index:2147483647;inset:0;display:grid;place-content:center;background:#102038;color:white;padding:1rem;font:16px system-ui;text-align:center";
@@ -23,20 +23,25 @@
     registry.register({id:stageMap.camp006,title:"キャンプ",steps:[C.camp("CAMP_AFTER_ST004","beforeS006Camp")]});
     registry.register({id:stageMap.morning006,title:"朝",steps:[C.morning("MORNING_M004","beforeS006Morning")]});
     registry.register({id:stageMap.m005,title:"百獣のキメラ",steps:[C.monsterBattle("m005","chimeraBattle")]});
+    const bird=registry.get(stageMap.birdie007), config=window.MonsterDatabase.get("m997");
+    if(bird?.nextStoryId || bird?.steps?.at(-1)?.monsterId!=="m997" || config?.questionId!=="word.bird-names")throw Error("バーディの試験用接続を確認できません。");
+    registry.register({id:stageMap.camp007,title:"キャンプ",steps:[C.camp("CAMP_AFTER_ST004","beforeS007Camp")]});
+    registry.register({id:stageMap.morning007,title:"朝",steps:[C.morning("MORNING_M004","beforeS007Morning")]});
     registry.get("st004").nextStoryId=null;
     registry.get("m004").nextStoryId=null;
   }
   function outgoing(stage,result){
     if(stage==="camp005"&&result.beforeS005Camp?.status!=="completed")return null;
     if(stage==="camp006"&&result.beforeS006Camp?.status!=="completed")return null;
-    if(stage==="morning005"||stage==="morning006"){
-      const s=(stage==="morning005"?result.beforeS005Morning:result.beforeS006Morning)?.status;
+    if(stage==="camp007"&&result.beforeS007Camp?.status!=="completed")return null;
+    if(stage==="morning005"||stage==="morning006"||stage==="morning007"){
+      const s=result[{morning005:"beforeS005Morning",morning006:"beforeS006Morning",morning007:"beforeS007Morning"}[stage]]?.status;
       if(s==="adventure_return")return "skipped";
       if(s!=="completed")return null;
     }
     if(stage==="m004"&&result.facePartsBattle?.cleared!==true)return null;
-    if(stage==="m005") {
-      const battle=result.chimeraBattle;
+    if(stage==="m005"||stage==="birdie007") {
+      const battle=stage==="m005"?result.chimeraBattle:result.birdieBattle;
       if(battle?.cleared!==true||battle.hitCount!==3||battle.acceptedAnswers?.length!==3||new Set(battle.acceptedAnswers).size!==3)return null;
     }
     return "completed";
@@ -46,7 +51,7 @@
     busy=true;
     play.hidden=true;
     info.textContent="場面を読み込んでいます。";
-    let off,observer;
+    let off,observer,restoreNext;
     try{
       if(active==="st004"){
         window.SaveManager.reset();
@@ -58,6 +63,15 @@
       off=window.StoryEvents.on("story:complete",ctx=>{if(ctx.story?.id===id)completion=true;});
       const reveal=()=>{if(!dialogue.hidden){panel.hidden=true;panel.style.display="none";observer.disconnect();}};
       observer=new MutationObserver(reveal);observer.observe(dialogue,{attributes:true,attributeFilter:["hidden","style","class"]});
+      if(active==="birdie007"){
+        // Legacy generic progress uses a Season Tree label for all kinds.
+        // Translate only this one button while the isolated Birdie frame runs.
+        const originalNext=window.DialogManager.next;
+        window.DialogManager.next=function(label,...args){
+          return originalNext.call(this,label==="次の季節を言う"?"次の鳥の名前を言う":label,...args);
+        };
+        restoreNext=()=>{window.DialogManager.next=originalNext;};
+      }
       const result=await window.SceneManager.start(id,{playerName:window.SaveManager.getData().player.name||""});
       const completed=completion&&outgoing(active,result);
       if(!completed)throw Error("この区間が完了していません。保存地点から再試行してください。");
@@ -65,7 +79,7 @@
       panel.hidden=false;panel.style.display="grid";info.textContent="次の場面を準備しています。";
       send("finish",{stage:active,result:completed});
     }catch(e){panel.hidden=false;panel.style.display="grid";info.textContent=String(e.message||e);send("error",{stage:active,message:info.textContent});}
-    finally{off?.();observer?.disconnect();busy=false;}
+    finally{off?.();observer?.disconnect();restoreNext?.();busy=false;}
   }
   function boot(){
     document.body.append(panel);
