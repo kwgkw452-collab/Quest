@@ -78,12 +78,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         action=re.compile(r'^(?:つぎへ|次へ|休む|出発|バトル開始|挑戦する|(?:🎤\s*)?話す|もう一度言う|聞いてみる|聞き取る|続ける|進む|次の鳥の名前を言う|話を聞く|次の文|読み終えた)[！。]?$')
         limit=time.monotonic()+235
         while time.monotonic()<limit:
-            status=page.locator('#route-status').inner_text()
+            # Read the boundary label and the iframe identity in the same browser turn.
+            status,title=page.evaluate("""() => [
+                document.querySelector('#route-status').innerText,
+                document.querySelector('iframe')?.title || ''
+            ]""")
             if status.startswith('008の前のキャンプ'): break
             assert not page.locator('#route-retry').is_visible(), status
-            iframe=page.locator('iframe')
-            if not iframe.count(): continue
-            title=iframe.get_attribute('title') or ''
+            if not title: continue
+            # A replacement frame cannot consume a click meant for the previous stage.
+            selector='iframe[title='+json.dumps(title,ensure_ascii=False)+']'
+            iframe=page.locator(selector)
+            child=page.frame_locator(selector)
             if not seq or title!=seq[-1]:
                 seq.append(title)
                 if title.startswith('007（'):
