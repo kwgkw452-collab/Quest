@@ -91,7 +91,7 @@ def play(browser,url,no_answer):
                     if no_answer:
                         skipped+=1
                         assert not any(e.get('type')=='accepted' for e in seen),seen
-                    assert body.evaluate("(el)=>el.ownerDocument.defaultView.__formalMock.length")==0
+                        assert body.evaluate("(el)=>el.ownerDocument.defaultView.__formalMock.length")==0
                         if skipped==1:child.get_by_text(re.compile(r'What monster\?')).wait_for(timeout=3000)
                     else:
                         accepts+=1
