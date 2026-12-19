@@ -4,15 +4,15 @@ const api=require('./formal-route-protocol.js');
 const read=p=>fs.readFileSync(path.join(__dirname,p));
 const one="01234567-1111-2222-3333-123456789abc";
 const packet=(stage,result="completed",runId=one)=>({channel:api.CHANNEL,type:"finish",stage,result,runId});
-test("one route with exact ordered completion through the three certified stories",()=>{
+test("one route with exact ordered completion through S008",()=>{
  let s=api.begin(one);
- for(const stage of ["st004","camp005","morning005","m004","S005","camp006","morning006","m005","S006","camp007","morning007","birdie007","S007"]) {
+ for(const stage of ["st004","camp005","morning005","m004","S005","camp006","morning006","m005","S006","camp007","morning007","birdie007","S007","camp008","morning008","mistfang","S008"]) {
   assert.equal(api.ids[s.index],stage);
   const n=api.advance(s,packet(stage,stage.startsWith("morning")?"skipped":"completed"));
   assert.ok(n); assert.equal(api.advance(n,packet(stage)),null);s=api.read(JSON.stringify(n));
  }
- assert.equal(api.ids[s.index],"boundary007");
- assert.deepEqual(s.outcomes,["completed","completed","skipped","completed","completed","completed","skipped","completed","completed","completed","skipped","completed","completed"]);
+ assert.equal(api.ids[s.index],"boundary008");
+ assert.deepEqual(s.outcomes,["completed","completed","skipped","completed","completed","completed","skipped","completed","completed","completed","skipped","completed","completed","completed","skipped","completed","completed"]);
 });
 test("wrong run, order, cancellation or battle skip cannot advance",()=>{
  let s=api.begin(one);
@@ -41,6 +41,8 @@ test("handoff uses isolated runtime and immutable c8ec26 assets",()=>{
  assert.doesNotMatch(legacy,/engine\/stories\/S007\.js/);
  assert.match(protectedSave,/quest\.formal-route\.legacy\.v1/);
  assert.doesNotMatch(protectedSave,/eigo-de-quest:save|localStorage/);
+ assert.equal(gitBlob(read("formal-s008/story.json")),"e1fde8013eb4f1809a42b005d01980bb3deeb85e");
+ assert.equal(gitBlob(read("formal-s008/quest-v2.browser.js")),"6427a2d89a17e635bf19128af98802ccd64dd90c");
  assert.match(v2,/quest\.formal-route\.v2\.v1/);
  assert.doesNotMatch(v2,/LEGACY_KEY|legacySnapshot\(/);
 });
@@ -53,3 +55,5 @@ test("Birdie assets are original bytes and remain preview-only",()=>{
  assert.match(data,/monsterId: "m997"/);
  assert.doesNotMatch(data,/monsterId: "m005"/);
 });
+
+test("Mistfang rescue cannot advance to formal S008",()=>{let s=api.begin(one);for(const stage of api.ids.slice(0,15))s=api.advance(s,packet(stage));assert.equal(api.ids[s.index],"mistfang");assert.equal(api.advance(s,packet("mistfang","skipped")),null);assert.equal(api.advance(s,packet("S008")),null);assert.equal(api.ids[api.advance(s,packet("mistfang")).index],"S008");});

@@ -3,7 +3,7 @@
   const api=window.QuestRouteProtocol;
   const runId=new URLSearchParams(location.search).get("run");
   if(parent===window||!api.validRun(runId))return;
-  const stageMap={st004:"st004",camp005:"FORMAL_CAMP_005",morning005:"FORMAL_MORNING_005",m004:"m004",camp006:"FORMAL_CAMP_006",morning006:"FORMAL_MORNING_006",m005:"FORMAL_CHIMERA_006",camp007:"FORMAL_CAMP_007",morning007:"FORMAL_MORNING_007",birdie007:"FORMAL_BIRDIE_007"};
+  const stageMap={st004:"st004",camp005:"FORMAL_CAMP_005",morning005:"FORMAL_MORNING_005",m004:"m004",camp006:"FORMAL_CAMP_006",morning006:"FORMAL_MORNING_006",m005:"FORMAL_CHIMERA_006",camp007:"FORMAL_CAMP_007",morning007:"FORMAL_MORNING_007",birdie007:"FORMAL_BIRDIE_007",camp008:"FORMAL_CAMP_008",morning008:"FORMAL_MORNING_008"};
   let active=null,busy=false;
   const panel=document.createElement("div");
   panel.style.cssText="position:fixed;z-index:2147483647;inset:0;display:grid;place-content:center;background:#102038;color:white;padding:1rem;font:16px system-ui;text-align:center";
@@ -27,6 +27,8 @@
     if(bird?.nextStoryId || bird?.steps?.at(-1)?.monsterId!=="m997" || config?.questionId!=="word.bird-names")throw Error("バーディの試験用接続を確認できません。");
     registry.register({id:stageMap.camp007,title:"キャンプ",steps:[C.camp("CAMP_AFTER_ST004","beforeS007Camp")]});
     registry.register({id:stageMap.morning007,title:"朝",steps:[C.morning("MORNING_M004","beforeS007Morning")]});
+    registry.register({id:stageMap.camp008,title:"キャンプ",steps:[C.camp("CAMP_AFTER_ST004","beforeS008Camp")]});
+    registry.register({id:stageMap.morning008,title:"朝",steps:[C.morning("MORNING_M004","beforeS008Morning")]});
     registry.get("st004").nextStoryId=null;
     registry.get("m004").nextStoryId=null;
   }
@@ -34,8 +36,9 @@
     if(stage==="camp005"&&result.beforeS005Camp?.status!=="completed")return null;
     if(stage==="camp006"&&result.beforeS006Camp?.status!=="completed")return null;
     if(stage==="camp007"&&result.beforeS007Camp?.status!=="completed")return null;
-    if(stage==="morning005"||stage==="morning006"||stage==="morning007"){
-      const s=result[{morning005:"beforeS005Morning",morning006:"beforeS006Morning",morning007:"beforeS007Morning"}[stage]]?.status;
+    if(stage==="camp008"&&result.beforeS008Camp?.status!=="completed")return null;
+    if(["morning005","morning006","morning007","morning008"].includes(stage)){
+      const s=result[{morning005:"beforeS005Morning",morning006:"beforeS006Morning",morning007:"beforeS007Morning",morning008:"beforeS008Morning"}[stage]]?.status;
       if(s==="adventure_return")return "skipped";
       if(s!=="completed")return null;
     }

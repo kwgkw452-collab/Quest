@@ -79,7 +79,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         limit=time.monotonic()+235
         while time.monotonic()<limit:
             status=page.locator('#route-status').inner_text()
-            if status.startswith('007の終幕に到達'): break
+            if status.startswith('008の前のキャンプ'): break
             assert not page.locator('#route-retry').is_visible(), status
             iframe=page.locator('iframe')
             if not iframe.count(): continue
