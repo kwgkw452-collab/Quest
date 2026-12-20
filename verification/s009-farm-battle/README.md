@@ -17,4 +17,5 @@
 ### 正解判定の追加
 
 - キャベツは cabbage、大根は radish と表示（daikon / daikon radish / white radish / Japanese radish も同じ作物）、ピーマンは green pepper / green bell pepper / bell pepper、ナスは eggplant / aubergine。複数形も可。同じ野菜の別名では枠を追加しない。
+- 追加の野菜は cucumber（きゅうり）、lettuce（レタス）、spinach（ほうれん草）、broccoli（ブロッコリー）、tomato（トマト）、sweet potato（さつまいも）、turnip（かぶ）、cauliflower（カリフラワー）。料理での分類に従い、トマトは野菜として認める。
 - Q02の申し出は Can I/Can we/Could I/Could we/Shall I/Shall we help (you)? に加え、Shall we help (you) with this/the harvest?、Shall we give you a hand? も正解。Shall we で始まるだけでは正解にしない。

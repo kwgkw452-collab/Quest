@@ -61,3 +61,21 @@ test('キャベツ・大根・ピーマン・ナスと別名を認識し、同�
   }
  }
 });
+
+test('身近な野菜8種を許可し、単複を重複計上しない',()=>{
+ for(const [expected,...terms] of [
+  ['cucumber','cucumber','cucumbers'],['lettuce','lettuce','lettuces'],
+  ['spinach','spinach'],['broccoli','broccoli'],['tomato','tomato','tomatoes'],
+  ['sweet-potato','sweet potato','sweet potatoes'],['turnip','turnip','turnips'],
+  ['cauliflower','cauliflower','cauliflowers']
+ ]){
+  const b=createFarmBattle();
+  for(const term of terms){
+   assert.equal(b.isVocabulary(term),true,term);
+   assert.deepEqual(say(b,term).accepted,[expected],term);
+  }
+ }
+ const b=createFarmBattle();
+ say(b,'potato');say(b,'sweet potato');
+ assert.deepEqual(b.state().accepted,['potato','sweet-potato']);
+});

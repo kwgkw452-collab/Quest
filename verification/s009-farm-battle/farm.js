@@ -110,7 +110,7 @@ function drawHarvest(){
  const accepted=battle?.state().accepted??[];
  slots.forEach((li,n)=>{
   if(accepted[n])li.dataset.filled='true';else delete li.dataset.filled;
-  li.querySelector('.slot-word').textContent=accepted[n]??((n+1)+' 未回答');
+  li.querySelector('.slot-word').textContent=accepted[n]?.replace(/-/g,' ')??((n+1)+' 未回答');
  });
 }
 function draw(){
@@ -119,7 +119,7 @@ function draw(){
  if(phase==='battle'){
   const s=battle.state();
   art.dataset.stage=String(s.graphicStage);
-  status.textContent='ちがう単語：'+s.count+' / 3'+(s.accepted.length?'　'+s.accepted.join(' ・ '):'');
+  status.textContent='ちがう単語：'+s.count+' / 3'+(s.accepted.length?'　'+s.accepted.map(word=>word.replace(/-/g,' ')).join(' ・ '):'');
   view.render(bridge.sync(),act);
   return;
  }
